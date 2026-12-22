@@ -522,36 +522,40 @@ main > .hero + section{border-top:0}
 .inside-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:56px}
 .xsec{border:1px solid var(--rule);padding:clamp(16px,3vw,40px);background:rgba(255,255,255,.22)}
 .xsec-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-2);border:1px solid var(--rule);border-top:0;padding:10px 16px;font-size:14px}
-/* scroll story: the silver eraser floats in a pinned stage while the six parts scroll past */
-.xs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(32px,5vw,80px);position:relative}
-.xs-pin{position:sticky;top:calc(var(--top) + 24px);height:calc(100vh - var(--top) - 48px);min-height:420px;max-height:760px}
-.xs-stage{position:relative;height:100%;overflow:hidden;background:#161616;
-  background:radial-gradient(60% 55% at 50% 48%,#2c2c2b 0%,#191919 62%,#121212 100%)}
+/* scroll story: the silver eraser floats in the middle of the page; a silver callout points at each part as you scroll */
+.xs{display:grid;position:relative}
+.xs-pin,.xs-steps{grid-area:1/1}
+.xs-pin{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));min-height:460px;z-index:1}
+.xs-stage{position:relative;height:100%;overflow:hidden}
 .xs-gl,.xs-gl canvas,.xs-fx{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .xs-fx{pointer-events:none;opacity:0}
 .xs-stage.glitch .xs-fx{opacity:1}
 .xs-stage.glitch .xs-gl{opacity:0}
-.xs-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(16px,3vw,40px);background:var(--paper)}
+.xs-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
 .xs.live .xs-fallback{display:none}
-.xs-count,.xs-bar{display:none}
-.xs.live .xs-count{display:block;position:absolute;left:20px;bottom:18px;color:rgba(243,242,239,.62);font-size:14px;font-variant-numeric:tabular-nums}
-.xs-count .xs-n{color:#f3f2ef;font-weight:600}
-.xs.live .xs-bar{display:block;position:absolute;left:20px;right:20px;bottom:0;height:2px;background:rgba(243,242,239,.12)}
-.xs-bar i{display:block;height:100%;width:0;background:#f3f2ef;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.xs-steps{list-style:none;counter-reset:kp;padding:0;margin:0}
-.xs-steps li{counter-increment:kp;min-height:calc(100vh - var(--top) - 48px);max-height:760px;display:flex;flex-direction:column;justify-content:center;
-  border-top:1px solid var(--rule);padding:32px 0;opacity:.32;transition:opacity .45s}
-.xs-steps li:last-child{border-bottom:1px solid var(--rule)}
-.xs-steps li::before{content:counter(kp);font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:14px}
-.xs-steps li.on{opacity:1}
-.xs-steps h3{font-size:clamp(26px,2.6vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+.xs-lead,.xs-tag{display:none}
+.xs.live .xs-lead{display:block;opacity:0;transition:opacity .35s;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.xs-lead line{stroke:url(#xsSilver);stroke:#a9aaad;stroke-width:1.5}
+.xs-lead circle{fill:url(#xsSilver);stroke:#6f7073;stroke-width:1}
+.xs-lead .xs-dot{fill:#2a2a2a;stroke:none}
+.xs.live .xs-tag{display:block;position:absolute;left:0;top:0;max-width:260px;padding:12px 14px 13px;
+  background:linear-gradient(160deg,#fbfbfa 0%,#e2e3e4 42%,#c3c4c6 58%,#ecedee 100%);
+  border:1px solid #9a9b9e;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -14px rgba(0,0,0,.45);
+  color:#1d1d1d;opacity:0;transition:opacity .35s}
+.xs.live .xs-tag.on,.xs.live .xs-lead.on{opacity:1}
+.xs-tag b{display:block;font-weight:600;font-size:17px;line-height:1.2;margin-bottom:4px}
+.xs-tag span{display:block;font-size:14px;line-height:1.4;color:#3f3f3e}
+.xs-steps{list-style:none;padding:0;margin:0}
+.xs-steps li{min-height:85vh;padding:32px 0}
+.xs-steps h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-weight:600;margin:0 0 10px}
 .xs-steps p{color:var(--ink-2);margin:0;max-width:34ch}
-@media(max-width:860px){
-  .xs{grid-template-columns:1fr;gap:0}
-  .xs-pin{top:var(--top);height:48vh;min-height:0;z-index:2}
-  .xs-steps li{min-height:58vh;justify-content:flex-start;padding:28px 0 0;background:var(--paper)}
-}
-@media(prefers-reduced-motion:reduce){.xs-steps li{transition:none}}
+/* once the 3D view runs, the callout carries the words; the list stays for screen readers */
+.xs.live .xs-steps li > *{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xs:not(.live){display:block}
+.xs:not(.live) .xs-pin{position:relative;top:auto;height:auto;min-height:0}
+.xs:not(.live) .xs-stage{aspect-ratio:2.35/1}
+.xs:not(.live) .xs-steps li{min-height:0;border-top:1px solid var(--rule)}
+@media(max-width:860px){.xs-pin{min-height:0;height:calc(100svh - var(--top))}.xs.live .xs-tag{max-width:210px;padding:10px 12px}.xs-tag b{font-size:15px}.xs-tag span{font-size:13px}}
 .parts{width:100%;border-collapse:collapse;font-size:16px;align-self:start}
 .parts th,.parts td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .parts th{font-weight:600;white-space:nowrap;padding-right:32px}
@@ -1044,8 +1048,9 @@ html::-webkit-scrollbar{display:none}
 <path class="ol cap" d="M650 0 H770 A20 20 0 0 1 790 20 V180 A20 20 0 0 1 770 200 H650 Z"/>
 <path d="M672 0 V200 M690 0 V200 M708 0 V200" stroke="#222222" stroke-width="1.5" opacity=".35"/>
 </g></g><g class="bal"><path d="M135 199 L135 292"/><circle cx="135" cy="199" r="4" class="pt"/><circle cx="135" cy="292" r="22"/><text x="135" y="299" text-anchor="middle">1</text></g><g class="bal"><path d="M330 6 L330 -82"/><circle cx="330" cy="6" r="4" class="pt"/><circle cx="330" cy="-82" r="22"/><text x="330" y="-75" text-anchor="middle">2</text></g><g class="bal"><path d="M2 56 L-72 56"/><circle cx="2" cy="56" r="4" class="pt"/><circle cx="-72" cy="56" r="22"/><text x="-72" y="63" text-anchor="middle">3</text></g><g class="bal"><path d="M430 160 L470 292"/><circle cx="430" cy="160" r="4" class="pt"/><circle cx="470" cy="292" r="22"/><text x="470" y="299" text-anchor="middle">4</text></g><g class="bal"><path d="M650 60 L700 -82"/><circle cx="650" cy="60" r="4" class="pt"/><circle cx="700" cy="-82" r="22"/><text x="700" y="-75" text-anchor="middle">5</text></g><g class="bal"><path d="M850 100 L850 292"/><circle cx="850" cy="100" r="4" class="pt"/><circle cx="850" cy="292" r="22"/><text x="850" y="299" text-anchor="middle">6</text></g></svg></div>
-          <div class="xs-count" aria-hidden="true"><span class="xs-n">1</span> of 6</div>
-          <div class="xs-bar" aria-hidden="true"><i></i></div>
+          <svg class="xs-lead" aria-hidden="true"><defs><linearGradient id="xsSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#c9cacc"/><stop offset=".55" stop-color="#9c9da0"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs>
+            <line x1="0" y1="0" x2="0" y2="0"/><circle r="5"/><circle class="xs-dot" r="2.2"/></svg>
+          <div class="xs-tag" aria-hidden="true"><b></b><span></span></div>
         </div>
       </div>
       <ol class="xs-steps">
@@ -2167,15 +2172,19 @@ html::-webkit-scrollbar{display:none}
   var stageEl=box.querySelector(".xs-stage"), gl=box.querySelector(".xs-gl"), fx=box.querySelector(".xs-fx");
   var steps=[].slice.call(box.querySelectorAll(".xs-steps li")), nEl=box.querySelector(".xs-n"), bar=box.querySelector(".xs-bar i");
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, started=false, active=0;
+  var tag=box.querySelector(".xs-tag"), lead=box.querySelector(".xs-lead"), tagT;
+  function fillTag(k){if(!tag) return; tag.classList.remove("on"); lead.classList.remove("on"); clearTimeout(tagT);
+    tagT=setTimeout(function(){tag.querySelector("b").textContent=steps[k].querySelector("h3").textContent;
+      tag.querySelector("span").textContent=steps[k].querySelector("p").textContent; tag.classList.add("on"); lead.classList.add("on")},reduce?0:260)}
 
   // which part is in view: the step crossing the middle of the screen
   function pick(){
-    var mid=innerHeight*(innerWidth<=860?.72:.5), k=0;
+    var mid=innerHeight*.6, k=0;
     steps.forEach(function(li,i){if(li.getBoundingClientRect().top<mid) k=i});
     if(k!==active||!steps[k].classList.contains("on")){active=k;
       steps.forEach(function(li,i){li.classList.toggle("on",i===k)});
       if(nEl) nEl.textContent=k+1; if(bar) bar.style.width=((k+1)/steps.length*100)+"%";
-      if(box._onStep) box._onStep(k)}
+      fillTag(k); if(box._onStep) box._onStep(k)}
   }
   addEventListener("scroll",pick,{passive:true}); addEventListener("resize",pick); pick();
 
@@ -2238,7 +2247,6 @@ html::-webkit-scrollbar{display:none}
     var batMat=new T.MeshStandardMaterial({color:0x2b2f33,roughness:.5,metalness:.3,emissive:0x8fd3ff,emissiveIntensity:0,transparent:true,opacity:0});
     var bat=rbox(34,7,18,1.5,batMat); bat.position.set(22,3,0); g.add(bat);
     // a thin glow line to point at the current part
-    var hiMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false});
     g.position.set(-43.75,-10,0); var pivot=new T.Group(); pivot.add(g); scene.add(pivot);
     // soft shadow far below, so it reads as floating
     var sh=document.createElement("canvas");sh.width=sh.height=128;var sx=sh.getContext("2d");
@@ -2277,6 +2285,21 @@ html::-webkit-scrollbar{display:none}
       fc.fillStyle="rgba(255,80,110,.16)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
     }
 
+    // the callout: a dot on the part, a line out to a small silver box beside the eraser
+    var ln=lead.querySelector("line"), c1=lead.querySelectorAll("circle")[0], c2=lead.querySelectorAll("circle")[1], pv=new T.Vector3();
+    function placeTag(){
+      var P0=POSE[stepK].p; pv.set(P0[0],P0[1],P0[2]); if(stepK===4) pv.x+=cur.open*9;
+      pv.applyMatrix4(g.matrixWorld).project(cam);
+      var x=(pv.x+1)/2*w, y=(1-pv.y)/2*h, tw=tag.offsetWidth, th=tag.offsetHeight, mob=w<600;
+      var side=x<w/2?-1:1, dx=mob?Math.min(70,w*.16):Math.min(220,w*.17), dy=mob?-h*.24:-h*.2;
+      var bx=x+side*dx, by=y+dy;
+      var left=side>0?bx:bx-tw; left=Math.max(12,Math.min(w-tw-12,left));
+      var top=Math.max(12,Math.min(h-th-12,by-th));
+      tag.style.transform="translate("+left.toFixed(1)+"px,"+top.toFixed(1)+"px)";
+      var ex=side>0?left:left+tw, ey=top+th;
+      ln.setAttribute("x1",x.toFixed(1));ln.setAttribute("y1",y.toFixed(1));ln.setAttribute("x2",ex.toFixed(1));ln.setAttribute("y2",ey.toFixed(1));
+      c1.setAttribute("cx",x.toFixed(1));c1.setAttribute("cy",y.toFixed(1));c2.setAttribute("cx",x.toFixed(1));c2.setAttribute("cy",y.toFixed(1));
+    }
     var w=0,h=0,visible=true;
     function size(){w=gl.clientWidth;h=gl.clientHeight;r.setSize(w,h,false);fx.width=r.domElement.width;fx.height=r.domElement.height;cam.aspect=w/h;cam.updateProjectionMatrix()}
     size(); addEventListener("resize",size);
@@ -2291,8 +2314,8 @@ html::-webkit-scrollbar{display:none}
       pivot.position.y=bob; pivot.rotation.set(cur.pitch,cur.yaw+sway,reduce?0:Math.sin(t*.8)*.025);
       shadow.scale.setScalar(1-bob*.03); shadow.material.opacity=.85-bob*.04;
       // distance that fits about 100 mm across 80% of the stage width, then zoom in per part
-      var tanH=Math.tan(cam.fov*Math.PI/360), base=Math.max(100/.68/(2*tanH*cam.aspect),70/.8/(2*tanH));
-      pivot.updateMatrixWorld(); target.set(cur.px,cur.py,cur.pz).applyMatrix4(g.matrix).applyMatrix4(pivot.matrixWorld).multiplyScalar(.5);
+      var tanH=Math.tan(cam.fov*Math.PI/360), base=Math.max(100/(cam.aspect>1.3?.5:.72)/(2*tanH*cam.aspect),70/.5/(2*tanH));
+      pivot.updateMatrixWorld(); target.set(cur.px,cur.py,cur.pz).applyMatrix4(g.matrix).applyMatrix4(pivot.matrixWorld).multiplyScalar(.2);
       target.y-=bob*.5;
       cam.position.set(target.x,target.y+base*cur.zoom*.08,target.z+base*cur.zoom); cam.lookAt(target);
       // the battery shows through a thinned body
@@ -2302,10 +2325,11 @@ html::-webkit-scrollbar{display:none}
       ringMat.emissiveIntensity=stepK===0?.9+.3*Math.sin(t*4):.45;
       scrMat.emissiveIntensity=stepK===1?.85:.5;
       r.render(scene,cam);
+      placeTag();
       if(!reduce&&now>nextG){glitch(140+Math.random()*160);nextG=now+3200+Math.random()*3800}
       var on=now<gUntil; stageEl.classList.toggle("glitch",on); if(on) drawGlitch(now);
     }
-    box.classList.add("live"); requestAnimationFrame(frame);
+    box.classList.add("live"); size(); if(window.ResizeObserver) new ResizeObserver(size).observe(gl); pick(); requestAnimationFrame(frame);
   }
 })();
 </script>
