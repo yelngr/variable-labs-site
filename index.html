@@ -522,38 +522,31 @@ main > .hero + section{border-top:0}
 .inside-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:56px}
 .xsec{border:1px solid var(--rule);padding:clamp(16px,3vw,40px);background:rgba(255,255,255,.22)}
 .xsec-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-2);border:1px solid var(--rule);border-top:0;padding:10px 16px;font-size:14px}
-/* scroll story, drawn as a blueprint: the eraser in white linework on blueprint blue; a callout points at each part as you scroll */
-.inside{--bp:#123f86;--ink:#eef3ff;--ink-2:rgba(238,243,255,.74);--rule:rgba(238,243,255,.24);color:var(--ink);
-  background-color:var(--bp);
-  background-image:linear-gradient(rgba(238,243,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,255,.16) 1px,transparent 1px),
-    linear-gradient(rgba(238,243,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,255,.06) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+/* scroll story: the eraser drawn in light-blue linework floats on the page; a silver callout points at each part as you scroll */
 .xs{display:grid;position:relative}
 .xs-pin,.xs-steps{grid-area:1/1}
 .xs-pin{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));min-height:460px;z-index:1}
 .xs-stage{position:relative;height:100%;overflow:hidden}
 .xs-gl,.xs-gl canvas,.xs-fx{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.xs-gl{filter:drop-shadow(0 0 5px rgba(58,143,240,.35))}
 .xs-fx{pointer-events:none;opacity:0}
 .xs-stage.glitch .xs-fx{opacity:1}
 .xs-stage.glitch .xs-gl{opacity:0}
 .xs-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
 .xs.live .xs-fallback{display:none}
-.xs-lead,.xs-tag,.xs-tb{display:none}
+.xs-lead,.xs-tag{display:none}
 .xs.live .xs-lead{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .4s}
-.xs-lead line{stroke:#eef3ff;stroke-width:1.25}
-.xs-lead circle{fill:var(--bp);stroke:#eef3ff;stroke-width:1.25}
-.xs-lead .xs-dot{fill:#eef3ff;stroke:none}
-.xs.live .xs-tag{display:block;position:absolute;left:0;top:0;width:250px;padding:11px 14px 12px;border:1.25px solid #eef3ff;background:rgba(18,63,134,.86);
-  color:#eef3ff;opacity:0;transition:opacity .4s}
+.xs-lead line{stroke:#a9aaad;stroke-width:1.5}
+.xs-lead circle{fill:url(#xsSilver);stroke:#6f7073;stroke-width:1}
+.xs-lead .xs-dot{fill:#2a2a2a;stroke:none}
+.xs.live .xs-tag{display:block;position:absolute;left:0;top:0;width:250px;padding:12px 14px 13px;
+  background:linear-gradient(160deg,#fbfbfa 0%,#e2e3e4 42%,#c3c4c6 58%,#ecedee 100%);
+  border:1px solid #9a9b9e;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -14px rgba(0,0,0,.45);color:#1d1d1d;opacity:0;transition:opacity .4s}
 .xs.live .xs-tag.on,.xs.live .xs-lead.on{opacity:1}
 .xs-tag-in{transition:opacity .22s}
 .xs-tag-in.swap{opacity:0}
-.xs-tag b{display:block;font-weight:600;font-size:16px;line-height:1.2;margin-bottom:5px;font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:.02em}
-.xs-tag span{display:block;font-size:14px;line-height:1.4;color:rgba(238,243,255,.82)}
-.xs.live .xs-tb{display:grid;grid-template-columns:auto auto;position:absolute;right:0;bottom:24px;border:1.25px solid rgba(238,243,255,.7);font-size:13px;line-height:1.3}
-.xs-tb div{padding:7px 12px;border-right:1px solid rgba(238,243,255,.35);border-bottom:1px solid rgba(238,243,255,.35)}
-.xs-tb div:nth-child(2n){border-right:0}.xs-tb div:nth-last-child(-n+2){border-bottom:0}
-.xs-tb i{display:block;font-style:normal;font-size:11px;color:rgba(238,243,255,.6);font-stretch:75%;font-variation-settings:"wdth" 75}
+.xs-tag b{display:block;font-weight:600;font-size:17px;line-height:1.2;margin-bottom:4px}
+.xs-tag span{display:block;font-size:14px;line-height:1.4;color:#3f3f3e}
 .xs-steps{list-style:none;padding:0;margin:0}
 .xs-steps li{min-height:85vh;padding:32px 0}
 .xs-steps h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-weight:600;margin:0 0 10px}
@@ -564,8 +557,7 @@ main > .hero + section{border-top:0}
 .xs:not(.live) .xs-pin{position:relative;top:auto;height:auto;min-height:0}
 .xs:not(.live) .xs-stage{aspect-ratio:2.35/1}
 .xs:not(.live) .xs-steps li{min-height:0;border-top:1px solid var(--rule)}
-@media(max-width:860px){.xs-pin{min-height:0;height:calc(100svh - var(--top))}.xs.live .xs-tag{width:200px;padding:9px 11px}.xs-tag b{font-size:15px}.xs-tag span{font-size:13px}
-  .xs.live .xs-tb{left:0;right:auto;bottom:16px;font-size:12px}.xs-tb div:nth-child(-n+2){display:none}}
+@media(max-width:860px){.xs-pin{min-height:0;height:calc(100svh - var(--top))}.xs.live .xs-tag{width:200px;padding:9px 11px}.xs-tag b{font-size:15px}.xs-tag span{font-size:13px}}
 .parts{width:100%;border-collapse:collapse;font-size:16px;align-self:start}
 .parts th,.parts td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .parts th{font-weight:600;white-space:nowrap;padding-right:32px}
@@ -1061,7 +1053,6 @@ html::-webkit-scrollbar{display:none}
           <svg class="xs-lead" aria-hidden="true"><defs><linearGradient id="xsSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#c9cacc"/><stop offset=".55" stop-color="#9c9da0"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs>
             <line x1="0" y1="0" x2="0" y2="0"/><circle r="5"/><circle class="xs-dot" r="2.2"/></svg>
           <div class="xs-tag" aria-hidden="true"><div class="xs-tag-in"><b></b><span></span></div></div>
-          <div class="xs-tb" aria-hidden="true"><div><i>Part</i>Variable Eraser</div><div><i>Size</i>88 × 24 × 20 mm</div><div><i>Detail</i><span class="xs-tbn">Camera and ring light</span></div><div><i>Rev</i>A</div></div>
         </div>
       </div>
       <ol class="xs-steps">
@@ -2207,7 +2198,7 @@ html::-webkit-scrollbar{display:none}
     var T=window.THREE; if(!T) return;
     var r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); gl.appendChild(r.domElement);
     var scene=new T.Scene(), cam=new T.PerspectiveCamera(24,1,1,2000);
-    var WHITE=0xeef3ff;
+    var WHITE=0x3a8ff0; // light-blue linework
 
     // every part is drawn the blueprint way: a faint white fill, crisp outline, and dashed hidden edges
     var parts={};
@@ -2221,7 +2212,7 @@ html::-webkit-scrollbar{display:none}
       var face=new T.Mesh(geo,new T.MeshBasicMaterial({color:WHITE,transparent:true,opacity:fill||.05,depthWrite:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
       var eg=new T.EdgesGeometry(geo,28);
       var line=new T.LineSegments(eg,new T.LineBasicMaterial({color:WHITE,transparent:true,opacity:.9}));
-      var hid=new T.LineSegments(eg,new T.LineDashedMaterial({color:WHITE,transparent:true,opacity:.22,dashSize:1.6,gapSize:1.4,depthTest:false}));
+      var hid=new T.LineSegments(eg,new T.LineDashedMaterial({color:WHITE,transparent:true,opacity:.32,dashSize:1.6,gapSize:1.4,depthTest:false}));
       hid.computeLineDistances(); hid.renderOrder=-1;
       o.add(face);o.add(hid);o.add(line);
       parts[name]={o:o,face:face,line:line,hid:hid,base:fill||.05};return o}
@@ -2233,8 +2224,8 @@ html::-webkit-scrollbar{display:none}
     var rub=draw("rubber",boxGeo(8.5,12,16,2),.1); rub.position.set(14.1,3,0); cap.add(rub);
     // screen: an outline on the top face with the worked answer on it
     var cv=document.createElement("canvas");cv.width=512;cv.height=160;var cx=cv.getContext("2d");
-    cx.strokeStyle="#eef3ff";cx.lineWidth=4;cx.strokeRect(4,4,504,152);
-    cx.fillStyle="#eef3ff";cx.font="600 46px Archivo, Arial, sans-serif";cx.fillText("2X+3=11",28,66);cx.fillText("X = 4",28,128);
+    cx.strokeStyle="#3a8ff0";cx.lineWidth=4;cx.strokeRect(4,4,504,152);
+    cx.fillStyle="#3a8ff0";cx.font="600 46px Archivo, Arial, sans-serif";cx.fillText("2X+3=11",28,66);cx.fillText("X = 4",28,128);
     var tex=new T.CanvasTexture(cv);
     var scr=new T.Mesh(new T.PlaneGeometry(46,15),new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.85,depthWrite:false}));
     scr.rotation.x=-Math.PI/2; scr.position.set(33,20.05,0); g.add(scr); parts.screen={o:scr,face:scr,base:.85};
@@ -2275,7 +2266,7 @@ html::-webkit-scrollbar{display:none}
       fc.globalAlpha=.5; fc.drawImage(src,-7*devicePixelRatio,0,W,H); fc.globalAlpha=1;
       var n=5+((t/40)|0)%4;
       for(var i=0;i<n;i++){var y=Math.random()*H,h=Math.random()*H*.08+2,dx=(Math.random()-.5)*W*.1; fc.clearRect(0,y,W,h); fc.drawImage(src,0,y,W,h,dx,y,W,h)}
-      fc.fillStyle="rgba(238,243,255,.35)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
+      fc.fillStyle="rgba(90,190,255,.45)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);fc.fillStyle="rgba(40,110,240,.3)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
     }
 
     // the callout glides after its part; the dot sits on the part
