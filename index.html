@@ -522,7 +522,12 @@ main > .hero + section{border-top:0}
 .inside-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:56px}
 .xsec{border:1px solid var(--rule);padding:clamp(16px,3vw,40px);background:rgba(255,255,255,.22)}
 .xsec-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink-2);border:1px solid var(--rule);border-top:0;padding:10px 16px;font-size:14px}
-/* scroll story: the silver eraser floats in the middle of the page; a silver callout points at each part as you scroll */
+/* scroll story, drawn as a blueprint: the eraser in white linework on blueprint blue; a callout points at each part as you scroll */
+.inside{--bp:#123f86;--ink:#eef3ff;--ink-2:rgba(238,243,255,.74);--rule:rgba(238,243,255,.24);color:var(--ink);
+  background-color:var(--bp);
+  background-image:linear-gradient(rgba(238,243,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,255,.16) 1px,transparent 1px),
+    linear-gradient(rgba(238,243,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(238,243,255,.06) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
 .xs{display:grid;position:relative}
 .xs-pin,.xs-steps{grid-area:1/1}
 .xs-pin{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));min-height:460px;z-index:1}
@@ -533,18 +538,22 @@ main > .hero + section{border-top:0}
 .xs-stage.glitch .xs-gl{opacity:0}
 .xs-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
 .xs.live .xs-fallback{display:none}
-.xs-lead,.xs-tag{display:none}
-.xs.live .xs-lead{display:block;opacity:0;transition:opacity .35s;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.xs-lead line{stroke:url(#xsSilver);stroke:#a9aaad;stroke-width:1.5}
-.xs-lead circle{fill:url(#xsSilver);stroke:#6f7073;stroke-width:1}
-.xs-lead .xs-dot{fill:#2a2a2a;stroke:none}
-.xs.live .xs-tag{display:block;position:absolute;left:0;top:0;max-width:260px;padding:12px 14px 13px;
-  background:linear-gradient(160deg,#fbfbfa 0%,#e2e3e4 42%,#c3c4c6 58%,#ecedee 100%);
-  border:1px solid #9a9b9e;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -14px rgba(0,0,0,.45);
-  color:#1d1d1d;opacity:0;transition:opacity .35s}
+.xs-lead,.xs-tag,.xs-tb{display:none}
+.xs.live .xs-lead{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .4s}
+.xs-lead line{stroke:#eef3ff;stroke-width:1.25}
+.xs-lead circle{fill:var(--bp);stroke:#eef3ff;stroke-width:1.25}
+.xs-lead .xs-dot{fill:#eef3ff;stroke:none}
+.xs.live .xs-tag{display:block;position:absolute;left:0;top:0;width:250px;padding:11px 14px 12px;border:1.25px solid #eef3ff;background:rgba(18,63,134,.86);
+  color:#eef3ff;opacity:0;transition:opacity .4s}
 .xs.live .xs-tag.on,.xs.live .xs-lead.on{opacity:1}
-.xs-tag b{display:block;font-weight:600;font-size:17px;line-height:1.2;margin-bottom:4px}
-.xs-tag span{display:block;font-size:14px;line-height:1.4;color:#3f3f3e}
+.xs-tag-in{transition:opacity .22s}
+.xs-tag-in.swap{opacity:0}
+.xs-tag b{display:block;font-weight:600;font-size:16px;line-height:1.2;margin-bottom:5px;font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:.02em}
+.xs-tag span{display:block;font-size:14px;line-height:1.4;color:rgba(238,243,255,.82)}
+.xs.live .xs-tb{display:grid;grid-template-columns:auto auto;position:absolute;right:0;bottom:24px;border:1.25px solid rgba(238,243,255,.7);font-size:13px;line-height:1.3}
+.xs-tb div{padding:7px 12px;border-right:1px solid rgba(238,243,255,.35);border-bottom:1px solid rgba(238,243,255,.35)}
+.xs-tb div:nth-child(2n){border-right:0}.xs-tb div:nth-last-child(-n+2){border-bottom:0}
+.xs-tb i{display:block;font-style:normal;font-size:11px;color:rgba(238,243,255,.6);font-stretch:75%;font-variation-settings:"wdth" 75}
 .xs-steps{list-style:none;padding:0;margin:0}
 .xs-steps li{min-height:85vh;padding:32px 0}
 .xs-steps h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-weight:600;margin:0 0 10px}
@@ -555,7 +564,8 @@ main > .hero + section{border-top:0}
 .xs:not(.live) .xs-pin{position:relative;top:auto;height:auto;min-height:0}
 .xs:not(.live) .xs-stage{aspect-ratio:2.35/1}
 .xs:not(.live) .xs-steps li{min-height:0;border-top:1px solid var(--rule)}
-@media(max-width:860px){.xs-pin{min-height:0;height:calc(100svh - var(--top))}.xs.live .xs-tag{max-width:210px;padding:10px 12px}.xs-tag b{font-size:15px}.xs-tag span{font-size:13px}}
+@media(max-width:860px){.xs-pin{min-height:0;height:calc(100svh - var(--top))}.xs.live .xs-tag{width:200px;padding:9px 11px}.xs-tag b{font-size:15px}.xs-tag span{font-size:13px}
+  .xs.live .xs-tb{left:0;right:auto;bottom:16px;font-size:12px}.xs-tb div:nth-child(-n+2){display:none}}
 .parts{width:100%;border-collapse:collapse;font-size:16px;align-self:start}
 .parts th,.parts td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .parts th{font-weight:600;white-space:nowrap;padding-right:32px}
@@ -1050,7 +1060,8 @@ html::-webkit-scrollbar{display:none}
 </g></g><g class="bal"><path d="M135 199 L135 292"/><circle cx="135" cy="199" r="4" class="pt"/><circle cx="135" cy="292" r="22"/><text x="135" y="299" text-anchor="middle">1</text></g><g class="bal"><path d="M330 6 L330 -82"/><circle cx="330" cy="6" r="4" class="pt"/><circle cx="330" cy="-82" r="22"/><text x="330" y="-75" text-anchor="middle">2</text></g><g class="bal"><path d="M2 56 L-72 56"/><circle cx="2" cy="56" r="4" class="pt"/><circle cx="-72" cy="56" r="22"/><text x="-72" y="63" text-anchor="middle">3</text></g><g class="bal"><path d="M430 160 L470 292"/><circle cx="430" cy="160" r="4" class="pt"/><circle cx="470" cy="292" r="22"/><text x="470" y="299" text-anchor="middle">4</text></g><g class="bal"><path d="M650 60 L700 -82"/><circle cx="650" cy="60" r="4" class="pt"/><circle cx="700" cy="-82" r="22"/><text x="700" y="-75" text-anchor="middle">5</text></g><g class="bal"><path d="M850 100 L850 292"/><circle cx="850" cy="100" r="4" class="pt"/><circle cx="850" cy="292" r="22"/><text x="850" y="299" text-anchor="middle">6</text></g></svg></div>
           <svg class="xs-lead" aria-hidden="true"><defs><linearGradient id="xsSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#c9cacc"/><stop offset=".55" stop-color="#9c9da0"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs>
             <line x1="0" y1="0" x2="0" y2="0"/><circle r="5"/><circle class="xs-dot" r="2.2"/></svg>
-          <div class="xs-tag" aria-hidden="true"><b></b><span></span></div>
+          <div class="xs-tag" aria-hidden="true"><div class="xs-tag-in"><b></b><span></span></div></div>
+          <div class="xs-tb" aria-hidden="true"><div><i>Part</i>Variable Eraser</div><div><i>Size</i>88 × 24 × 20 mm</div><div><i>Detail</i><span class="xs-tbn">Camera and ring light</span></div><div><i>Rev</i>A</div></div>
         </div>
       </div>
       <ol class="xs-steps">
@@ -2165,28 +2176,27 @@ html::-webkit-scrollbar{display:none}
 })();
 </script>
 <script>
-// "Small outside. Serious inside.": a brushed-silver eraser floats in a pinned stage, glitches now
-// and then, and turns to show each part as its description scrolls past. Not draggable.
+// "Small outside. Serious inside.", drawn as a blueprint: the eraser in white linework floats on
+// blueprint blue, glitches now and then, and the camera moves to each part as its callout scrolls in.
 (function(){
   var box=document.getElementById("x3d"); if(!box) return;
   var stageEl=box.querySelector(".xs-stage"), gl=box.querySelector(".xs-gl"), fx=box.querySelector(".xs-fx");
-  var steps=[].slice.call(box.querySelectorAll(".xs-steps li")), nEl=box.querySelector(".xs-n"), bar=box.querySelector(".xs-bar i");
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, started=false, active=0;
-  var tag=box.querySelector(".xs-tag"), lead=box.querySelector(".xs-lead"), tagT;
-  function fillTag(k){if(!tag) return; tag.classList.remove("on"); lead.classList.remove("on"); clearTimeout(tagT);
-    tagT=setTimeout(function(){tag.querySelector("b").textContent=steps[k].querySelector("h3").textContent;
-      tag.querySelector("span").textContent=steps[k].querySelector("p").textContent; tag.classList.add("on"); lead.classList.add("on")},reduce?0:260)}
-
-  // which part is in view: the step crossing the middle of the screen
+  var steps=[].slice.call(box.querySelectorAll(".xs-steps li"));
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, started=false, active=-1;
+  var tag=box.querySelector(".xs-tag"), tagIn=box.querySelector(".xs-tag-in"), lead=box.querySelector(".xs-lead"), tbn=box.querySelector(".xs-tbn"), tagT;
+  function fillTag(k){
+    var t=steps[k].querySelector("h3").textContent, d=steps[k].querySelector("p").textContent;
+    if(tbn) tbn.textContent=t;
+    if(!tag.classList.contains("on")||reduce){tagIn.querySelector("b").textContent=t;tagIn.querySelector("span").textContent=d;tag.classList.add("on");lead.classList.add("on");return}
+    // words cross-fade; the box itself stays and glides to the new part
+    clearTimeout(tagT); tagIn.classList.add("swap");
+    tagT=setTimeout(function(){tagIn.querySelector("b").textContent=t;tagIn.querySelector("span").textContent=d;tagIn.classList.remove("swap")},220)}
   function pick(){
     var mid=innerHeight*.6, k=0;
     steps.forEach(function(li,i){if(li.getBoundingClientRect().top<mid) k=i});
-    if(k!==active||!steps[k].classList.contains("on")){active=k;
-      steps.forEach(function(li,i){li.classList.toggle("on",i===k)});
-      if(nEl) nEl.textContent=k+1; if(bar) bar.style.width=((k+1)/steps.length*100)+"%";
-      fillTag(k); if(box._onStep) box._onStep(k)}
+    if(k!==active){active=k; if(box.classList.contains("live")) fillTag(k); if(box._onStep) box._onStep(k)}
   }
-  addEventListener("scroll",pick,{passive:true}); addEventListener("resize",pick); pick();
+  addEventListener("scroll",pick,{passive:true}); addEventListener("resize",pick);
 
   function ok(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
   function load(){if(started||!ok())return;started=true;
@@ -2195,142 +2205,129 @@ html::-webkit-scrollbar{display:none}
 
   function build(){
     var T=window.THREE; if(!T) return;
-    var r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1));
-    r.outputEncoding=T.sRGBEncoding; r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; gl.appendChild(r.domElement);
-    var scene=new T.Scene(), cam=new T.PerspectiveCamera(24,1,1,1000);
+    var r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); gl.appendChild(r.domElement);
+    var scene=new T.Scene(), cam=new T.PerspectiveCamera(24,1,1,2000);
+    var WHITE=0xeef3ff;
 
-    // a studio to reflect: soft top light, a bright strip on each side, dark floor
-    var ev=document.createElement("canvas");ev.width=512;ev.height=256;var ex=ev.getContext("2d");
-    var eg=ex.createLinearGradient(0,0,0,256);eg.addColorStop(0,"#f4f4f2");eg.addColorStop(.42,"#8d8d8b");eg.addColorStop(.55,"#3a3a39");eg.addColorStop(1,"#0d0d0d");
-    ex.fillStyle=eg;ex.fillRect(0,0,512,256);
-    ex.fillStyle="rgba(255,255,255,.95)";ex.fillRect(60,40,34,120);ex.fillRect(300,30,60,110);
-    ex.fillStyle="rgba(255,255,255,.55)";ex.fillRect(180,70,18,80);ex.fillRect(440,60,22,90);
-    var et=new T.CanvasTexture(ev);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
-    var pm=new T.PMREMGenerator(r);scene.environment=pm.fromEquirectangular(et).texture;
-    var key=new T.DirectionalLight(0xffffff,.9);key.position.set(-40,90,60);scene.add(key);
-    scene.add(new T.AmbientLight(0xffffff,.12));
-
-    // brushed metal: fine horizontal streaks as a roughness map
-    var bc=document.createElement("canvas");bc.width=256;bc.height=256;var bx=bc.getContext("2d");
-    bx.fillStyle="#7a7a7a";bx.fillRect(0,0,256,256);
-    for(var i=0;i<900;i++){var y=Math.random()*256,a=Math.random()*.25;bx.fillStyle="rgba("+(Math.random()<.5?"255,255,255":"0,0,0")+","+a+")";bx.fillRect(0,y,256,Math.random()*1.4+.3)}
-    var brush=new T.CanvasTexture(bc);brush.wrapS=brush.wrapT=T.RepeatWrapping;brush.repeat.set(.04,.04);
-
-    function rbox(len,h,w,rad,mat){
-      var b=rad*.6,s=new T.Shape(),x0=b,y0=b,x1=len-b,y1=h-b,q=Math.max(.01,rad-b);
+    // every part is drawn the blueprint way: a faint white fill, crisp outline, and dashed hidden edges
+    var parts={};
+    function shape(len,h,rad){var b=rad*.6,s=new T.Shape(),x0=b,y0=b,x1=len-b,y1=h-b,q=Math.max(.01,rad-b);
       s.moveTo(x0+q,y0);s.lineTo(x1-q,y0);s.quadraticCurveTo(x1,y0,x1,y0+q);s.lineTo(x1,y1-q);s.quadraticCurveTo(x1,y1,x1-q,y1);
-      s.lineTo(x0+q,y1);s.quadraticCurveTo(x0,y1,x0,y1-q);s.lineTo(x0,y0+q);s.quadraticCurveTo(x0,y0,x0+q,y0);
-      var geo=new T.ExtrudeGeometry(s,{depth:w-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:10});
-      geo.translate(0,0,-(w-2*b)/2); return new T.Mesh(geo,mat)}
-    function metal(c,rough){return new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),metalness:1,roughness:rough,roughnessMap:brush,envMapIntensity:1.15})}
-    var silver=metal(0xd9dadc,.34), graphite=metal(0x8e8f92,.3);
+      s.lineTo(x0+q,y1);s.quadraticCurveTo(x0,y1,x0,y1-q);s.lineTo(x0,y0+q);s.quadraticCurveTo(x0,y0,x0+q,y0);return s}
+    function boxGeo(len,h,w,rad){var b=rad*.6,geo=new T.ExtrudeGeometry(shape(len,h,rad),{depth:w-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:6});
+      geo.translate(0,0,-(w-2*b)/2);return geo}
+    function draw(name,geo,fill){
+      var o=new T.Group();
+      var face=new T.Mesh(geo,new T.MeshBasicMaterial({color:WHITE,transparent:true,opacity:fill||.05,depthWrite:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+      var eg=new T.EdgesGeometry(geo,28);
+      var line=new T.LineSegments(eg,new T.LineBasicMaterial({color:WHITE,transparent:true,opacity:.9}));
+      var hid=new T.LineSegments(eg,new T.LineDashedMaterial({color:WHITE,transparent:true,opacity:.22,dashSize:1.6,gapSize:1.4,depthTest:false}));
+      hid.computeLineDistances(); hid.renderOrder=-1;
+      o.add(face);o.add(hid);o.add(line);
+      parts[name]={o:o,face:face,line:line,hid:hid,base:fill||.05};return o}
 
-    var g=new T.Group(); // x runs along the eraser, in millimetres, centred
-    var body=rbox(65,20,24,3,silver); g.add(body);
-    var cap=new T.Group(); var capM=rbox(14,18,22,2.5,graphite); cap.add(capM); cap.position.set(65.4,1,0); g.add(cap);
-    var rub=rbox(8.5,12,16,2,new T.MeshStandardMaterial({color:0xf1efe9,roughness:.92,metalness:0})); rub.position.set(14.1,3,0); cap.add(rub);
-    // screen
+    var g=new T.Group();
+    g.add(draw("body",boxGeo(65,20,24,3)));
+    var cap=new T.Group(); cap.position.set(65.4,1,0); g.add(cap);
+    cap.add(draw("cap",boxGeo(14,18,22,2.5)));
+    var rub=draw("rubber",boxGeo(8.5,12,16,2),.1); rub.position.set(14.1,3,0); cap.add(rub);
+    // screen: an outline on the top face with the worked answer on it
     var cv=document.createElement("canvas");cv.width=512;cv.height=160;var cx=cv.getContext("2d");
-    cx.fillStyle="#08090a";cx.fillRect(0,0,512,160);cx.fillStyle="#eef0ec";cx.font="600 44px Archivo, Arial, sans-serif";
-    cx.fillText("2X+3=11",26,62);cx.fillStyle="#9fe0a8";cx.fillText("X = 4",26,124);
-    var tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;
-    var scrMat=new T.MeshStandardMaterial({map:tex,roughness:.12,metalness:.2,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.55});
-    var scr=new T.Mesh(new T.PlaneGeometry(46,15),scrMat); scr.rotation.x=-Math.PI/2; scr.position.set(33,20.06,0); g.add(scr);
+    cx.strokeStyle="#eef3ff";cx.lineWidth=4;cx.strokeRect(4,4,504,152);
+    cx.fillStyle="#eef3ff";cx.font="600 46px Archivo, Arial, sans-serif";cx.fillText("2X+3=11",28,66);cx.fillText("X = 4",28,128);
+    var tex=new T.CanvasTexture(cv);
+    var scr=new T.Mesh(new T.PlaneGeometry(46,15),new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.85,depthWrite:false}));
+    scr.rotation.x=-Math.PI/2; scr.position.set(33,20.05,0); g.add(scr); parts.screen={o:scr,face:scr,base:.85};
     // camera window and ring light underneath
-    var lens=new T.Mesh(new T.CylinderGeometry(2.4,2.4,.6,40),new T.MeshStandardMaterial({color:0x050505,roughness:.08,metalness:.7}));
-    lens.position.set(13.5,-.25,0); g.add(lens);
-    var ringMat=new T.MeshStandardMaterial({color:0xffffff,emissive:0xf4f2ea,emissiveIntensity:.5,roughness:.4});
-    var ring=new T.Mesh(new T.TorusGeometry(4,.6,12,48),ringMat); ring.rotation.x=Math.PI/2; ring.position.set(13.5,-.3,0); g.add(ring);
+    var lensG=new T.Group(); lensG.position.set(13.5,-.35,0); g.add(lensG);
+    var ringGeo=new T.TorusGeometry(4,.6,10,48); var ring=draw("ring",ringGeo,.12); ring.rotation.x=Math.PI/2; lensG.add(ring);
+    var lens=draw("lens",new T.CylinderGeometry(2.4,2.4,.6,40),.18); lensG.add(lens);
     // USB-C
-    var port=rbox(1.2,3.2,9,1.4,new T.MeshStandardMaterial({color:0x0a0a0a,roughness:.4,metalness:.5})); port.rotation.y=Math.PI/2; port.position.set(-.7,8.4,0); g.add(port);
-    // battery, seen through the body on its step
-    var batMat=new T.MeshStandardMaterial({color:0x2b2f33,roughness:.5,metalness:.3,emissive:0x8fd3ff,emissiveIntensity:0,transparent:true,opacity:0});
-    var bat=rbox(34,7,18,1.5,batMat); bat.position.set(22,3,0); g.add(bat);
-    // a thin glow line to point at the current part
+    var port=draw("port",boxGeo(1.2,3.2,9,1.4),.12); port.rotation.y=Math.PI/2; port.position.set(-.7,8.4,0); g.add(port);
+    // battery inside the body
+    var bat=draw("battery",boxGeo(34,7,18,1.5),.08); bat.position.set(22,3,0); g.add(bat);
+    // centre line along the eraser, as on a drawing
+    var cl=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(-10,10,0),new T.Vector3(98,10,0)]),new T.LineDashedMaterial({color:WHITE,transparent:true,opacity:.28,dashSize:6,gapSize:2.5}));
+    cl.computeLineDistances(); g.add(cl);
+
     g.position.set(-43.75,-10,0); var pivot=new T.Group(); pivot.add(g); scene.add(pivot);
-    // soft shadow far below, so it reads as floating
-    var sh=document.createElement("canvas");sh.width=sh.height=128;var sx=sh.getContext("2d");
-    var gr=sx.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
-    var shadow=new T.Mesh(new T.PlaneGeometry(120,36),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));
-    shadow.rotation.x=-Math.PI/2; shadow.position.set(0,-30,0); scene.add(shadow);
 
-    // one pose per part: how the eraser turns, how close to come, and the point (on the model) to lean toward
+    // which drawn parts belong to each detail
+    var FOCUS=[["ring","lens"],["screen"],["port"],["battery"],["cap"],["rubber"]];
     var POSE=[
-      {yaw:-.45,pitch:-1.05,zoom:.82,p:[13.5,-.3,0]},  // camera and ring light, from below
-      {yaw:-.12,pitch:.98, zoom:.82,p:[33,20,0]},     // screen, from above
-      {yaw:1.15,pitch:.22, zoom:.8, p:[-.7,8.4,0]},    // USB-C, the end
-      {yaw:-.45,pitch:.32, zoom:.95,p:[39,6.5,0]},    // battery, seen through
-      {yaw:-.55,pitch:.34, zoom:.95,p:[70,10,0]},          // magnetic cap, pulls away
-      {yaw:-1.2,pitch:.24, zoom:.82,p:[84,8,0]}          // rubber end
+      {yaw:-.5, pitch:-1.0,roll:.12, zoom:.62,p:[13.5,-.3,0]},   // camera and ring light, from below
+      {yaw:-.08,pitch:1.05,roll:-.06,zoom:.66,p:[33,20,0]},      // screen, from above
+      {yaw:1.2, pitch:.26, roll:.05, zoom:.55,p:[-.7,8.4,0]},    // USB-C, the end
+      {yaw:-.42,pitch:.3,  roll:0,   zoom:.78,p:[39,6.5,0]},     // battery, seen through
+      {yaw:-.62,pitch:.36, roll:-.08,zoom:.7, p:[72,10,0]},      // magnetic cap, pulls away
+      {yaw:-1.2,pitch:.26, roll:.06, zoom:.56,p:[84,8,0]}        // rubber end
     ];
-    var cur={yaw:-.6,pitch:.4,zoom:1.1,px:43.75,py:10,pz:0,see:0,open:0}, tgt={}, stepK=0;
-    function setStep(k){stepK=k;var p=POSE[k];tgt.yaw=p.yaw;tgt.pitch=p.pitch;tgt.zoom=p.zoom;tgt.px=p.p[0];tgt.py=p.p[1];tgt.pz=p.p[2];
+    var cur={yaw:-.6,pitch:.4,roll:0,zoom:.9,px:43.75,py:10,pz:0,see:0,open:0}, tgt={}, stepK=0;
+    function setStep(k){stepK=k;var p=POSE[k];tgt.yaw=p.yaw;tgt.pitch=p.pitch;tgt.roll=p.roll;tgt.zoom=p.zoom;tgt.px=p.p[0];tgt.py=p.p[1];tgt.pz=p.p[2];
       tgt.see=k===3?1:0;tgt.open=k===4?1:0;
-      if(reduce) for(var q in tgt) cur[q]=tgt[q]; glitch(260)}
-    box._onStep=setStep; setStep(active);
+      if(reduce) for(var q in tgt) cur[q]=tgt[q]; glitch(240)}
 
-    // glitch: copy the frame into slices that jump sideways, with a red and cyan split
     var fc=fx.getContext("2d"), gUntil=0, nextG=performance.now()+2500;
     function glitch(ms){if(reduce) return; gUntil=performance.now()+ms}
     function drawGlitch(t){
       var W=fx.width,H=fx.height,src=r.domElement; fc.clearRect(0,0,W,H);
-      fc.globalCompositeOperation="source-over"; fc.drawImage(src,0,0,W,H);
-      fc.globalCompositeOperation="lighter";
-      fc.globalAlpha=.55; fc.drawImage(src,-6*devicePixelRatio,0,W,H);
-      fc.globalCompositeOperation="source-over"; fc.globalAlpha=1;
+      fc.globalAlpha=1; fc.drawImage(src,0,0,W,H);
+      fc.globalAlpha=.5; fc.drawImage(src,-7*devicePixelRatio,0,W,H); fc.globalAlpha=1;
       var n=5+((t/40)|0)%4;
-      for(var i=0;i<n;i++){var y=Math.random()*H,h=Math.random()*H*.08+2,dx=(Math.random()-.5)*W*.09;
-        fc.drawImage(src,0,y,W,h,dx,y,W,h)}
-      fc.fillStyle="rgba(120,230,255,.18)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
-      fc.fillStyle="rgba(255,80,110,.16)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
+      for(var i=0;i<n;i++){var y=Math.random()*H,h=Math.random()*H*.08+2,dx=(Math.random()-.5)*W*.1; fc.clearRect(0,y,W,h); fc.drawImage(src,0,y,W,h,dx,y,W,h)}
+      fc.fillStyle="rgba(238,243,255,.35)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
     }
 
-    // the callout: a dot on the part, a line out to a small silver box beside the eraser
+    // the callout glides after its part; the dot sits on the part
     var ln=lead.querySelector("line"), c1=lead.querySelectorAll("circle")[0], c2=lead.querySelectorAll("circle")[1], pv=new T.Vector3();
+    var tl=null, tt=null;
     function placeTag(){
-      var P0=POSE[stepK].p; pv.set(P0[0],P0[1],P0[2]); if(stepK===4) pv.x+=cur.open*9;
+      var P0=POSE[stepK].p; pv.set(P0[0],P0[1],P0[2]); if(stepK>=4) pv.x+=cur.open*9;
       pv.applyMatrix4(g.matrixWorld).project(cam);
       var x=(pv.x+1)/2*w, y=(1-pv.y)/2*h, tw=tag.offsetWidth, th=tag.offsetHeight, mob=w<600;
-      var side=x<w/2?-1:1, dx=mob?Math.min(70,w*.16):Math.min(220,w*.17), dy=mob?-h*.24:-h*.2;
-      var bx=x+side*dx, by=y+dy;
-      var left=side>0?bx:bx-tw; left=Math.max(12,Math.min(w-tw-12,left));
-      var top=Math.max(12,Math.min(h-th-12,by-th));
-      tag.style.transform="translate("+left.toFixed(1)+"px,"+top.toFixed(1)+"px)";
-      var ex=side>0?left:left+tw, ey=top+th;
+      var side=x<w/2?-1:1, dx=mob?Math.min(60,w*.14):Math.min(240,w*.18), dy=mob?-h*.22:-h*.2;
+      var left=side>0?x+dx:x-dx-tw; left=Math.max(12,Math.min(w-tw-12,left));
+      var top=Math.max(12,Math.min(h-th-12,y+dy-th));
+      if(tl===null||reduce){tl=left;tt=top} else {tl+=(left-tl)*.12;tt+=(top-tt)*.12}
+      tag.style.transform="translate("+tl.toFixed(1)+"px,"+tt.toFixed(1)+"px)";
+      var ex=x<tl?tl:x>tl+tw?tl+tw:x, ey=y<tt?tt:tt+th;
       ln.setAttribute("x1",x.toFixed(1));ln.setAttribute("y1",y.toFixed(1));ln.setAttribute("x2",ex.toFixed(1));ln.setAttribute("y2",ey.toFixed(1));
       c1.setAttribute("cx",x.toFixed(1));c1.setAttribute("cy",y.toFixed(1));c2.setAttribute("cx",x.toFixed(1));c2.setAttribute("cy",y.toFixed(1));
     }
+
     var w=0,h=0,visible=true;
-    function size(){w=gl.clientWidth;h=gl.clientHeight;r.setSize(w,h,false);fx.width=r.domElement.width;fx.height=r.domElement.height;cam.aspect=w/h;cam.updateProjectionMatrix()}
-    size(); addEventListener("resize",size);
+    function size(){w=gl.clientWidth;h=gl.clientHeight;if(!w||!h)return;r.setSize(w,h,false);fx.width=r.domElement.width;fx.height=r.domElement.height;cam.aspect=w/h;cam.updateProjectionMatrix()}
     new IntersectionObserver(function(e){visible=e[0].isIntersecting},{}).observe(stageEl);
 
     var t0=performance.now(), target=new T.Vector3();
     function frame(now){
       requestAnimationFrame(frame); if(!visible) return;
-      var t=(now-t0)/1000, e=reduce?1:.06;
+      var t=(now-t0)/1000, e=reduce?1:.055;
       for(var q in tgt) cur[q]+=(tgt[q]-cur[q])*e;
-      var bob=reduce?0:Math.sin(t*1.1)*2.2, sway=reduce?0:Math.sin(t*.55)*.06;
-      pivot.position.y=bob; pivot.rotation.set(cur.pitch,cur.yaw+sway,reduce?0:Math.sin(t*.8)*.025);
-      shadow.scale.setScalar(1-bob*.03); shadow.material.opacity=.85-bob*.04;
-      // distance that fits about 100 mm across 80% of the stage width, then zoom in per part
-      var tanH=Math.tan(cam.fov*Math.PI/360), base=Math.max(100/(cam.aspect>1.3?.5:.72)/(2*tanH*cam.aspect),70/.5/(2*tanH));
-      pivot.updateMatrixWorld(); target.set(cur.px,cur.py,cur.pz).applyMatrix4(g.matrix).applyMatrix4(pivot.matrixWorld).multiplyScalar(.2);
-      target.y-=bob*.5;
-      cam.position.set(target.x,target.y+base*cur.zoom*.08,target.z+base*cur.zoom); cam.lookAt(target);
-      // the battery shows through a thinned body
-      silver.transparent=cur.see>.02; silver.opacity=1-cur.see*.78; silver.depthWrite=cur.see<.5;
-      batMat.opacity=cur.see; batMat.emissiveIntensity=cur.see*(.35+.15*Math.sin(t*3));
+      var bob=reduce?0:Math.sin(t*1.1)*1.6, sway=reduce?0:Math.sin(t*.55)*.05;
+      pivot.position.y=bob; pivot.rotation.set(cur.pitch,cur.yaw+sway,cur.roll+(reduce?0:Math.sin(t*.8)*.02));
+      // camera: frame about 100 mm, then come in close on the part
+      var tanH=Math.tan(cam.fov*Math.PI/360), base=Math.max(100/(cam.aspect>1.3?.62:.86)/(2*tanH*cam.aspect),60/.6/(2*tanH));
+      pivot.updateMatrixWorld();
+      target.set(cur.px,cur.py,cur.pz).applyMatrix4(g.matrix).applyMatrix4(pivot.matrixWorld).multiplyScalar(.45);
+      cam.position.set(target.x,target.y+base*cur.zoom*.06,target.z+base*cur.zoom); cam.lookAt(target);
+      // the current part is drawn bright, the rest steps back
+      var hot=FOCUS[stepK];
+      for(var n in parts){var P=parts[n], on=hot.indexOf(n)>=0;
+        if(P.line){P.line.material.opacity+=((on?1:.55)-P.line.material.opacity)*.1;
+          P.face.material.opacity+=((on?.16+.06*Math.sin(t*3):P.base)-P.face.material.opacity)*.1}
+        else P.face.material.opacity+=((on?1:.6)-P.face.material.opacity)*.1}
+      parts.body.face.material.opacity=parts.body.base*(1-cur.see*.8); parts.body.line.material.opacity*=1-cur.see*.45;
       cap.position.x=65.4+cur.open*9;
-      ringMat.emissiveIntensity=stepK===0?.9+.3*Math.sin(t*4):.45;
-      scrMat.emissiveIntensity=stepK===1?.85:.5;
-      r.render(scene,cam);
-      placeTag();
+      r.render(scene,cam); placeTag();
       if(!reduce&&now>nextG){glitch(140+Math.random()*160);nextG=now+3200+Math.random()*3800}
       var on=now<gUntil; stageEl.classList.toggle("glitch",on); if(on) drawGlitch(now);
     }
-    box.classList.add("live"); size(); if(window.ResizeObserver) new ResizeObserver(size).observe(gl); pick(); requestAnimationFrame(frame);
+    box._onStep=setStep;
+    box.classList.add("live"); size(); if(window.ResizeObserver) new ResizeObserver(size).observe(gl);
+    active=-1; pick(); requestAnimationFrame(frame);
   }
+  pick();
 })();
 </script>
 
