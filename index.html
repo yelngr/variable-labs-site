@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Variable Labs | The graphing calculator with AI hidden inside</title>
 <meta name="description" content="A graphing calculator with a camera and AI hidden inside. Scan a problem and read the steps on its own screen. Built by hand in Los Angeles, $319.">
 <style>
@@ -977,6 +980,26 @@ html::-webkit-scrollbar{display:none}
 .pk-light button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .pk-light button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .disc[hidden]{display:none!important}
+[data-mode][hidden]{display:none}
+.dvi{filter:drop-shadow(0 16px 14px rgba(0,0,0,.26))}
+.eraser .sheet,.step svg,.tutor svg,.make .sheet{overflow:visible}
+.make .eng{letter-spacing:.14em;fill:rgba(20,20,22,.62)}
+.make .opts{align-self:center}
+.make .opts .lede{margin-bottom:28px}
+.xs-fallback img{max-width:min(620px,86%);height:auto}
+.xs-gl{filter:drop-shadow(0 0 9px rgba(70,160,255,.28))}
+.dr-thumb{position:relative;overflow:hidden}
+.dr-thumb img{max-width:42px;max-height:50px;width:auto;height:auto;display:block}
+.dr-thumb img.t2a,.dr-thumb img.t2b,.dr-thumb img.tsb{position:absolute;max-width:38px}
+.dr-thumb img.t2a{left:3px;top:6px}.dr-thumb img.t2b{right:3px;bottom:7px}
+.dr-thumb img.tsa{position:absolute;left:6px;top:4px;max-height:46px}.dr-thumb img.tsb{right:2px;bottom:4px;max-width:32px}
+.co-sum .dr-thumb{overflow:visible}
+.dr-name .dr-qty{display:inline-flex}
+.dr-down{display:block;width:fit-content;margin:6px 0 2px;padding:0;border:0;background:none;color:rgba(219,218,215,.8);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.dr-down:hover{color:#fff}
+.dr-down:focus-visible{outline:2px solid #dbdad7;outline-offset:3px}
+.dr-name .dr-qty{cursor:default}.dr-down,.dr-qty button{cursor:pointer}
+.socials a{padding:10px}.socials{margin-left:-10px;gap:6px}.socials svg{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -1039,8 +1062,8 @@ html::-webkit-scrollbar{display:none}
     <p class="dr-big">Nothing here yet</p>
     <p class="dr-sub">Start with one of these.</p>
     <ul class="dr-list">
-      <li data-page="calculator"><span class="dr-thumb"><svg viewBox="0 0 40 56" aria-hidden="true"><rect x="7" y="2" width="26" height="52" rx="6" fill="#2b2b2b" stroke="rgba(219,218,215,.4)"/><rect x="11" y="7" width="18" height="12" rx="2" fill="#a9b3a0"/><g fill="#4a4a4a"><rect x="11" y="24" width="4" height="3" rx="1"/><rect x="18" y="24" width="4" height="3" rx="1"/><rect x="25" y="24" width="4" height="3" rx="1"/><rect x="11" y="31" width="4" height="3" rx="1"/><rect x="18" y="31" width="4" height="3" rx="1"/><rect x="25" y="31" width="4" height="3" rx="1"/><rect x="11" y="38" width="4" height="3" rx="1"/><rect x="18" y="38" width="4" height="3" rx="1"/><rect x="25" y="38" width="4" height="3" rx="1"/><rect x="11" y="45" width="4" height="3" rx="1"/><rect x="18" y="45" width="4" height="3" rx="1"/><rect x="25" y="45" width="4" height="3" rx="1" fill="#dbdad7"/></g></svg></span><span class="dr-name">Variable Graphing Calculator<small>Launching soon</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
-      <li data-page="eraser"><span class="dr-thumb"><svg viewBox="0 0 56 40" aria-hidden="true"><rect x="2" y="12" width="40" height="16" rx="4" fill="#2b2b2b" stroke="rgba(219,218,215,.4)"/><rect x="5" y="15" width="31" height="10" rx="2" fill="#3a3a3a"/><text x="9" y="23" font-size="7" font-weight="700" fill="#f3f2ef" font-family="Archivo">X=4</text><rect x="42" y="12" width="7" height="16" rx="2" fill="#dbdad7"/><rect x="48" y="14" width="6" height="12" rx="1.5" fill="#f3f2ef" stroke="rgba(34,34,34,.25)"/></svg></span><span class="dr-name">Variable Eraser<small>Pre-order</small></span><span class="dr-price">$79</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
+      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Launching soon</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
+      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Pre-order</small></span><span class="dr-price">$79</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
     </ul>
   </div>
   <div class="dr-full" hidden>
@@ -1120,10 +1143,11 @@ html::-webkit-scrollbar{display:none}
   <div class="wrap">
     <div>
       <h2>Try the menu.</h2>
-      <p class="lede" style="margin-top:24px">Variable runs right on the calculator. Pick an option with the arrow keys, scan or type a question, and read the answer in place.</p>
+      <p class="lede" style="margin-top:24px">Variable runs right on the calculator. Move with the up and down arrows, pick with the right arrow, and press CLEAR to go back.</p>
       <dl class="facts">
         <div><dt>Ask by photo</dt><dd>Point the back of the calculator at the problem and read the answer on the front.</dd></div>
         <div><dt>Ask by typing</dt><dd>Type a question on the keypad and follow up on the last answer.</dd></div>
+        <div><dt>Phone Mirror</dt><dd>Scan a whole page with your phone, then flip through the answers with the left and right arrows. Part of Variable Plus.</dd></div>
         <div><dt>Graph it</dt><dd>One key sends the answer's function to Y1 and draws it.</dd></div>
       </dl>
     </div>
@@ -1160,34 +1184,15 @@ html::-webkit-scrollbar{display:none}
 <path d="M0 10 H875" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <rect x="379.5" y="-4" width="116" height="28" fill="var(--paper)" stroke="none"/>
 <text x="437.5" y="16" text-anchor="middle">88 mm</text></g>
-<g transform="translate(0 60)"><g class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)" class="screen"><rect width="557" height="152" fill="#2a2a2a"/>
+<g class="dvi"><image x="-30" y="34.900000000000006" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 97) scale(.9605)" class="screen"><rect width="557" height="152" fill="#050606"/>
 <text x="16" y="22" class="s-meta">Algebra II</text><text x="541" y="22" class="s-meta" text-anchor="end">82%</text>
 <line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
 <text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#hglare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
-</g></g>
+<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g></g>
 <g class="dim"><path d="M885 60 H938 M885 280 H938"/>
 <path d="M930 60 V280" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="948" y="176.0">22</text></g>
-<g transform="translate(0 360)"><g class="dv dv2">
-<rect class="ol rub" x="790" y="40" width="85" height="120" rx="8"/>
-<path class="ol body" d="M10 0 H650 V200 H10 A10 10 0 0 1 0 190 V10 A10 10 0 0 1 10 0 Z"/>
-<rect x="6" y="3" width="638" height="10" fill="#222222"/>
-<rect class="band" x="1" y="115" width="649" height="20"/>
-<rect x="280" y="54" width="40" height="30" rx="12" fill="#222222"/><rect x="440" y="54" width="40" height="30" rx="12" fill="#222222"/>
-<path d="M45 196 H225" stroke="#222222" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M2 37 V75" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
-
-<path class="ol cap" d="M650 0 H770 A20 20 0 0 1 790 20 V180 A20 20 0 0 1 770 200 H650 Z"/>
-<path d="M672 0 V200 M690 0 V200 M708 0 V200" stroke="#222222" stroke-width="1.5" opacity=".35"/>
-</g></g>
+<g class="dvi"><image x="-30" y="324.9" width="940" height="270.25" href="img/er_flat_s.webp"/></g>
 <g class="dim"><path d="M885 360 H938 M885 560 H938"/>
 <path d="M930 360 V560" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="948" y="466.0">20</text></g>
@@ -1210,24 +1215,9 @@ html::-webkit-scrollbar{display:none}
     <div class="xs" id="x3d">
       <div class="xs-pin">
         <div class="xs-stage" role="img" aria-label="The Variable Eraser in brushed silver, turning to show each of its six key parts">
-          <div class="xs-gl"></div>
+          <div class="xs-gl"><canvas aria-hidden="true"></canvas></div>
           <canvas class="xs-fx" aria-hidden="true"></canvas>
-          <div class="xs-fallback"><svg class="sheet" viewBox="-110 -120 1010 440" role="img" aria-label="Side view of the eraser with its six key parts numbered"><defs>
-<marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
-<linearGradient id="kglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g transform="translate(0 0)"><g class="dv dv2">
-<rect class="ol rub" x="790" y="40" width="85" height="120" rx="8"/>
-<path class="ol body" d="M10 0 H650 V200 H10 A10 10 0 0 1 0 190 V10 A10 10 0 0 1 10 0 Z"/>
-<rect x="6" y="3" width="638" height="10" fill="#222222"/>
-<rect class="band" x="1" y="115" width="649" height="20"/>
-<rect x="280" y="54" width="40" height="30" rx="12" fill="#222222"/><rect x="440" y="54" width="40" height="30" rx="12" fill="#222222"/>
-<path d="M45 196 H225" stroke="#222222" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M2 37 V75" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
-
-<path class="ol cap" d="M650 0 H770 A20 20 0 0 1 790 20 V180 A20 20 0 0 1 770 200 H650 Z"/>
-<path d="M672 0 V200 M690 0 V200 M708 0 V200" stroke="#222222" stroke-width="1.5" opacity=".35"/>
-</g></g><g class="bal"><path d="M135 199 L135 292"/><circle cx="135" cy="199" r="4" class="pt"/><circle cx="135" cy="292" r="22"/><text x="135" y="299" text-anchor="middle">1</text></g><g class="bal"><path d="M330 6 L330 -82"/><circle cx="330" cy="6" r="4" class="pt"/><circle cx="330" cy="-82" r="22"/><text x="330" y="-75" text-anchor="middle">2</text></g><g class="bal"><path d="M2 56 L-72 56"/><circle cx="2" cy="56" r="4" class="pt"/><circle cx="-72" cy="56" r="22"/><text x="-72" y="63" text-anchor="middle">3</text></g><g class="bal"><path d="M430 160 L470 292"/><circle cx="430" cy="160" r="4" class="pt"/><circle cx="470" cy="292" r="22"/><text x="470" y="299" text-anchor="middle">4</text></g><g class="bal"><path d="M650 60 L700 -82"/><circle cx="650" cy="60" r="4" class="pt"/><circle cx="700" cy="-82" r="22"/><text x="700" y="-75" text-anchor="middle">5</text></g><g class="bal"><path d="M850 100 L850 292"/><circle cx="850" cy="100" r="4" class="pt"/><circle cx="850" cy="292" r="22"/><text x="850" y="299" text-anchor="middle">6</text></g></svg></div>
+          <div class="xs-fallback"><img src="img/er_hero.webp" alt="" loading="lazy"></div>
           <svg class="xs-lead" aria-hidden="true"><defs><linearGradient id="xsSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#c9cacc"/><stop offset=".55" stop-color="#9c9da0"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs>
             <line x1="0" y1="0" x2="0" y2="0"/><circle r="5"/><circle class="xs-dot" r="2.2"/></svg>
           <div class="xs-tag" aria-hidden="true"><div class="xs-tag-in"><b></b><span></span></div></div>
@@ -1256,17 +1246,9 @@ html::-webkit-scrollbar{display:none}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s1glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g transform="translate(0 0)"><g class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="40" x2="557" y2="40" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="68" x2="557" y2="68" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="96" x2="557" y2="96" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="124" x2="557" y2="124" stroke="#b9c4d6" stroke-width="1.5"/><line x1="52" y1="0" x2="52" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="40" x2="557" y2="40" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="68" x2="557" y2="68" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="96" x2="557" y2="96" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="124" x2="557" y2="124" stroke="#b9c4d6" stroke-width="1.5"/><line x1="52" y1="0" x2="52" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
 <text x="140" y="94" class="s-hand">3.  2x + 3 = 11</text><path d="M110 64 V48 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 64 V48 H414" fill="none" stroke="#222222" stroke-width="4"/><path d="M110 106 V122 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 106 V122 H414" fill="none" stroke="#222222" stroke-width="4"/>
-<rect width="557" height="26" fill="#222222" opacity=".88"/><text x="14" y="18" class="s-meta" fill="#f3f2ef">Live preview</text><text x="543" y="18" class="s-meta" fill="#f3f2ef" text-anchor="end">Release to scan</text></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#s1glare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
-</g></g></svg>
+<rect width="557" height="26" fill="#222222" opacity=".88"/><text x="14" y="18" class="s-meta" fill="#f3f2ef">Live preview</text><text x="543" y="18" class="s-meta" fill="#f3f2ef" text-anchor="end">Release to scan</text></g></g></svg>
         <h3>Hold the side button</h3>
         <p>The screen turns into a viewfinder so you can line up the problem. Keep it about a hand's width above the page.</p>
       </div>
@@ -1276,17 +1258,9 @@ html::-webkit-scrollbar{display:none}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s2glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g transform="translate(0 0)"><g class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)" class="screen"><rect width="557" height="152" fill="#2a2a2a"/>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#050606"/>
 <circle cx="250" cy="70" r="7" fill="#f3f2ef"/><circle cx="278" cy="70" r="7" fill="#f3f2ef" opacity=".6"/><circle cx="306" cy="70" r="7" fill="#f3f2ef" opacity=".3"/>
-<text x="278.5" y="112" class="s-step" text-anchor="middle">Reading the problem</text></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#s2glare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
-</g></g></svg>
+<text x="278.5" y="112" class="s-step" text-anchor="middle">Reading the problem</text></g></g></svg>
         <h3>Let go to scan</h3>
         <p>The ring light flashes once and the photo goes to the AI over Wi-Fi or your phone's hotspot.</p>
       </div>
@@ -1296,19 +1270,11 @@ html::-webkit-scrollbar{display:none}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s3glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g transform="translate(0 0)"><g class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)" class="screen"><rect width="557" height="152" fill="#2a2a2a"/>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#050606"/>
 <text x="16" y="22" class="s-meta">Algebra II</text><text x="541" y="22" class="s-meta" text-anchor="end">82%</text>
 <line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
 <text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#s3glare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
-</g></g></svg>
+<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g></g></svg>
         <h3>Read the answer</h3>
         <p>A few seconds later it's on top: the answer in large type, the working beside it. The full explanation waits in the app.</p>
       </div>
@@ -1332,25 +1298,19 @@ html::-webkit-scrollbar{display:none}
 <linearGradient id="tglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
 </defs>
-<g transform="translate(0 0)" class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)"><g data-mode="hints"><rect width="557" height="152" fill="#2a2a2a"/>
+<g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/>
+<g transform="translate(59.5 37) scale(.9605)" class="screen"><g data-mode="hints"><rect width="557" height="152" fill="#050606"/>
 <text x="16" y="22" class="s-meta">Hint 1 of 3</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
 <text x="16" y="76" class="s-mid">Get x by itself.</text>
 <text x="16" y="112" class="s-step">What could you subtract from both sides?</text>
-<text x="16" y="138" class="s-meta">Press next for another hint</text></g><g data-mode="steps" hidden><rect width="557" height="152" fill="#2a2a2a"/>
+<text x="16" y="138" class="s-meta">Press next for another hint</text></g><g data-mode="steps" hidden><rect width="557" height="152" fill="#050606"/>
 <text x="16" y="22" class="s-meta">Step 2 of 3</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
 <text x="16" y="66" class="s-step">2x + 3 = 11</text>
 <text x="16" y="94" class="s-step">Subtract 3 from both sides:  2x = 8</text>
-<text x="16" y="130" class="s-mid">Now divide. What is x?</text></g><g data-mode="full" hidden><rect width="557" height="152" fill="#2a2a2a"/>
+<text x="16" y="130" class="s-mid">Now divide. What is x?</text></g><g data-mode="full" hidden><rect width="557" height="152" fill="#050606"/>
 <text x="16" y="22" class="s-meta">Answer</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
 <text x="16" y="104" class="s-big">x = 4</text>
 <text x="300" y="60" class="s-step">2x + 3 = 11</text><text x="300" y="86" class="s-step">2x = 8</text><text x="300" y="112" class="s-step">x = 4</text><text x="300" y="138" class="s-meta">Check: 2(4) + 3 = 11</text></g></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#tglare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
 </g></svg></div>
   </div>
 </section>
@@ -1386,57 +1346,23 @@ html::-webkit-scrollbar{display:none}
   <div class="wrap">
     <div>
       <h2 style="margin-bottom:40px">Make it yours.</h2>
-      <svg class="sheet" viewBox="-20 -20 920 600" role="img" aria-label="Your eraser in the colors you picked, from the top and the side">
+      <svg class="sheet" viewBox="-20 -20 920 600" role="img" aria-label="The silver eraser from the top and the side, with your engraving">
 <defs>
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="mglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
 </defs>
-<g transform="translate(0 0)"><g class="dv">
-<path class="ol body" d="M40 0 H650 V220 H40 A40 40 0 0 1 0 180 V40 A40 40 0 0 1 40 0 Z"/>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="#222222"/>
-<g transform="translate(54 34)" class="screen"><rect width="557" height="152" fill="#1c1c1c"/>
-<text x="278.5" y="62" class="s-step" text-anchor="middle">Tap your code</text><circle cx="224" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="260" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="296" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/><circle cx="332" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/></g>
-<rect x="6" y="6" width="638" height="208" rx="34" fill="url(#mglare)"/>
-<rect class="ol rub" x="790" y="20" width="85" height="180" rx="10"/>
-<path class="ol cap" d="M650 0 H750 A40 40 0 0 1 790 40 V180 A40 40 0 0 1 750 220 H650 Z"/>
-<path d="M670 34 V186 M688 34 V186 M706 34 V186" stroke="#222222" stroke-width="2" opacity=".45"/>
-</g></g>
-<g transform="translate(0 330)"><g class="dv dv2">
-<rect class="ol rub" x="790" y="40" width="85" height="120" rx="8"/>
-<path class="ol body" d="M10 0 H650 V200 H10 A10 10 0 0 1 0 190 V10 A10 10 0 0 1 10 0 Z"/>
-<rect x="6" y="3" width="638" height="10" fill="#222222"/>
-<rect class="band" x="1" y="115" width="649" height="20"/>
-<rect x="280" y="54" width="40" height="30" rx="12" fill="#222222"/><rect x="440" y="54" width="40" height="30" rx="12" fill="#222222"/>
-<path d="M45 196 H225" stroke="#222222" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M2 37 V75" stroke="#222222" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="325" y="176" class="eng" text-anchor="middle"></text>
-<path class="ol cap" d="M650 0 H770 A20 20 0 0 1 790 20 V180 A20 20 0 0 1 770 200 H650 Z"/>
-<path d="M672 0 V200 M690 0 V200 M708 0 V200" stroke="#222222" stroke-width="1.5" opacity=".35"/>
-</g></g>
+<g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#050606"/>
+<text x="278.5" y="62" class="s-step" text-anchor="middle">Tap your code</text><circle cx="224" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="260" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="296" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/><circle cx="332" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/></g></g>
+<g class="dvi"><image x="-30" y="294.9" width="940" height="270.25" href="img/er_flat_s.webp"/><text x="325" y="492" class="eng" text-anchor="middle"></text></g>
 </svg>
     </div>
     <form class="opts" onsubmit="return false">
-      <fieldset class="opt"><legend>Body</legend>
-        <div class="sw" data-target="--body">
-          <label><input type="radio" name="body" value="#222222" data-name="Ink" checked><span><i style="background:#222"></i>Ink</span></label>
-          <label><input type="radio" name="body" value="#dbdad7" data-name="Stone"><span><i style="background:#dbdad7"></i>Stone</span></label>
-          <label><input type="radio" name="body" value="#8a8f86" data-name="Sage"><span><i style="background:#8a8f86"></i>Sage</span></label>
-          <label><input type="radio" name="body" value="#a7826b" data-name="Clay"><span><i style="background:#a7826b"></i>Clay</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="opt"><legend>Cap and band</legend>
-        <div class="sw" data-target="--accent">
-          <label><input type="radio" name="acc" value="#dbdad7" data-name="Stone" checked><span><i style="background:#dbdad7"></i>Stone</span></label>
-          <label><input type="radio" name="acc" value="#3a3a3a" data-name="Graphite"><span><i style="background:#3a3a3a"></i>Graphite</span></label>
-          <label><input type="radio" name="acc" value="#f3f2ef" data-name="White"><span><i style="background:#f3f2ef"></i>White</span></label>
-          <label><input type="radio" name="acc" value="#c8432f" data-name="Signal"><span><i style="background:#c8432f"></i>Signal</span></label>
-        </div>
-      </fieldset>
+      <p class="lede">Every eraser comes in brushed silver. Add your initials or a short name to the side.</p>
       <fieldset class="opt"><legend><label for="eng">Engraving, up to 10 letters, $9.99</label></legend>
         <input class="eng-in" id="eng" maxlength="10" autocomplete="off" placeholder="Your initials">
       </fieldset>
-      <div class="total"><span id="sum">Ink body, Stone cap</span><b id="tot">$79</b></div>
+      <div class="total"><span id="sum">Silver</span><b id="tot">$79</b></div>
     </form>
   </div>
 </section>
@@ -1512,8 +1438,8 @@ html::-webkit-scrollbar{display:none}
         <span>© 2026 Variable Labs</span>
         <span>Built and tested by hand in Los Angeles, California</span>
         <nav class="socials" aria-label="Social">
-          <a href="https://www.instagram.com/variablelabs" target="_blank" rel="noopener" aria-label="Variable Labs on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#d9dadc" stroke="none"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g></svg><span>@variablelabs</span></a>
-          <a href="https://www.tiktok.com/@variablelabs" target="_blank" rel="noopener" aria-label="Variable Labs on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g></svg><span>@variablelabs</span></a>
+          <a href="https://www.instagram.com/variablelabs" target="_blank" rel="noopener" aria-label="Variable Labs on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#d9dadc" stroke="none"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g></svg></a>
+          <a href="https://www.tiktok.com/@variablelabs" target="_blank" rel="noopener" aria-label="Variable Labs on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g></svg></a>
         </nav>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="footGlint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
@@ -1854,67 +1780,76 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   var btns=document.querySelectorAll(".seg button"), note=document.querySelector(".tutor .note");
   btns.forEach(function(b){b.addEventListener("click",function(){
     btns.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-    document.querySelectorAll("[data-mode]").forEach(function(g){g.hidden=g.dataset.mode!==b.dataset.m});
+    document.querySelectorAll("[data-mode]").forEach(function(g){g.toggleAttribute("hidden",g.dataset.mode!==b.dataset.m)});
     note.textContent=notes[b.dataset.m];
   })});
 })();
 
-// calculator menu (mirrors VARIABLE.8xp)
+// calculator menu (mirrors the VARIABLE program, 1.2.0)
 (function(){
   var lcd=document.getElementById("lcd");
-  var screens={
-    main:{title:"VARIABLE AI",items:["Scan","Ask","Follow-up","Last answer","Graph","More","Quit"]},
-    answer:["Answer: x=4","","2x+3=11","2x=8","x=8/2=4","","Graph: Enter",""],
-    graph:null, quit:["","","   Done.","","","","",""]
+  var MENU={
+    main:["VARIABLE",["SCAN PROBLEM","aim"],["ASK","ask"],["PHONE MIRROR","mload"],["FOLLOW-UP","follow"],["LAST ANSWER","answer"],["MORE","more"],["QUIT","quit"]],
+    follow:["FOLLOW-UP",["NEW PHOTO","aim"],["TYPE QUESTION","ask2"],["BACK","main"]],
+    more:["MORE",["TUTOR MODE","tutor"],["SETTINGS","settings"],["STATUS","status"],["UPDATES","updates"],["WI-FI SETUP","wifi"],["BACK","main"]],
+    tutor:["TUTOR MODE",["HINTS ONLY","m0"],["STEPS","m1"],["FULL ANSWER","m2"],["BACK","more"]],
+    settings:["SETTINGS",["AI MODEL","model"],["THINKING","think"],["BACK","more"]],
+    model:["AI MODEL",["FASTEST","a0"],["BALANCED","a1"],["SMARTER","a2"],["MOST CAPABLE","a3"],["BACK","settings"]],
+    think:["THINKING",["OFF","t0"],["LOW","t1"],["MEDIUM","t2"],["HIGH","t3"],["BACK","settings"]]
   };
-  var state="main", sel=0, top=0;
-  function pad(s){s=s||"";return (s+"                ").slice(0,16)}
+  var MIR=[["X=4","2X+3=11\n2X=11-3\n2X=8\nX=8/2=4"],["X=6","5(X-2)=20\nX-2=20/5\nX-2=4\nX=4+2=6"],["X=3,-3","X²-9=0\n(X-3)(X+3)=0\nX=3 OR X=-3"],["M=3","(1,2) AND (3,8)\nM=(8-2)/(3-1)\nM=6/2=3"]];
+  var ANS={main:["X=4","2X+3=11\n2X=11-3\n2X=8\nX=8/2=4"],hint:["HINT","GET X BY ITSELF.\nWHAT CAN YOU\nSUBTRACT FROM\nBOTH SIDES?"],follow:["X=4","CHECK IT:\n2(4)+3\n=8+3\n=11, SO X=4\nWORKS."]};
+  var state="main", sel=0, mir=0, ans="main", set={m:1,a:1,t:1}, timer=0;
+  function pad(s){return ((s||"")+"                ").slice(0,16)}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function show(rows){while(rows.length<8)rows.push("");lcd.innerHTML=rows.slice(0,8).map(pad).map(esc).join("\n")}
+  function later(ms,to){clearTimeout(timer);timer=setTimeout(function(){state=to;sel=0;draw()},ms)}
   function draw(){
-    if(state==="main"){
-      var m=screens.main, rows=[m.title], vis=m.items.slice(top,top+7);
-      vis.forEach(function(it,i){var idx=top+i;var t=pad((idx+1)+":"+it);rows.push(idx===sel?'<span class="sel">'+esc(t)+'</span>':esc(t))});
-      lcd.innerHTML=rows.join("\n");
-    } else if(state==="busy"){
-      lcd.innerHTML=["","","  Scanning...","","","","",""].map(pad).map(esc).join("\n");
-    } else if(state==="graph"){
-      lcd.innerHTML=graph();
-    } else {
-      lcd.innerHTML=screens[state].map(pad).map(esc).join("\n");
-    }
+    var m=MENU[state];
+    if(m){lcd.innerHTML=[esc(pad(m[0]))].concat(m.slice(1).map(function(it,i){var t=esc(pad((i+1)+":"+it[0]));return i===sel?'<span class="sel">'+t+'</span>':t})).join("\n");return}
+    if(state==="aim") return show([""," AIM THE CAMERA"," AT THE PROBLEM","","  PRESS ENTER","","","CLEAR=CANCEL"]);
+    if(state==="ask"||state==="ask2") return show(["TYPE QUESTION:",state==="ask"?">SOLVE 2X+3=11":">HOW DO I CHECK?"]);
+    if(state==="thinking") return show(["","","","   THINKING"]);
+    if(state==="mload") return show(["PHONE MIRROR","","","   LOADING"]);
+    if(state==="mirror"){var q=MIR[mir];return show([("#"+(mir+1)+"/4   ").slice(0,7)+q[0]].concat(q[1].split("\n"),["","","","",""]))}
+    if(state==="answer"){var a=ANS[ans];return show([(a[0]+"             ").slice(0,13)+"1/1"].concat(a[1].split("\n")))}
+    if(state==="graph"){lcd.innerHTML=graph();return}
+    if(state==="nograph") return show(["","","NOTHING TO GRAPH","FOR THIS ANSWER.","","","","ENTER=BACK"]);
+    if(state==="saved") return show(["","SAVED.","","","","","","ENTER=BACK"]);
+    if(state==="status") return show(["STATUS","MODE:  "+["HINTS","STEPS","FULL"][set.m],"MODEL: "+["FAST","BAL.","SMART","BEST"][set.a],"THINK: "+["OFF","LOW","MED","HIGH"][set.t],"CREDITS: 300","","FW 1.2.0 P 1.2.0","ENTER=BACK"]);
+    if(state==="updates") return show(["UPDATES","","UP TO DATE.","","","","","ENTER=BACK"]);
+    if(state==="wifi") return show(["WI-FI SETUP","","OPEN THE APP AND","ADD YOUR NETWORK","","","","ENTER=BACK"]);
+    if(state==="quit") return show(["","","   Done."]);
   }
   function graph(){
-    // Y1=2X-4 in the standard window, drawn like the TI grapher
     var W=240,H=150,pts=[];
-    for(var px=0;px<=W;px+=2){var x=-10+20*px/W, y=2*x-4, py=H/2-y*(H/20); if(py>=-2&&py<=H+2) pts.push(px+","+py.toFixed(1))}
+    for(var px=0;px<=W;px+=2){var x=-10+20*px/W, y=2*x+3, py=H/2-y*(H/20); if(py>=-2&&py<=H+2) pts.push(px+","+py.toFixed(1))}
     var ticks="";for(var i=-9;i<=9;i++){var tx=W/2+i*W/20,ty=H/2+i*H/20;ticks+='<path d="M'+tx+' '+(H/2-2)+'V'+(H/2+2)+'M'+(W/2-2)+' '+ty+'H'+(W/2+2)+'"/>'}
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" aria-label="Graph of Y1 equals 2X minus 4"><g stroke="#1f2a1c" stroke-width="1" fill="none"><path d="M0 '+H/2+'H'+W+'M'+W/2+' 0V'+H+'"/>'+ticks+'<polyline stroke-width="2" points="'+pts.join(" ")+'"/></g><text x="6" y="14" font-size="13" font-weight="600" fill="#1f2a1c" font-family="Archivo" style="font-stretch:62%">Y1=2X-4</text></svg>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" aria-label="Graph of Y1 equals 2X plus 3"><g stroke="#1f2a1c" stroke-width="1" fill="none"><path d="M0 '+H/2+'H'+W+'M'+W/2+' 0V'+H+'"/>'+ticks+'<polyline stroke-width="2" points="'+pts.join(" ")+'"/></g><text x="6" y="14" font-size="13" font-weight="600" fill="#1f2a1c" font-family="Archivo" style="font-stretch:62%">Y1=2X+3</text></svg>';
+  }
+  function go(to){
+    if(/^[mat]\d$/.test(to)){set[to[0]]=+to[1];state="saved"}
+    else if(to==="mload"){state="mload";mir=0;later(900,"mirror")}
+    else{state=to;if(to==="answer")ans=ans||"main"}
+    sel=0;
   }
   function key(k){
-    if(state==="main"){
-      if(k==="up"){sel=(sel+6)%7}
-      if(k==="down"){sel=(sel+1)%7}
-      if(sel<top)top=sel; if(sel>top+6)top=sel-6;
-      if(k==="enter"){
-        var it=screens.main.items[sel];
-        if(it==="Scan"||it==="Ask"||it==="Follow-up"){state="busy";draw();setTimeout(function(){state="answer";draw()},900);return}
-        if(it==="Last answer"){state="answer"}
-        if(it==="Graph"){state="graph"}
-        if(it==="Quit"){state="quit"}
-        if(it==="More"){state="answer"}
-      }
-      if(k==="graph"){state="graph"}
-    } else {
-      if(k==="clear"){state="main"}
-      else if(state==="answer"&&(k==="enter"||k==="graph")){state="graph"}
-      else if(state==="quit"||state==="graph"){if(k==="enter")state="main"}
+    var m=MENU[state];
+    if(m){var n=m.length-1;
+      if(k==="up")sel=(sel+n-1)%n; else if(k==="down")sel=(sel+1)%n;
+      else if(k==="enter"||(/^[1-7]$/.test(k)&&+k<=n)){if(k!=="enter")sel=+k-1;go(m[sel+1][1])}
+      else if(k==="clear"&&state!=="main"){go(m[m.length-1][1])}
     }
+    else if(state==="thinking"||state==="mload"){if(k==="clear"){clearTimeout(timer);state="main"}}
+    else if(state==="mirror"){if(k==="right")mir=Math.min(3,mir+1);else if(k==="left")mir=Math.max(0,mir-1);else if(k==="graph")state="nograph";else if(k==="clear"){state="main";sel=2}}
+    else if(k==="clear"){state="main";sel=0}
+    else if(state==="aim"){if(k==="enter"){ans=set.m===0?"hint":"main";state="thinking";later(900,"answer")}}
+    else if(state==="ask"||state==="ask2"){if(k==="enter"){ans=state==="ask2"?"follow":set.m===0?"hint":"main";state="thinking";later(900,"answer")}}
+    else if(state==="answer"){if(k==="graph")state="graph"; else if(k==="2nd"){state="follow";sel=0}}
+    else if(k==="enter"){state="main";sel=0}
     draw();
   }
-  window.vlMenu={key:function(k){
-      if(state==="main"&&/^[1-7]$/.test(k)){sel=+k-1;if(sel<top)top=sel;if(sel>top+6)top=sel-6;return key("enter")}
-      key(k)},
-    quit:function(){return state==="quit"},reset:function(){state="main";sel=0;top=0;draw()}};
+  window.vlMenu={key:key,arrows:function(){return state==="mirror"},quit:function(){return state==="quit"},reset:function(){clearTimeout(timer);state="main";sel=0;draw()}};
   draw();
 })();
 
@@ -1931,10 +1866,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   var root=document.querySelector(".make"), eng=document.getElementById("eng"), sum=document.getElementById("sum"), tot=document.getElementById("tot");
   var engText=root.querySelector(".eng");
   function update(){
-    var b=root.querySelector('input[name=body]:checked'), a=root.querySelector('input[name=acc]:checked');
-    root.style.setProperty("--body",b.value); root.style.setProperty("--accent",a.value);
     var t=eng.value.trim().toUpperCase(); engText.textContent=t;
-    sum.textContent=b.dataset.name+" body, "+a.dataset.name+" cap"+(t?", engraved":"");
+    sum.textContent=t?"Silver, engraved":"Silver";
     tot.textContent=t?"$88.99":"$79";
   }
   root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",update)});
@@ -1953,11 +1886,16 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 
 // bag, pre-order and add to bag
 (function(){
-  var THUMB={calculator:'<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="7" y="2" width="26" height="52" rx="6" fill="#2b2b2b" stroke="rgba(219,218,215,.4)"/><rect x="11" y="7" width="18" height="12" rx="2" fill="#a9b3a0"/><g fill="#4a4a4a"><rect x="11" y="24" width="4" height="3" rx="1"/><rect x="18" y="24" width="4" height="3" rx="1"/><rect x="25" y="24" width="4" height="3" rx="1"/><rect x="11" y="31" width="4" height="3" rx="1"/><rect x="18" y="31" width="4" height="3" rx="1"/><rect x="25" y="31" width="4" height="3" rx="1"/><rect x="11" y="38" width="4" height="3" rx="1"/><rect x="18" y="38" width="4" height="3" rx="1"/><rect x="25" y="38" width="4" height="3" rx="1"/><rect x="11" y="45" width="4" height="3" rx="1"/><rect x="18" y="45" width="4" height="3" rx="1"/><rect x="25" y="45" width="4" height="3" rx="1" fill="#dbdad7"/></g></svg>',eraser:'<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="2" y="12" width="40" height="16" rx="4" fill="#2b2b2b" stroke="rgba(219,218,215,.4)"/><rect x="5" y="15" width="31" height="10" rx="2" fill="#3a3a3a"/><text x="9" y="23" font-size="7" font-weight="700" fill="#f3f2ef" font-family="Archivo">X=4</text><rect x="42" y="12" width="7" height="16" rx="2" fill="#dbdad7"/><rect x="48" y="14" width="6" height="12" rx="1.5" fill="#f3f2ef" stroke="rgba(34,34,34,.25)"/></svg>'};
+  var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
+    eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">'};
   var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Launching soon",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships with the first run",price:79},
     eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order. A month of Plus free",price:149.99},set:{name:"Variable Study Set",note:"Calculator now, eraser with the first run. A month of Plus free",price:382.99}};
-  THUMB.eraser2='<svg viewBox="0 0 56 48" aria-hidden="true"><g transform="translate(0 -6)">'+THUMB.eraser.replace(/<\/?svg[^>]*>/g,"")+'</g><g transform="translate(0 14)">'+THUMB.eraser.replace(/<\/?svg[^>]*>/g,"")+'</g></svg>';
-  THUMB.set='<svg viewBox="0 0 72 56" aria-hidden="true"><g>'+THUMB.calculator.replace(/<\/?svg[^>]*>/g,"")+'</g><g transform="translate(26 22) scale(.8)">'+THUMB.eraser.replace(/<\/?svg[^>]*>/g,"")+'</g></svg>';
+  // what each bundle steps back to
+  var DOWN={eraser2:["eraser","Change back to one eraser","Change back to single erasers"],set:["calculator","Change back to just the calculator","Change back to just calculators"]};
+  // the last upgrade can be undone until the bag changes again
+  var PREV=(function(){try{return JSON.parse(localStorage.getItem("vl_prev")||"null")}catch(e){return null}})();
+  function setPrev(p){PREV=p;try{if(p)localStorage.setItem("vl_prev",JSON.stringify(p));else localStorage.removeItem("vl_prev")}catch(e){}}
+  function undoable(){return PREV&&PREV.after===JSON.stringify(cart)}
   var PAGE={calculator:"calculator",set:"calculator",eraser:"eraser",eraser2:"eraser"};
   var PROMO=(function(){try{var p=JSON.parse(localStorage.getItem("vl_promo")||"null");if(p&&p.code!=="WELCOME10"){p.code="WELCOME10";localStorage.setItem("vl_promo",JSON.stringify(p))}return p}catch(e){return null}})();
   window.vlSetPromo=function(p){PROMO=p;try{if(p)localStorage.setItem("vl_promo",JSON.stringify(p));else localStorage.removeItem("vl_promo")}catch(e){};render()};
@@ -1977,6 +1915,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     empty.hidden=!!n; full.hidden=!n;
     items.innerHTML=Object.keys(cart).map(function(k){var it=ITEMS[k],q=cart[k];
       return '<li data-page="'+PAGE[k]+'"><span class="dr-thumb">'+THUMB[k]+'</span><span class="dr-name">'+it.name+'<small>'+it.note+'</small>'+
+        (DOWN[k]&&!undoable()?'<button type="button" class="dr-down" data-down="'+k+'">'+DOWN[k][q>1?2:1]+'</button>':'')+
         '<span class="dr-qty"><button type="button" class="dr-step" data-dec="'+k+'" aria-label="One fewer">\u2212</button><output>'+q+'</output>'+
         '<button type="button" class="dr-step" data-inc="'+k+'" aria-label="One more">+</button><button type="button" class="dr-remove" data-remove="'+k+'">Remove</button></span></span>'+
         '<span class="dr-price">'+money(q*it.price)+'</span></li>'}).join("");
@@ -1986,7 +1925,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     // one upsell at a time, the one that fits the bag
     var up=upsell();
     [drawer.querySelector(".dr-up"),document.querySelector(".co-up")].forEach(function(box){box.hidden=!up;if(!up)return;
-      box.querySelector("b").textContent=up.t;box.querySelector("span").textContent=up.d;box.querySelector("button").textContent=up.b;box.querySelector("button").onclick=function(e){e.stopPropagation();up.go();save();render()}});
+      box.querySelector("b").textContent=up.t;box.querySelector("span").textContent=up.d;box.querySelector("button").textContent=up.b;box.classList.toggle("done",!!up.undo);box.querySelector("button").onclick=function(e){e.stopPropagation();var before=JSON.stringify(cart);up.go();setPrev(up.undo?null:{before:before,after:JSON.stringify(cart),t:up.done});save();render();box.querySelector("button").focus()}});
     // checkout page
     var co=document.getElementById("p-checkout");
     co.querySelector(".co-items").innerHTML=Object.keys(cart).map(function(k){var it=ITEMS[k],q=cart[k];
@@ -2001,9 +1940,10 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   }
   function upsell(){
     var c=cart;
-    if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $149.99 instead of $158, plus a month of Plus free.",b:"Switch",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
-    if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $70.99 and get a month of Plus free.",b:"Upgrade",go:function(){delete c.eraser;c.eraser2=1}};
-    if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $15",d:"The study set: calculator plus an eraser from the first run, $382.99 with a month of Plus.",b:"Upgrade",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
+    if(undoable()) return {t:PREV.t,d:"Changed your mind? Put your bag back the way it was.",b:"Undo",undo:true,go:function(){var o=JSON.parse(PREV.before);Object.keys(c).forEach(function(k){delete c[k]});Object.keys(o).forEach(function(k){if(ITEMS[k])c[k]=o[k]})}};
+    if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $149.99 instead of $158, plus a month of Plus free.",b:"Switch",done:"Switched to the two-pack",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
+    if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $70.99 and get a month of Plus free.",b:"Upgrade",done:"Upgraded to the two-pack",go:function(){delete c.eraser;c.eraser2=1}};
+    if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $15",d:"The study set: calculator plus an eraser from the first run, $382.99 with a month of Plus.",b:"Upgrade",done:"Eraser added, you save $15",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
     return null}
   var closeTimer=null, openTimer=null;
   function scanbar(){var s=document.createElement("i");s.className="scanbar";drawer.appendChild(s);return s}
@@ -2025,19 +1965,21 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   }
   window.vlOpenBag=open;
   // tapping a product's picture or name in the bag opens its page
-  drawer.addEventListener("click",function(e){var t=e.target.closest(".dr-thumb, .dr-name");if(!t)return;
+  drawer.addEventListener("click",function(e){if(e.target.closest("button, .dr-qty"))return; // buttons inside a row never open its page
+    var t=e.target.closest(".dr-thumb, .dr-name");if(!t)return;
     var li=t.closest("li[data-page]");if(!li)return;e.stopPropagation();open(false);location.hash="#/"+li.dataset.page});
   function add(k,q,btn){cart[k]=Math.min(9,(cart[k]||0)+q);save();render();open(true);
     var st=btn&&btn.closest(".po-card, .buy, .plan, .actions, .wrap"); st=st&&st.querySelector(".status"); if(st) st.textContent="Added to your bag.";}
   bag.addEventListener("click",function(e){e.stopPropagation();if(document.body.classList.contains("on-checkout"))return;open(drawer.hidden||drawer.classList.contains("closing"))});
-  document.addEventListener("click",function(e){if(!drawer.hidden&&!drawer.contains(e.target))open(false)});
+  document.addEventListener("click",function(e){if(!drawer.hidden&&e.target.isConnected&&!drawer.contains(e.target))open(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drawer.hidden&&!drawer.classList.contains("closing")){open(false);bag.focus()}});
   drawer.addEventListener("click",function(e){
-    var el=e.target.closest("[data-add],[data-inc],[data-dec],[data-remove],.dr-close,.dr-checkout,.dr-link");
+    var el=e.target.closest("[data-down],[data-add],[data-inc],[data-dec],[data-remove],.dr-close,.dr-checkout,.dr-link");
     if(!el) return;
     if(el.classList.contains("dr-checkout")||el.classList.contains("dr-link")){open(false);return}  // the page router handles the link
     e.stopPropagation();
     if(el.classList.contains("dr-close")){open(false);bag.focus();return}
+    if(el.dataset.down){var dk=el.dataset.down,to=DOWN[dk][0],n=cart[dk];delete cart[dk];cart[to]=Math.min(9,(cart[to]||0)+n);save();render();drawer.querySelector('[data-inc="'+to+'"]').focus();return}
     var k=el.dataset.add||el.dataset.inc||el.dataset.dec||el.dataset.remove;
     if(el.dataset.add) cart[k]=Math.min(9,(cart[k]||0)+1);
     if(el.dataset.inc) cart[k]=Math.min(9,cart[k]+1);
@@ -2215,7 +2157,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   var busy=false, pending=null, failsafe;
   function done(){
     busy=false; clearTimeout(failsafe);
-    if(pending!==null){var p=pending; pending=null; if(p!==(location.hash||"")) go(p);}
+    if(pending!==null){var p=pending; pending=null; if(p!==(location.hash||"")) go(p); else if(keyOf(p)!==current) route();}
   }
   function route(){
     if(busy){pending=location.hash||"";return}
@@ -2384,7 +2326,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     function press(k){
       if(menuMode&&!el.classList.contains("math")&&window.vlMenu){
         if(window.vlMenu.quit()&&k!=="enter"&&k!=="clear"){el.classList.add("math");st.tok=[];st.hist=[];st.sec=false;if(k==="on")return draw()}
-        else{if(k==="on"||k==="prgm"||k==="left")k="clear";if(k==="right")k="enter";window.vlMenu.key(k);if(window.vlMenu.quit())setTimeout(function(){if(window.vlMenu.quit()){el.classList.add("math");draw()}},900);return}
+        else{if(k==="on"||k==="prgm")k="clear";if(!window.vlMenu.arrows()){if(k==="left")k="clear";if(k==="right")k="enter"}window.vlMenu.key(k);if(window.vlMenu.quit())setTimeout(function(){if(window.vlMenu.quit()){el.classList.add("math");draw()}},900);return}
       }
       if(menuMode&&k==="prgm"){el.classList.remove("math");window.vlMenu.reset();return}
       var sec=st.sec;st.sec=false;
@@ -2430,198 +2372,112 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 })();
 </script>
 <script>
-// "Small outside. Serious inside.": a mirror-silver eraser with a light-blue hologram over it.
-// It waits in the middle, then, as you scroll, glides to one side and turns to each part;
-// the motion follows the scroll, so it moves smoothly instead of jumping.
+// "Small outside. Serious inside.": the product render itself, turned frame by frame as you scroll,
+// with a light-blue hologram and a glitch over it. It waits in the middle, then glides side to side.
 (function(){
   var box=document.getElementById("x3d"); if(!box) return;
-  var stageEl=box.querySelector(".xs-stage"), gl=box.querySelector(".xs-gl"), fx=box.querySelector(".xs-fx");
+  var M={"stops":[0,34,63,77,91,100,109],"an":[[[25.38,78.37],[38.8,43.35],[11.27,74.61],[49.45,61.87],[78.0,40.25],[85.95,28.73]],[[25.65,78.76],[38.92,44.72],[11.71,76.53],[49.6,62.56],[78.0,40.19],[85.78,27.05]],[[25.91,78.97],[39.05,46.17],[12.15,78.3],[49.74,63.15],[77.99,40.14],[85.63,25.45]],[[26.14,79.01],[39.21,47.68],[12.6,79.92],[49.87,63.63],[77.99,40.1],[85.49,23.94]],[[26.35,78.89],[39.38,49.24],[13.05,81.37],[49.98,64.0],[77.99,40.07],[85.38,22.53]],[[26.54,78.59],[39.56,50.82],[13.5,82.63],[50.08,64.25],[77.99,40.05],[85.29,21.23]],[[26.7,78.13],[39.76,52.43],[13.93,83.7],[50.17,64.39],[77.99,40.04],[85.21,20.06]],[[26.83,77.52],[39.98,54.04],[14.36,84.58],[50.24,64.42],[77.99,40.04],[85.17,19.02]],[[26.94,76.76],[40.2,55.64],[14.76,85.25],[50.29,64.33],[78.0,40.05],[85.14,18.12]],[[27.02,75.85],[40.43,57.21],[15.15,85.72],[50.33,64.13],[78.0,40.07],[85.14,17.38]],[[27.07,74.82],[40.66,58.74],[15.52,85.99],[50.36,63.82],[78.01,40.1],[85.17,16.8]],[[27.09,73.66],[40.9,60.22],[15.86,86.05],[50.37,63.4],[78.02,40.13],[85.21,16.39]],[[27.08,72.38],[41.14,61.63],[16.17,85.91],[50.36,62.89],[78.03,40.18],[85.29,16.14]],[[27.05,71.01],[41.37,62.96],[16.45,85.57],[50.34,62.27],[78.04,40.24],[85.38,16.08]],[[26.99,69.54],[41.61,64.19],[16.71,85.04],[50.3,61.57],[78.05,40.31],[85.51,16.2]],[[26.91,67.99],[41.84,65.32],[16.93,84.33],[50.25,60.78],[78.06,40.38],[85.65,16.5]],[[26.8,66.37],[42.06,66.34],[17.11,83.44],[50.19,59.91],[78.07,40.46],[85.82,16.99]],[[26.66,64.7],[42.27,67.24],[17.26,82.39],[50.11,58.98],[78.08,40.55],[86.01,17.66]],[[26.5,62.98],[42.47,68.01],[17.38,81.18],[50.01,57.97],[78.1,40.64],[86.22,18.5]],[[26.32,61.23],[42.66,68.65],[17.46,79.83],[49.91,56.92],[78.11,40.74],[86.44,19.53]],[[26.12,59.46],[42.83,69.16],[17.5,78.35],[49.79,55.81],[78.13,40.85],[86.69,20.71]],[[25.9,57.68],[42.99,69.52],[17.51,76.74],[49.67,54.67],[78.14,40.95],[86.95,22.06]],[[25.66,55.9],[43.14,69.75],[17.48,75.03],[49.53,53.49],[78.16,41.06],[87.22,23.55]],[[25.4,54.14],[43.26,69.83],[17.42,73.23],[49.39,52.3],[78.17,41.17],[87.5,25.18]],[[25.13,52.41],[43.37,69.77],[17.32,71.35],[49.24,51.09],[78.19,41.29],[87.79,26.93]],[[24.85,50.72],[43.45,69.58],[17.19,69.4],[49.08,49.87],[78.2,41.4],[88.08,28.79]],[[24.55,49.08],[43.52,69.25],[17.03,67.4],[48.92,48.66],[78.22,41.51],[88.38,30.73]],[[24.25,47.51],[43.57,68.79],[16.84,65.35],[48.75,47.47],[78.23,41.62],[88.67,32.75]],[[23.94,46.01],[43.6,68.2],[16.62,63.29],[48.58,46.29],[78.24,41.73],[88.96,34.82]],[[23.63,44.6],[43.6,67.5],[16.37,61.21],[48.41,45.15],[78.25,41.83],[89.25,36.92]],[[23.31,43.29],[43.59,66.68],[16.09,59.13],[48.24,44.05],[78.27,41.93],[89.52,39.03]],[[22.99,42.08],[43.56,65.76],[15.79,57.07],[48.07,42.99],[78.28,42.02],[89.79,41.13]],[[22.68,41.0],[43.51,64.74],[15.47,55.05],[47.9,41.99],[78.29,42.11],[90.04,43.21]],[[22.37,40.05],[43.44,63.63],[15.13,53.06],[47.73,41.06],[78.29,42.19],[90.27,45.23]],[[22.07,39.23],[43.35,62.44],[14.77,51.14],[47.57,40.19],[78.3,42.26],[90.48,47.19]],[[22.22,39.21],[43.05,63.42],[14.55,52.03],[47.67,40.98],[78.36,43.02],[90.59,46.44]],[[22.36,39.24],[42.74,64.3],[14.32,52.86],[47.76,41.82],[78.41,43.87],[90.7,45.78]],[[22.5,39.33],[42.43,65.05],[14.07,53.63],[47.82,42.73],[78.45,44.8],[90.81,45.2]],[[22.64,39.47],[42.1,65.68],[13.81,54.33],[47.87,43.68],[78.47,45.79],[90.91,44.72]],[[22.77,39.66],[41.78,66.18],[13.53,54.95],[47.89,44.68],[78.48,46.85],[91.01,44.34]],[[22.89,39.91],[41.45,66.53],[13.25,55.49],[47.9,45.72],[78.47,47.96],[91.11,44.05]],[[23.0,40.2],[41.12,66.75],[12.95,55.94],[47.89,46.78],[78.46,49.12],[91.2,43.86]],[[23.1,40.54],[40.8,66.81],[12.65,56.3],[47.86,47.86],[78.42,50.31],[91.29,43.78]],[[23.19,40.92],[40.49,66.73],[12.35,56.56],[47.82,48.95],[78.38,51.53],[91.37,43.8]],[[23.28,41.34],[40.18,66.5],[12.05,56.73],[47.75,50.04],[78.32,52.77],[91.44,43.91]],[[23.35,41.79],[39.89,66.12],[11.74,56.79],[47.67,51.13],[78.25,54.01],[91.51,44.13]],[[23.4,42.28],[39.62,65.59],[11.45,56.76],[47.57,52.21],[78.17,55.26],[91.57,44.44]],[[23.45,42.8],[39.36,64.92],[11.16,56.62],[47.45,53.26],[78.08,56.49],[91.62,44.84]],[[23.48,43.34],[39.12,64.1],[10.87,56.38],[47.32,54.28],[77.97,57.71],[91.66,45.34]],[[23.5,43.9],[38.91,63.15],[10.6,56.04],[47.18,55.27],[77.86,58.89],[91.69,45.91]],[[23.5,44.48],[38.72,62.07],[10.35,55.6],[47.02,56.21],[77.74,60.04],[91.71,46.57]],[[23.5,45.06],[38.56,60.87],[10.1,55.06],[46.85,57.1],[77.61,61.15],[91.73,47.3]],[[23.47,45.65],[38.42,59.56],[9.88,54.44],[46.66,57.93],[77.47,62.2],[91.73,48.09]],[[23.44,46.25],[38.32,58.15],[9.68,53.72],[46.47,58.69],[77.33,63.19],[91.73,48.95]],[[23.39,46.84],[38.24,56.66],[9.5,52.93],[46.27,59.38],[77.18,64.1],[91.72,49.86]],[[23.33,47.42],[38.2,55.09],[9.35,52.06],[46.07,59.99],[77.02,64.94],[91.69,50.82]],[[23.26,47.99],[38.19,53.46],[9.22,51.12],[45.85,60.52],[76.87,65.7],[91.66,51.82]],[[23.18,48.55],[38.22,51.79],[9.12,50.12],[45.64,60.96],[76.71,66.36],[91.62,52.85]],[[23.09,49.08],[38.28,50.09],[9.04,49.08],[45.42,61.3],[76.56,66.92],[91.57,53.9]],[[22.98,49.59],[38.36,48.38],[8.99,47.99],[45.21,61.55],[76.4,67.39],[91.52,54.97]],[[22.87,50.06],[38.48,46.68],[8.98,46.86],[44.99,61.7],[76.25,67.74],[91.46,56.04]],[[22.75,50.51],[38.64,44.99],[8.99,45.72],[44.78,61.75],[76.1,67.98],[91.39,57.12]],[[22.62,50.91],[38.81,43.34],[9.03,44.57],[44.57,61.7],[75.95,68.11],[91.31,58.18]],[[22.49,51.28],[39.02,41.73],[9.11,43.41],[44.37,61.54],[75.81,68.13],[91.23,59.23]],[[21.86,54.41],[39.22,42.13],[8.47,47.19],[44.84,62.02],[76.76,65.22],[91.3,55.29]],[[21.44,57.49],[39.46,42.48],[8.08,50.89],[45.36,62.42],[77.52,62.31],[91.07,51.52]],[[21.23,60.52],[39.73,42.77],[7.95,54.5],[45.94,62.72],[78.07,59.44],[90.57,47.97]],[[21.23,63.45],[40.04,43.02],[8.1,57.97],[46.55,62.94],[78.42,56.62],[89.78,44.67]],[[21.45,66.28],[40.39,43.21],[8.53,61.28],[47.21,63.06],[78.57,53.9],[88.75,41.63]],[[21.9,68.97],[40.76,43.34],[9.24,64.39],[47.91,63.09],[78.52,51.28],[87.47,38.88]],[[22.57,71.49],[41.16,43.42],[10.24,67.28],[48.63,63.01],[78.26,48.8],[85.97,36.43]],[[23.47,73.83],[41.59,43.43],[11.52,69.91],[49.37,62.85],[77.82,46.47],[84.26,34.3]],[[24.59,75.95],[42.03,43.39],[13.1,72.24],[50.13,62.58],[77.19,44.31],[82.37,32.49]],[[25.93,77.83],[42.49,43.29],[14.95,74.25],[50.9,62.22],[76.39,42.34],[80.32,31.01]],[[27.48,79.45],[42.97,43.13],[17.08,75.9],[51.68,61.78],[75.43,40.57],[78.12,29.86]],[[29.24,80.78],[43.45,42.91],[19.46,77.17],[52.44,61.24],[74.31,39.02],[75.8,29.04]],[[31.19,81.81],[43.93,42.64],[22.09,78.03],[53.2,60.63],[73.05,37.68],[73.38,28.55]],[[33.31,82.52],[44.42,42.31],[24.94,78.46],[53.93,59.93],[71.67,36.57],[70.88,28.38]],[[31.15,81.46],[43.49,42.08],[21.6,76.98],[53.18,60.18],[73.22,37.62],[73.77,29.26]],[[29.21,80.27],[42.63,41.81],[18.6,75.29],[52.41,60.39],[74.61,38.76],[76.52,30.3]],[[27.48,78.96],[41.83,41.48],[15.95,73.41],[51.62,60.55],[75.82,39.99],[79.11,31.49]],[[25.99,77.53],[41.1,41.11],[13.69,71.39],[50.81,60.66],[76.83,41.31],[81.53,32.83]],[[24.75,76.02],[40.45,40.71],[11.83,69.24],[50.0,60.73],[77.64,42.7],[83.74,34.32]],[[23.75,74.43],[39.88,40.26],[10.36,66.99],[49.19,60.75],[78.22,44.16],[85.73,35.96]],[[23.02,72.79],[39.4,39.79],[9.28,64.67],[48.39,60.72],[78.57,45.67],[87.48,37.72]],[[22.53,71.11],[39.01,39.29],[8.6,62.3],[47.6,60.65],[78.68,47.23],[88.95,39.62]],[[22.3,69.4],[38.71,38.76],[8.3,59.92],[46.84,60.53],[78.54,48.82],[90.14,41.63]],[[22.31,67.69],[38.52,38.22],[8.38,57.53],[46.11,60.36],[78.14,50.43],[91.02,43.74]],[[22.57,65.99],[38.41,37.67],[8.8,55.17],[45.42,60.15],[77.48,52.04],[91.56,45.95]],[[23.05,64.31],[38.41,37.11],[9.56,52.85],[44.77,59.9],[76.57,53.64],[91.76,48.23]],[[23.76,62.66],[38.49,36.54],[10.64,50.59],[44.17,59.61],[75.39,55.21],[91.58,50.58]],[[24.67,61.07],[38.67,35.98],[12.01,48.4],[43.63,59.28],[73.96,56.73],[91.03,52.96]],[[24.52,61.02],[38.1,35.94],[11.96,48.34],[42.94,59.22],[74.31,56.82],[91.63,53.14]],[[24.39,60.99],[37.53,35.9],[11.93,48.28],[42.25,59.16],[74.63,56.91],[92.19,53.31]],[[24.27,60.96],[36.98,35.87],[11.93,48.24],[41.57,59.1],[74.9,57.0],[92.71,53.48]],[[24.17,60.94],[36.44,35.84],[11.95,48.2],[40.89,59.04],[75.14,57.09],[93.19,53.65]],[[24.08,60.92],[35.91,35.81],[12.0,48.17],[40.22,58.99],[75.33,57.17],[93.61,53.81]],[[24.01,60.92],[35.39,35.78],[12.08,48.16],[39.55,58.93],[75.47,57.25],[93.98,53.97]],[[23.96,60.91],[34.88,35.76],[12.18,48.15],[38.89,58.88],[75.56,57.32],[94.29,54.12]],[[23.92,60.92],[34.38,35.74],[12.3,48.15],[38.23,58.82],[75.59,57.39],[94.54,54.26]],[[23.89,60.93],[33.9,35.72],[12.44,48.16],[37.58,58.77],[75.56,57.45],[94.72,54.38]],[[24.91,59.17],[34.95,35.0],[13.99,45.66],[37.86,58.31],[73.46,59.88],[92.79,58.12]],[[25.99,57.44],[36.04,34.31],[15.64,43.22],[38.17,57.83],[71.31,62.03],[90.73,61.6]],[[27.15,55.74],[37.15,33.64],[17.37,40.85],[38.5,57.33],[69.14,63.89],[88.55,64.82]],[[28.37,54.07],[38.28,33.01],[19.19,38.55],[38.86,56.8],[66.96,65.45],[86.27,67.77]],[[29.65,52.44],[39.43,32.41],[21.08,36.33],[39.25,56.25],[64.8,66.72],[83.92,70.42]],[[30.99,50.85],[40.61,31.84],[23.05,34.18],[39.67,55.69],[62.67,67.69],[81.52,72.77]],[[32.39,49.32],[41.8,31.31],[25.09,32.12],[40.11,55.11],[60.61,68.37],[79.1,74.81]],[[33.85,47.83],[43.01,30.82],[27.2,30.15],[40.58,54.51],[58.63,68.77],[76.68,76.55]],[[35.36,46.4],[44.24,30.36],[29.37,28.28],[41.08,53.91],[56.75,68.89],[74.28,77.98]]]}; // stops: the frame each part rests on; an: where the six parts sit in every frame, in percent
+  var stageEl=box.querySelector(".xs-stage"), c=box.querySelector(".xs-gl canvas"), x=c.getContext("2d"), fx=box.querySelector(".xs-fx"), fc=fx.getContext("2d");
   var lis=[].slice.call(box.querySelectorAll(".xs-steps li")), steps=lis.filter(function(l){return l.hasAttribute("data-k")});
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, started=false;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tag=box.querySelector(".xs-tag"), tagIn=box.querySelector(".xs-tag-in"), lead=box.querySelector(".xs-lead"), tagT, shown=-1;
+  var N=M.an.length, im=[], started=false, FA=1120/728;
 
   // scroll position as a number: 0 = intro, 1..6 = the parts; it holds on each, then eases to the next
   var prog=0;
   function measure(){
     var mid=innerHeight*.55, i=0, t=0;
     for(var j=0;j<lis.length;j++){var rc=lis[j].getBoundingClientRect(); if(rc.top<mid){i=j;t=Math.min(1,(mid-rc.top)/rc.height)}}
-    var u=Math.max(0,(t-.5)/.5); u=u*u*(3-2*u);
+    var u=Math.max(0,(t-.4)/.6); u=u*u*(3-2*u);
     prog=i<lis.length-1?i+u:i;
   }
-  function showTag(k){ // k: 0 none, 1..6 a part
+  addEventListener("scroll",measure,{passive:true}); addEventListener("resize",measure);
+
+  function showTag(k){ // 0 none, 1..6 a part
     if(k===shown) return; shown=k;
     if(k===0){tag.classList.remove("on");lead.classList.remove("on");return}
     var li=steps[k-1], t=li.querySelector("h3").textContent, d=li.querySelector("p").textContent;
-    if(!tag.classList.contains("on")||reduce){clearTimeout(tagT);tagIn.classList.remove("swap");tagIn.querySelector("b").textContent=t;tagIn.querySelector("span").textContent=d;tag.classList.add("on");lead.classList.add("on");return}
-    clearTimeout(tagT); tagIn.classList.add("swap");
-    tagT=setTimeout(function(){tagIn.querySelector("b").textContent=t;tagIn.querySelector("span").textContent=d;tagIn.classList.remove("swap")},220)}
-  addEventListener("scroll",measure,{passive:true}); addEventListener("resize",measure); measure();
+    function put(){tagIn.querySelector("b").textContent=t;tagIn.querySelector("span").textContent=d;tagIn.classList.remove("swap")}
+    clearTimeout(tagT);
+    if(!tag.classList.contains("on")||reduce){put();tag.classList.add("on");lead.classList.add("on");return}
+    tagIn.classList.add("swap"); tagT=setTimeout(put,220)}
 
-  function ok(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
-  function load(){if(started||!ok())return;started=true;
-    var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";sc.onload=build;document.head.appendChild(sc)}
-  new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:"600px"}).observe(box);
+  // the resting frames load first, then every fourth, then the rest
+  function load(){if(started)return;started=true;
+    var step=innerWidth<700?2:1, order=[], seen={};
+    function q(i){if(i<N&&!seen[i]){seen[i]=1;order.push(i)}}
+    M.stops.forEach(q); for(var a=0;a<N;a+=4)q(a); for(a=0;a<N;a+=step)q(a);
+    var p=0; function next(){if(p>=order.length)return;var i=order[p++],m=new Image();
+      m.onload=function(){im[i]=m;if(i===0){box.classList.add("live");size();measure();cur=prog}next()}; m.onerror=next;
+      m.src="img/mv_"+("00"+i).slice(-3)+".webp"}
+    for(a=0;a<6;a++)next()}
+  new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:"900px"}).observe(box);
+  function near(i){for(var d=0;d<N;d++){if(im[i-d])return im[i-d];if(im[i+d])return im[i+d]}}
 
-  function build(){
-    var T=window.THREE; if(!T) return;
-    var r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1));
-    r.outputEncoding=T.sRGBEncoding; r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.1; gl.appendChild(r.domElement);
-    var scene=new T.Scene(), cam=new T.PerspectiveCamera(24,1,1,2000);
+  // per stop: how close, and which side the eraser rests on (-1 left, 1 right)
+  var ZOOM=[1.04,1.2,1.12,1.3,1.08,1.02,1.3], MZ=[1.08,1.12,1.1,1.16,1.1,.96,1.16], SIDE=[0,-1,1,-1,1,-1,1];
+  var w=0,h=0,dpr=1,visible=false,cur=0,lastK=-1,tl=null,tt=null;
+  function size(){w=stageEl.clientWidth;h=stageEl.clientHeight;if(!w||!h)return;dpr=Math.min(2,devicePixelRatio||1);
+    [c,fx].forEach(function(q){q.width=Math.round(w*dpr);q.height=Math.round(h*dpr)})}
+  if(window.ResizeObserver) new ResizeObserver(size).observe(stageEl); else addEventListener("resize",size);
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(stageEl);
 
-    // a bright studio for the mirror finish to reflect: soft ceiling, hard light strips, dark floor
-    var ev=document.createElement("canvas");ev.width=1024;ev.height=512;var ex=ev.getContext("2d");
-    var eg=ex.createLinearGradient(0,0,0,512);eg.addColorStop(0,"#ffffff");eg.addColorStop(.38,"#b9bcc2");eg.addColorStop(.5,"#7a7d84");eg.addColorStop(.64,"#3b3d42");eg.addColorStop(1,"#26272a");
-    ex.fillStyle=eg;ex.fillRect(0,0,1024,512);
-    ex.fillStyle="#fff";[[90,70,46,250],[420,50,110,200],[700,90,30,220],[880,60,60,240]].forEach(function(b){ex.fillRect(b[0],b[1],b[2],b[3])});
-    ex.fillStyle="rgba(150,200,255,.55)";ex.fillRect(250,120,22,170);ex.fillRect(600,140,16,150);
-    var et=new T.CanvasTexture(ev);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
-    var pm=new T.PMREMGenerator(r);scene.environment=pm.fromEquirectangular(et).texture;
-    var key=new T.DirectionalLight(0xffffff,.8);key.position.set(-40,90,60);scene.add(key);
-    scene.add(new T.AmbientLight(0xffffff,.1));
+  // hologram: thin light-blue scan lines, only ever drawn on the eraser
+  var sc=document.createElement("canvas"); sc.width=4; sc.height=6; var sx=sc.getContext("2d"); sx.fillStyle="rgba(92,178,255,.55)"; sx.fillRect(0,0,4,1.4); var scan=x.createPattern(sc,"repeat");
 
-    // hologram: thin light-blue scan lines that drift across the metal
-    var hc=document.createElement("canvas");hc.width=4;hc.height=64;var hx=hc.getContext("2d");
-    hx.fillStyle="#000";hx.fillRect(0,0,4,64);hx.fillStyle="#3d9cff";hx.fillRect(0,0,4,1);hx.fillStyle="rgba(61,156,255,.45)";hx.fillRect(0,32,4,1);
-    var holoTex=new T.CanvasTexture(hc);holoTex.wrapS=holoTex.wrapT=T.RepeatWrapping;holoTex.repeat.set(.05,.32);
-    var holoMat=new T.MeshBasicMaterial({map:holoTex,color:0xffffff,transparent:true,opacity:.2,blending:T.AdditiveBlending,depthWrite:false});
-    var BLUE=0x58aef7;
-
-    function shape(len,h,rad){var b=rad*.6,s=new T.Shape(),x0=b,y0=b,x1=len-b,y1=h-b,q=Math.max(.01,rad-b);
-      s.moveTo(x0+q,y0);s.lineTo(x1-q,y0);s.quadraticCurveTo(x1,y0,x1,y0+q);s.lineTo(x1,y1-q);s.quadraticCurveTo(x1,y1,x1-q,y1);
-      s.lineTo(x0+q,y1);s.quadraticCurveTo(x0,y1,x0,y1-q);s.lineTo(x0,y0+q);s.quadraticCurveTo(x0,y0,x0+q,y0);return s}
-    function boxGeo(len,h,w,rad){var b=rad*.6,geo=new T.ExtrudeGeometry(shape(len,h,rad),{depth:w-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:6,curveSegments:10});
-      geo.translate(0,0,-(w-2*b)/2);return geo}
-    var parts={};
-    // a solid part with the hologram over it: scan lines plus glowing blue edges
-    function part(name,geo,mat,holo){
-      var o=new T.Group(), m=new T.Mesh(geo,mat); o.add(m);
-      var edge=new T.LineSegments(new T.EdgesGeometry(geo,28),new T.LineBasicMaterial({color:BLUE,transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}));
-      o.add(edge); var h=null;
-      if(holo!==false){h=new T.Mesh(geo,holoMat.clone()); h.renderOrder=2; o.add(h)}
-      parts[name]={o:o,mesh:m,edge:edge,holo:h}; return o}
-    function silverMat(c,rough){return new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),metalness:1,roughness:rough,envMapIntensity:1.35})}
-    var bodyMat=silverMat(0xe6e8eb,.12);
-
-    var g=new T.Group();
-    g.add(part("body",boxGeo(65,20,24,3),bodyMat));
-    var cap=new T.Group(); cap.position.set(65.4,1,0); g.add(cap);
-    cap.add(part("cap",boxGeo(14,18,22,2.5),silverMat(0xb8bbc0,.16)));
-    var rub=part("rubber",boxGeo(8.5,12,16,2),new T.MeshStandardMaterial({color:0xf1efe9,roughness:.9,metalness:0}),false); rub.position.set(14.1,3,0); cap.add(rub);
-    // screen
-    var cv=document.createElement("canvas");cv.width=512;cv.height=160;var cx=cv.getContext("2d");
-    cx.fillStyle="#07090b";cx.fillRect(0,0,512,160);cx.fillStyle="#eef0ec";cx.font="600 46px Archivo, Arial, sans-serif";
-    cx.fillText("2X+3=11",28,64);cx.fillStyle="#8fd8ff";cx.fillText("X = 4",28,126);
-    var tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;
-    var scrMat=new T.MeshStandardMaterial({map:tex,roughness:.08,metalness:.3,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.6});
-    var scr=new T.Mesh(new T.PlaneGeometry(46,15),scrMat); scr.rotation.x=-Math.PI/2; scr.position.set(33,20.06,0); g.add(scr);
-    // camera window and ring light underneath
-    var lens=new T.Mesh(new T.CylinderGeometry(2.4,2.4,.6,40),new T.MeshStandardMaterial({color:0x050505,roughness:.05,metalness:.8}));
-    lens.position.set(13.5,-.25,0); g.add(lens);
-    var ringMat=new T.MeshStandardMaterial({color:0xffffff,emissive:0xbfe3ff,emissiveIntensity:.5,roughness:.4});
-    var ring=new T.Mesh(new T.TorusGeometry(4,.6,12,48),ringMat); ring.rotation.x=Math.PI/2; ring.position.set(13.5,-.3,0); g.add(ring);
-    // USB-C
-    var port=part("port",boxGeo(1.2,3.2,9,1.4),new T.MeshStandardMaterial({color:0x0a0a0a,roughness:.3,metalness:.6}),false); port.position.set(-.12,8.4,0); g.add(port);
-    // battery inside, seen when the shell turns to glass
-    var batMat=new T.MeshStandardMaterial({color:0x2b3036,roughness:.45,metalness:.4,emissive:0x5fb4ff,emissiveIntensity:0,transparent:true,opacity:0});
-    var bat=part("battery",boxGeo(34,7,18,1.5),batMat,false); bat.position.set(22,3,0); parts.battery.edge.material.opacity=0; g.add(bat);
-
-    g.position.set(-43.75,-10,0); var pivot=new T.Group(); pivot.add(g); scene.add(pivot);
-    // soft shadow below, so it reads as floating
-    var sh=document.createElement("canvas");sh.width=sh.height=128;var sx=sh.getContext("2d");
-    var gr=sx.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.42)");gr.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
-    var shadow=new T.Mesh(new T.PlaneGeometry(120,36),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));
-    shadow.rotation.x=-Math.PI/2; shadow.position.set(0,-34,0); scene.add(shadow);
-
-    // poses: 0 is the intro (centred, whole eraser); 1..6 the parts. side: -1 eraser on the left, +1 on the right
-    var POSE=[
-      {yaw:-.55,pitch:.34,roll:0,   zoom:.85, side:0, p:[43.75,10,0], focus:[]},
-      {yaw:-.5, pitch:-1.0,roll:.1, zoom:.68, side:-1,p:[13.5,-.3,0], focus:["ring"]},
-      {yaw:-.08,pitch:1.02,roll:-.05,zoom:.72,side:1, p:[33,20,0],    focus:["screen"]},
-      {yaw:1.2, pitch:.26, roll:.05,zoom:.62, side:-1,p:[-.7,8.4,0],  focus:["port"]},
-      {yaw:-.42,pitch:.3,  roll:0,  zoom:.8,  side:1, p:[39,6.5,0],   focus:["battery"]},
-      {yaw:-.62,pitch:.36, roll:-.06,zoom:.74,side:-1,p:[72,10,0],    focus:["cap"]},
-      {yaw:-1.22,pitch:.26,roll:.05,zoom:.64, side:1, p:[84,8,0],     focus:["rubber"]}
-    ];
-    var KEYS=["yaw","pitch","roll","zoom","side"];
-    var cur={}, P0=POSE[0]; KEYS.forEach(function(k){cur[k]=P0[k]}); cur.px=P0.p[0];cur.py=P0.p[1];cur.pz=P0.p[2];cur.see=0;cur.open=0;cur.spin=0;
-    function poseAt(f){ // blend the two poses around f
-      var i=Math.floor(f), u=f-i, A=POSE[Math.min(i,6)], B=POSE[Math.min(i+1,6)], o={};
-      KEYS.forEach(function(k){o[k]=A[k]+(B[k]-A[k])*u});
-      o.px=A.p[0]+(B.p[0]-A.p[0])*u; o.py=A.p[1]+(B.p[1]-A.p[1])*u; o.pz=A.p[2]+(B.p[2]-A.p[2])*u;
-      function w(n){return (i===n?1-u:0)+(i+1===n?u:0)}
-      o.see=w(4); o.open=w(5); o.spin=w(0); return o}
-
-    var fc=fx.getContext("2d"), gUntil=0, nextG=performance.now()+3000, lastK=-1;
-    function glitch(ms){if(reduce) return; gUntil=performance.now()+ms}
-    function drawGlitch(t){
-      var W=fx.width,H=fx.height,src=r.domElement; fc.clearRect(0,0,W,H);
-      fc.globalAlpha=1; fc.drawImage(src,0,0,W,H);
-      fc.globalCompositeOperation="lighter"; fc.globalAlpha=.35; fc.drawImage(src,-7*devicePixelRatio,0,W,H);
-      fc.globalCompositeOperation="source-over"; fc.globalAlpha=1;
-      var n=5+((t/40)|0)%4;
-      for(var i=0;i<n;i++){var y=Math.random()*H,h=Math.random()*H*.07+2,dx=(Math.random()-.5)*W*.08; fc.clearRect(0,y,W,h); fc.drawImage(src,0,y,W,h,dx,y,W,h)}
-      fc.fillStyle="rgba(110,190,255,.5)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
-      fc.fillStyle="rgba(60,130,255,.3)";fc.fillRect(0,Math.random()*H,W,1.5*devicePixelRatio);
-    }
-
-    // the callout sits on the open side, opposite the eraser, and glides with it
-    var ln=lead.querySelector("line"), c1=lead.querySelectorAll("circle")[0], c2=lead.querySelectorAll("circle")[1], pv=new T.Vector3();
-    var tl=null, tt=null;
-    function placeTag(k){
-      if(k<1) return;
-      var P=POSE[k].p; pv.set(P[0],P[1],P[2]); if(k===5) pv.x+=cur.open*9;
-      pv.applyMatrix4(g.matrixWorld).project(cam);
-      var x=(pv.x+1)/2*w, y=(1-pv.y)/2*h, tw=tag.offsetWidth, th=tag.offsetHeight, mob=w<700, left, top;
-      if(mob){left=Math.max(12,Math.min(w-tw-12,x-tw/2)); top=Math.max(12,y-h*.2-th)}
-      else{var side=POSE[k].side; left=side<0?Math.max(x+80,w*.58):Math.min(x-80-tw,w*.42-tw); top=y-h*.16-th}
-      left=Math.max(12,Math.min(w-tw-12,left)); top=Math.max(12,Math.min(h-th-12,top));
-      if(tl===null||reduce){tl=left;tt=top} else {tl+=(left-tl)*.14;tt+=(top-tt)*.14}
-      tag.style.transform="translate("+tl.toFixed(1)+"px,"+tt.toFixed(1)+"px)";
-      var ex=x<tl?tl:x>tl+tw?tl+tw:x, ey=y<tt?tt:y>tt+th?tt+th:y;
-      ln.setAttribute("x1",x.toFixed(1));ln.setAttribute("y1",y.toFixed(1));ln.setAttribute("x2",ex.toFixed(1));ln.setAttribute("y2",ey.toFixed(1));
-      c1.setAttribute("cx",x.toFixed(1));c1.setAttribute("cy",y.toFixed(1));c2.setAttribute("cx",x.toFixed(1));c2.setAttribute("cy",y.toFixed(1));
-    }
-
-    var w=0,h=0,visible=true;
-    function size(){w=gl.clientWidth;h=gl.clientHeight;if(!w||!h)return;r.setSize(w,h,false);fx.width=r.domElement.width;fx.height=r.domElement.height;cam.aspect=w/h;cam.updateProjectionMatrix()}
-    new IntersectionObserver(function(e){visible=e[0].isIntersecting},{}).observe(stageEl);
-
-    var t0=performance.now(), target=new T.Vector3(), spinYaw=0;
-    function frame(now){
-      requestAnimationFrame(frame); if(!visible) return;
-      var t=(now-t0)/1000, goal=poseAt(prog), e=reduce?1:.085;
-      for(var q in goal) cur[q]+=(goal[q]-cur[q])*e;
-      // in the intro it turns slowly on its own
-      if(!reduce) spinYaw+=.0035*cur.spin; spinYaw*=cur.spin>.02?1:.96;
-      var bob=reduce?0:Math.sin(t*1.1)*1.8, sway=reduce?0:Math.sin(t*.55)*.05;
-      pivot.position.y=bob; pivot.rotation.set(cur.pitch,cur.yaw+sway+Math.sin(spinYaw)*.5,cur.roll+(reduce?0:Math.sin(t*.8)*.02));
-      shadow.material.opacity=.9-bob*.05; shadow.scale.setScalar((1-bob*.02)*(cur.zoom>.9?1:.85));
-      var tanH=Math.tan(cam.fov*Math.PI/360), mob=w<700;
-      var base=Math.max(100/(cam.aspect>1.3?.56:.84)/(2*tanH*cam.aspect),60/.62/(2*tanH));
-      pivot.updateMatrixWorld();
-      target.set(cur.px,cur.py,cur.pz).applyMatrix4(g.matrix).applyMatrix4(pivot.matrixWorld).multiplyScalar(.4);
-      var d=base*cur.zoom, pan=mob?0:-cur.side*d*tanH*cam.aspect*.42; // slide the eraser to its side
-      cam.position.set(target.x+pan,target.y+d*.06,target.z+d); cam.lookAt(target.x+pan,target.y,target.z);
-      // highlight: the part in view glows; the shell turns to glass for the battery
-      var k=Math.round(prog), focus=POSE[Math.max(0,Math.min(6,k))].focus;
-      for(var n in parts){var Pp=parts[n], on=focus.indexOf(n)>=0;
-        Pp.edge.material.opacity+=((on?.95:(n==="battery"?0:.4))-Pp.edge.material.opacity)*.1;
-        if(Pp.holo){Pp.holo.material.opacity+=((on?.42:.16)-Pp.holo.material.opacity)*.1; Pp.holo.material.map.offset.y=-t*.08}}
-      bodyMat.transparent=cur.see>.02; bodyMat.opacity=1-cur.see*.8; bodyMat.depthWrite=cur.see<.5;
-      batMat.opacity=cur.see; batMat.emissiveIntensity=cur.see*(.4+.15*Math.sin(t*3)); parts.battery.edge.material.opacity=cur.see*.95;
-      cap.position.x=65.4+cur.open*9;
-      ringMat.emissiveIntensity=focus.indexOf("ring")>=0?1+.3*Math.sin(t*4):.45;
-      scrMat.emissiveIntensity=focus.indexOf("screen")>=0?.9:.55;
-      r.render(scene,cam);
-      // tags: none in the intro; the nearest part once you are scrolling through
-      var kk=Math.max(0,Math.min(6,k)); showTag(kk); placeTag(kk);
-      if(kk!==lastK){if(lastK>=0) glitch(220); lastK=kk}
-      if(!reduce&&now>nextG){glitch(140+Math.random()*160);nextG=now+3200+Math.random()*3800}
-      var on=now<gUntil; stageEl.classList.toggle("glitch",on); if(on) drawGlitch(now);
-    }
-    box.classList.add("live"); size(); if(window.ResizeObserver) new ResizeObserver(size).observe(gl);
-    measure(); requestAnimationFrame(frame);
+  var gUntil=0, nextG=performance.now()+3000;
+  function glitch(ms){if(!reduce) gUntil=performance.now()+ms}
+  function drawGlitch(){
+    var W=fx.width,H=fx.height; fc.clearRect(0,0,W,H); fc.globalAlpha=1; fc.drawImage(c,0,0);
+    fc.globalCompositeOperation="lighter"; fc.globalAlpha=.32; fc.drawImage(c,-7*dpr,0);
+    fc.globalCompositeOperation="source-over"; fc.globalAlpha=1;
+    for(var i=0,n=5+(Math.random()*4|0);i<n;i++){var y=Math.random()*H,hh=Math.random()*H*.07+2,dx=(Math.random()-.5)*W*.08; fc.clearRect(0,y,W,hh); fc.drawImage(c,0,y,W,hh,dx,y,W,hh)}
+    fc.fillStyle="rgba(110,190,255,.5)";fc.fillRect(0,Math.random()*H,W,1.5*dpr);
+    fc.fillStyle="rgba(60,130,255,.3)";fc.fillRect(0,Math.random()*H,W,1.5*dpr);
   }
+
+  var ln=lead.querySelector("line"), c1=lead.querySelectorAll("circle")[0], c2=lead.querySelectorAll("circle")[1];
+  function placeTag(k,px,py){
+    if(k<1) return;
+    var tw=tag.offsetWidth, th=tag.offsetHeight, left, top;
+    if(w<700){left=px-tw/2; top=Math.min(py-h*.16,h*.3)-th}
+    else{left=SIDE[k]<0?Math.max(px+80,w*.62):Math.min(px-80-tw,w*.355-tw); top=py-h*.14-th}
+    left=Math.max(12,Math.min(w-tw-12,left)); top=Math.max(12,Math.min(h-th-12,top));
+    if(tl===null||reduce){tl=left;tt=top} else {tl+=(left-tl)*.14;tt+=(top-tt)*.14}
+    tag.style.transform="translate("+tl.toFixed(1)+"px,"+tt.toFixed(1)+"px)";
+    var ex=px<tl?tl:px>tl+tw?tl+tw:px, ey=py<tt?tt:py>tt+th?tt+th:py;
+    ln.setAttribute("x1",px.toFixed(1));ln.setAttribute("y1",py.toFixed(1));ln.setAttribute("x2",ex.toFixed(1));ln.setAttribute("y2",ey.toFixed(1));
+    [c1,c2].forEach(function(q){q.setAttribute("cx",px.toFixed(1));q.setAttribute("cy",py.toFixed(1))});
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame); if(!visible||!w||!im.length) return;
+    cur=reduce?Math.round(prog):cur+(prog-cur)*.09; if(Math.abs(prog-cur)<.0006) cur=prog;
+    var i=Math.min(5,Math.floor(cur)), u=cur-i, ff=M.stops[i]+(M.stops[i+1]-M.stops[i])*u, m=near(Math.round(ff)); if(!m) return;
+    function mix(A){return A[i]+(A[i+1]-A[i])*u}
+    var mob=w<700, t=now/1000, z=mix(ZOOM), sd=mix(SIDE), k=cur<.8?0:Math.min(6,Math.round(cur));
+    var fw=mob?w*mix(MZ):Math.min(w*.66,h*1.2)*z, fh=fw/FA;
+    var bob=reduce?0:Math.sin(t*1.1)*h*.011, rot=reduce?0:Math.sin(t*.7)*.014;
+    var cx=w/2+(mob?0:sd*w*.165), cy=h*(mob?.6:.52)+bob;
+    x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
+    x.setTransform(dpr*Math.cos(rot),dpr*Math.sin(rot),-dpr*Math.sin(rot),dpr*Math.cos(rot),cx*dpr,cy*dpr);
+    x.imageSmoothingQuality="high"; x.drawImage(m,-fw/2,-fh/2,fw,fh);
+    x.globalCompositeOperation="source-atop"; x.globalAlpha=.34+(reduce?0:.1*Math.sin(t*2.3));
+    x.save(); x.translate(0,(t*14)%6); x.fillStyle=scan; x.fillRect(-fw/2,-fh/2-8,fw,fh+16); x.restore();
+    if(!reduce){var by=((t*.22)%1.5-.25)*fh-fh/2, g=x.createLinearGradient(0,by-fh*.16,0,by+fh*.16); g.addColorStop(0,"rgba(90,180,255,0)");g.addColorStop(.5,"rgba(120,200,255,.5)");g.addColorStop(1,"rgba(90,180,255,0)"); x.fillStyle=g; x.fillRect(-fw/2,by-fh*.16,fw,fh*.32)}
+    // soft shadow below, behind the eraser, so it reads as floating
+    x.globalCompositeOperation="destination-over"; x.globalAlpha=1; x.setTransform(dpr,0,0,dpr*.16,cx*dpr,(h*(mob?.6:.52)+fh*.47)*dpr);
+    var sg=x.createRadialGradient(0,0,2,0,0,fw*.36); sg.addColorStop(0,"rgba(0,0,0,"+(.3-bob/h*4).toFixed(3)+")"); sg.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=sg; x.fillRect(-fw/2,-fw/2,fw,fw);
+    x.globalCompositeOperation="source-over";
+    // the callout follows its part through every frame
+    showTag(k);
+    if(k){var f0=Math.floor(ff),f1=Math.min(N-1,f0+1),r=ff-f0,A=M.an[f0][k-1],B=M.an[f1][k-1], ax=((A[0]+(B[0]-A[0])*r)/100-.5)*fw, ay=((A[1]+(B[1]-A[1])*r)/100-.5)*fh;
+      placeTag(k,cx+ax*Math.cos(rot)-ay*Math.sin(rot),cy+ax*Math.sin(rot)+ay*Math.cos(rot))}
+    if(k!==lastK){if(lastK>=0) glitch(220); lastK=k}
+    if(!reduce&&now>nextG){glitch(140+Math.random()*160);nextG=now+3200+Math.random()*3800}
+    var on=now<gUntil; stageEl.classList.toggle("glitch",on); if(on) drawGlitch();
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 
