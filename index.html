@@ -299,8 +299,6 @@ li[data-page] .dr-name:hover{text-decoration:underline;text-underline-offset:3px
 /* product pages */
 .pp{padding-top:var(--top)}
 .pp-top{padding-block:clamp(28px,4vw,56px) clamp(64px,8vw,112px)}
-.crumbs{font-size:13px;color:var(--ink-2);margin-bottom:28px}
-.crumbs a{color:var(--ink-2)}
 .pp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
 .gal-main{position:relative;aspect-ratio:4/5;background:#222;overflow:hidden;display:grid;place-items:center}
 .gal-main::before{content:"";position:absolute;left:50%;top:70%;width:220%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#e2e1de,#dbdad7 75%,#cfcecb);box-shadow:0 0 30px 6px rgba(240,239,236,.7),0 0 120px 40px rgba(219,218,215,.3)}
@@ -811,7 +809,6 @@ html::-webkit-scrollbar{display:none}
 
 /* ---------- product pages: the whole product, price and button fit one screen ---------- */
 .pp-top{padding-block:clamp(14px,1.6vw,22px) clamp(48px,6vw,88px)}
-.pp .crumbs{margin-bottom:14px}
 .gal{display:grid;gap:10px;grid-template-rows:minmax(0,1fr) auto;height:clamp(430px,calc(100svh - var(--top) - 84px),780px)}
 .gal .gal-main{aspect-ratio:auto;height:100%;min-height:0}
 .gal-main::before{top:76%}
@@ -1459,7 +1456,6 @@ html::-webkit-scrollbar{display:none}
 <main id="p-calculator" class="pp" hidden>
   <section class="pp-top">
     <div class="wrap">
-      <p class="crumbs"><a href="#">Home</a> / Calculator</p>
       <div class="pp-grid">
         <div class="gal">
           <div class="gal-main"><img src="img/c_front.webp" alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"></div>
@@ -1560,7 +1556,6 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 <main id="p-eraser" class="pp" hidden>
   <section class="pp-top">
     <div class="wrap">
-      <p class="crumbs"><a href="#">Home</a> / Eraser</p>
       <div class="pp-grid">
         <div class="gal">
           <div class="gal-main"><img src="img/er_hero.webp" alt="The Variable Eraser in black, showing x = 4 on its screen"></div>
