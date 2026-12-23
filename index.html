@@ -1005,6 +1005,9 @@ html::-webkit-scrollbar{display:none}
 .dr-down:focus-visible{outline:2px solid #dbdad7;outline-offset:3px}
 .dr-name .dr-qty{cursor:default}.dr-down,.dr-qty button{cursor:pointer}
 .socials a{padding:10px}.socials{margin-left:-10px;gap:6px}.socials svg{width:24px;height:24px}
+.buy .addon{margin-top:8px}
+.addon .dot{border-radius:0}
+.addon .dot::after{border-radius:0}
 </style>
 </head>
 <body>
@@ -1235,7 +1238,7 @@ html::-webkit-scrollbar{display:none}
         <li data-k="2"><h3>USB-C</h3><p>Charges with the cable that's probably already in your bag.</p></li>
         <li data-k="3"><h3>A battery you can replace</h3><p>Most of a school week on a charge. When it wears out, two screws open the case.</p></li>
         <li data-k="4"><h3>Magnetic cap</h3><p>Snaps on and off with a click.</p></li>
-        <li data-k="5"><h3>A real eraser</h3><p>It rubs out pencil like any block eraser. When the rubber wears down, swap in a new one.</p></li>
+        <li data-k="5"><h3>A real eraser</h3><p>It rubs out pencil like any block eraser. When the tip wears down, swap in one of the two extras that come with it.</p></li>
       </ol>
     </div>
   </div>
@@ -1410,7 +1413,7 @@ html::-webkit-scrollbar{display:none}
         <p class="small">Pre-order open. $99 after the first run.</p>
         <ul>
           <li>Camera and color screen in an eraser</li>
-          <li>Magnetic eraser caps that swap in seconds</li>
+          <li>Extra cap and two extra eraser tips included</li>
           <li>Ring it from the app if you lose it</li>
         </ul>
         <button type="button" class="btn ghost buyeraser">Pre-order</button>
@@ -1568,12 +1571,13 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <div class="price"><span>$79</span><s>$99</s></div>
           <p class="note">Founding price for the first run. Each one built and tested by hand in Los Angeles.</p>
           <fieldset class="bundles"><legend>How many</legend>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser" checked><span class="dot" aria-hidden="true"></span><span class="bn">One eraser</span><span class="bp">$79</span><span class="bd">The Variable Eraser with two magnetic caps.</span></label>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser2"><span class="dot" aria-hidden="true"></span><span class="bn">Two-pack<span class="tag">Best value</span></span><span class="bp">$149.99<span class="was">$158</span></span><span class="bd">One for you, one for a friend or your backpack. $75 each, plus a month of Variable Plus free.</span></label>
+            <label class="bundle"><input type="radio" name="er-b" value="eraser" checked><span class="dot" aria-hidden="true"></span><span class="bn">One eraser</span><span class="bp">$79</span><span class="bd">The Variable Eraser with one extra clip-on cap and two extra eraser tips.</span></label>
+            <label class="bundle"><input type="radio" name="er-b" value="eraser2"><span class="dot" aria-hidden="true"></span><span class="bn">Two-pack<span class="tag">Best value</span></span><span class="bp">$149.99<span class="was">$158</span></span><span class="bd">One for you, one for a friend or your backpack. $75 each, both with the extra cap and tips, plus a month of Variable Plus free.</span></label>
           </fieldset>
+          <label class="bundle addon"><input type="checkbox" class="addtips"><span class="dot" aria-hidden="true"></span><span class="bn">Add 4 more eraser tips</span><span class="bp">+$10.99</span><span class="bd">Four spare tips on top of the two in the box.</span></label>
           <div class="buy-row"><div class="qty" data-for="eraser"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="eraser">Pre-order</button></div>
           <p class="status small" aria-live="polite" style="margin-top:10px"></p>
-          <ul class="incl"><li>Ships first, in the order pre-orders come in</li><li>Two magnetic eraser caps</li><li>Ring it from the app if you lose it</li></ul>
+          <ul class="incl"><li>Ships first, in the order pre-orders come in</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
         </div>
       </div>
     </div>
@@ -1597,7 +1601,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec" style="border-top:0">
     <div class="wrap close3">
       <div class="cl"><div class="cl-i"><img src="img/er_under.webp" alt="The camera and ring light on the underside" loading="lazy"></div><div><h2>The camera hides underneath.</h2><p>Set it down and the lens is out of sight. The ring of light around the lens comes on when the room is dim.</p></div></div>
-      <div class="cl"><div class="cl-i"><img src="img/er_cap.webp" alt="The eraser cap pulled off its magnets" loading="lazy"></div><div><h2>The eraser end pops off.</h2><p>Magnets hold it on. You get two caps, so when one wears down you snap on the other.</p></div></div>
+      <div class="cl"><div class="cl-i"><img src="img/er_cap.webp" alt="The eraser cap pulled off its magnets" loading="lazy"></div><div><h2>The eraser end pops off.</h2><p>Magnets hold the cap on. When the tip wears down, pull it out of the cap and push in a fresh one. An extra cap and two extra tips come in the box.</p></div></div>
       <div class="cl"><div class="cl-i"><img src="img/er_end.webp" alt="The USB-C port in the end of the eraser" loading="lazy"></div><div><h2>It charges over USB-C.</h2><p>The port is in the end and the cable is in the box.</p></div></div>
     </div>
   </section>
@@ -1623,7 +1627,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec">
     <div class="wrap">
       <h2>Specs</h2>
-      <table class="specs"><tbody><tr><th scope="row">Size</th><td>79 × 22 × 20 mm, 88 mm with the cap</td></tr><tr><th scope="row">Screen</th><td>Color screen on top</td></tr><tr><th scope="row">Camera</th><td>Built in, with a ring light for dim rooms</td></tr><tr><th scope="row">Connection</th><td>Wi-Fi and Bluetooth</td></tr><tr><th scope="row">Battery</th><td>Most of a school week, charges over USB-C</td></tr><tr><th scope="row">Find it</th><td>Built-in buzzer you ring from the app</td></tr><tr><th scope="row">Unlock</th><td>Four-digit tap code set in the app</td></tr><tr><th scope="row">Made in</th><td>Los Angeles, built and tested by hand</td></tr><tr><th scope="row">In the box</th><td>Variable Eraser, two eraser caps, USB-C cable</td></tr></tbody></table>
+      <table class="specs"><tbody><tr><th scope="row">Size</th><td>79 × 22 × 20 mm, 88 mm with the cap</td></tr><tr><th scope="row">Screen</th><td>Color screen on top</td></tr><tr><th scope="row">Camera</th><td>Built in, with a ring light for dim rooms</td></tr><tr><th scope="row">Connection</th><td>Wi-Fi and Bluetooth</td></tr><tr><th scope="row">Battery</th><td>Most of a school week, charges over USB-C</td></tr><tr><th scope="row">Find it</th><td>Built-in buzzer you ring from the app</td></tr><tr><th scope="row">Unlock</th><td>Four-digit tap code set in the app</td></tr><tr><th scope="row">Made in</th><td>Los Angeles, built and tested by hand</td></tr><tr><th scope="row">In the box</th><td>Variable Eraser, one extra clip-on cap, two extra eraser tips, USB-C cable</td></tr></tbody></table>
     </div>
   </section>
   <section class="pp-sec endband band-dark">
@@ -1890,16 +1894,17 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 // bag, pre-order and add to bag
 (function(){
   var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
-    eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">'};
+    eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">',tips:'<img src="img/er_tips.webp" alt="">'};
   var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Launching soon",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships with the first run",price:79},
-    eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order. A month of Plus free",price:149.99},set:{name:"Variable Study Set",note:"Calculator now, eraser with the first run. A month of Plus free",price:382.99}};
+    eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order. A month of Plus free",price:149.99},set:{name:"Variable Study Set",note:"Calculator now, eraser with the first run. A month of Plus free",price:382.99},
+    tips:{name:"Eraser Tips, 4 pack",note:"Four spare tips for the Variable Eraser",price:10.99}};
   // what each bundle steps back to
   var DOWN={eraser2:["eraser","Change back to one eraser","Change back to single erasers"],set:["calculator","Change back to just the calculator","Change back to just calculators"]};
   // the last upgrade can be undone until the bag changes again
   var PREV=(function(){try{return JSON.parse(localStorage.getItem("vl_prev")||"null")}catch(e){return null}})();
   function setPrev(p){PREV=p;try{if(p)localStorage.setItem("vl_prev",JSON.stringify(p));else localStorage.removeItem("vl_prev")}catch(e){}}
   function undoable(){return PREV&&PREV.after===JSON.stringify(cart)}
-  var PAGE={calculator:"calculator",set:"calculator",eraser:"eraser",eraser2:"eraser"};
+  var PAGE={calculator:"calculator",set:"calculator",eraser:"eraser",eraser2:"eraser",tips:"eraser"};
   var PROMO=(function(){try{var p=JSON.parse(localStorage.getItem("vl_promo")||"null");if(p&&p.code!=="WELCOME10"){p.code="WELCOME10";localStorage.setItem("vl_promo",JSON.stringify(p))}return p}catch(e){return null}})();
   window.vlSetPromo=function(p){PROMO=p;try{if(p)localStorage.setItem("vl_promo",JSON.stringify(p));else localStorage.removeItem("vl_promo")}catch(e){};render()};
   function disc(){return PROMO&&total()>0?Math.min(10,total()):0}
@@ -1947,6 +1952,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $149.99 instead of $158, plus a month of Plus free.",b:"Switch",done:"Switched to the two-pack",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
     if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $70.99 and get a month of Plus free.",b:"Upgrade",done:"Upgraded to the two-pack",go:function(){delete c.eraser;c.eraser2=1}};
     if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $15",d:"The study set: calculator plus an eraser from the first run, $382.99 with a month of Plus.",b:"Upgrade",done:"Eraser added, you save $15",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
+    if((c.eraser||c.eraser2||c.set)&&!c.tips) return {t:"Add 4 more eraser tips",d:"Four spare tips on top of the two in the box, $10.99.",b:"Add",done:"Eraser tips added",go:function(){c.tips=1}};
     return null}
   var closeTimer=null, openTimer=null;
   function scanbar(){var s=document.createElement("i");s.className="scanbar";drawer.appendChild(s);return s}
@@ -1996,7 +2002,10 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   document.querySelectorAll(".buyeraser").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();add("eraser",1,b)})});
   document.querySelectorAll(".add").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();
     var box=b.closest(".buy"), pick=box.querySelector(".bundles input:checked"), q=+box.querySelector(".qty output").textContent;
-    add(pick?pick.value:b.dataset.item,q,b)})});
+    var more=box.querySelector(".addtips");
+    var kk=pick?pick.value:b.dataset.item;
+    if(more&&more.checked){var tq=Math.min(9,(cart.tips||0)+1);if(!cart[kk])cart[kk]=0;delete cart.tips;cart.tips=tq;more.checked=false}
+    add(kk,q,b)})});
   document.querySelectorAll(".bundles").forEach(function(f){var box=f.closest(".buy"),pr=box.querySelector(".price");
     f.addEventListener("change",function(){var k=f.querySelector("input:checked").value,it=ITEMS[k];
       pr.innerHTML="<span>"+money(it.price)+"</span>"+(k==="eraser"?"<s>$99</s>":k==="eraser2"?"<s>$158</s>":k==="set"?"<s>$398</s>":"")})});
@@ -2005,7 +2014,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     bs[1].addEventListener("click",function(){o.textContent=Math.min(9,+o.textContent+1)})});
 
   // checkout form: checks the email, then hands off to Stripe.
-  // STRIPE_LINK is one Stripe Payment Link holding both products, calculator ($319) and eraser pre-order ($79), each with adjustable quantity starting at 0. No secret keys live on this page.
+  // STRIPE_LINK is one Stripe Payment Link holding every product, calculator ($319), eraser pre-order ($79) and eraser tips ($10.99), each with adjustable quantity starting at 0. No secret keys live on this page.
   var STRIPE_LINK="";
   // checkout form: checks each field, then hands off to the payment page
   var form=document.querySelector(".co-form"), status=document.querySelector(".co-status");
