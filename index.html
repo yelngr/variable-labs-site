@@ -6,6 +6,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// a refresh always starts at the top of the page; shared links to a section still open at that section
+(function(){try{
+  history.scrollRestoration="manual";
+  var n=performance.getEntriesByType("navigation")[0];
+  if(n&&n.type==="reload"&&location.hash&&location.hash.indexOf("#/")!==0) history.replaceState(null,"",location.pathname+location.search);
+}catch(e){}})();
+</script>
 <title>Variable Labs | The graphing calculator with AI hidden inside</title>
 <meta name="description" content="A graphing calculator with a camera and AI hidden inside. Scan a problem and read the steps on its own screen. Built by hand in Los Angeles, $319.">
 <style>
