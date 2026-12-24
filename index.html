@@ -259,7 +259,7 @@ li[data-page] .dr-name:hover{text-decoration:underline;text-underline-offset:3px
 /* the big word uses the logo's own blocky letters */
 .word i.gl{display:block;height:calc(var(--ws) * .74);aspect-ratio:var(--ga);font-size:0;color:transparent;background:#dbdad7;
   -webkit-mask:var(--gm) center/100% 100% no-repeat;mask:var(--gm) center/100% 100% no-repeat}
-/* First Edition pair: the real calculator and the eraser, set apart on the horizon */
+/* hero pair: the real calculator and the eraser, set apart on the horizon */
 .word{font-size:calc(var(--ws) * .6)}
 .duo{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(70px,13vw,220px);perspective:1100px;padding-inline:var(--gut)}
 .product{position:relative;width:min(clamp(118px,10.5vw,168px),27svh);aspect-ratio:847/1857;z-index:2;rotate:-6deg}
@@ -377,7 +377,7 @@ li[data-page] .dr-name:hover{text-decoration:underline;text-underline-offset:3px
 .an-link:focus-visible{outline:1px solid #dbdad7;outline-offset:3px}
 @media(max-width:420px){.announce p{gap:10px;font-size:10px;letter-spacing:.16em}}
 
-/* $10 offer */
+/* 2 months of Plus offer */
 .offer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(17,17,17,.46);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}
 .offer.show{opacity:1}
 .offer[hidden]{display:none}
@@ -565,7 +565,6 @@ main > .hero + section{border-top:0}
 @media(max-width:980px){.calc .wrap{grid-template-columns:1fr}}
 
 /* app */
-.app .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
 .phone{width:300px;max-width:100%;margin-inline:auto;border:10px solid #222;border-radius:44px;background:#1b1b1b;color:#dbdad7;--ink:#dbdad7;--ink-2:#9a9893;--rule:rgba(219,218,215,.16);--paper-2:#333;box-shadow:0 30px 60px rgba(0,0,0,.18);padding:22px 18px 26px;font-size:15px}
 .phone .bar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:22px}
 .phone h4{font-size:24px;font-weight:800;font-stretch:100%;font-variation-settings:"wdth" 100;letter-spacing:-.02em;margin-bottom:4px}
@@ -577,16 +576,8 @@ main > .hero + section{border-top:0}
 .phone .btn{background:#dbdad7;color:#222;border-color:#dbdad7}
 .phone .ring{width:100%;margin-top:16px;height:46px}
 .phone .ring[data-on="true"]{background:var(--paper);color:var(--ink)}
-.app ul{list-style:none;margin-top:32px;border-bottom:1px solid var(--rule)}
-.app li{display:grid;grid-template-columns:200px 1fr;gap:16px;border-top:1px solid var(--rule);padding:14px 0;font-size:17px}
-.app li b{font-weight:600}
-.app li span{color:var(--ink-2)}
-@media(max-width:980px){.app .wrap{grid-template-columns:1fr}.app .phone{order:-1}}
-@media(max-width:560px){.app li,.calc .facts div{grid-template-columns:1fr;gap:4px}}
+@media(max-width:560px){.calc .facts div{grid-template-columns:1fr;gap:4px}}
 
-/* make it yours */
-.make .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
-.make .sheet{max-width:760px}
 .opt{border:0;border-top:1px solid var(--rule);padding:22px 0}
 .opt:first-child{border-top:0;padding-top:0}
 .opt legend{font-weight:600;margin-bottom:14px;float:left;width:100%}
@@ -867,20 +858,10 @@ html::-webkit-scrollbar{display:none}
 @media(max-width:560px){.story{gap:30px 14px;margin-top:34px}.lcdp{border-width:6px}.story h3{margin-top:14px;font-size:18px}.story p{font-size:15px}}
 
 /* Phone Mirror demo */
-.mir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.4fr) minmax(0,3.6fr);gap:clamp(24px,3.4vw,56px);align-items:center}
-.mir-ph{width:100%;max-width:290px;margin-inline:auto;border:9px solid #0e0e0e;border-radius:40px;background:#0e0e0e;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(219,218,215,.2)}
-.mir-pg{background:#f4f1ea;color:#262626;padding:26px 16px 20px;border-radius:31px;font-size:15px}
-.mir-pg > p{display:flex;justify-content:space-between;font-size:12px;color:#77736b;padding:0 4px 12px;border-bottom:1px solid #d6d0c3;margin-bottom:12px}
-.mir-pg button{display:flex;gap:10px;width:100%;text-align:left;font:inherit;font-size:16px;color:inherit;background:none;border:1.5px solid transparent;padding:17px 10px;cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
-.mir-pg button span:first-child{color:#8a857b;min-width:1.2em}
-.mir-pg button:hover{background:rgba(0,0,0,.04)}
-.mir-pg button[aria-pressed="true"]{border-color:#262626;background:#fff}
-.mir-pg button:focus-visible{outline:2px solid #262626;outline-offset:2px}
+.mir{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4.6fr) minmax(0,3.4fr);gap:clamp(24px,3.4vw,56px);align-items:center}
 .mir-crop{aspect-ratio:847/830;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);max-width:320px;width:100%;margin-inline:auto}
 .mir-crop .vcalc{width:100%;aspect-ratio:847/1857;position:relative;filter:none}
 .mir-crop .vc-lcd pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:5.7cqw;line-height:1.3}
-@media(max-width:980px){.mir{grid-template-columns:1fr 1fr}.mir > :first-child{grid-column:1/-1}}
-@media(max-width:560px){.mir{grid-template-columns:1fr}.mir-pg button{padding:12px 10px}}
 
 /* closing band and the bar that follows you down the page */
 .endband .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
@@ -988,9 +969,6 @@ html::-webkit-scrollbar{display:none}
 [data-mode][hidden]{display:none}
 .dvi{filter:drop-shadow(0 16px 14px rgba(0,0,0,.26))}
 .eraser .sheet,.step svg,.tutor svg,.make .sheet{overflow:visible}
-.make .eng{letter-spacing:.14em;fill:rgba(226,227,230,.78)}
-.make .opts{align-self:center}
-.make .opts .lede{margin-bottom:28px}
 .xs-fallback img{max-width:min(620px,86%);height:auto}
 .xs-gl{filter:drop-shadow(0 0 9px rgba(70,160,255,.28))}
 .dr-thumb{position:relative;overflow:hidden}
@@ -1008,6 +986,128 @@ html::-webkit-scrollbar{display:none}
 .buy .addon{margin-top:8px}
 .addon .dot{border-radius:0}
 .addon .dot::after{border-radius:0}
+/* the button that just added something */
+.btn.added,.btn.added:hover{background:#fff!important;border-color:#222!important;--tg:linear-gradient(#111,#111)!important}
+.btn.added::after{display:none}
+.band-dark .btn.added,.buybar .btn.added{border-color:#fff!important}
+.offer-big{font-size:clamp(44px,8vw,60px)}
+.offer-done .wl-btn{margin:18px 0 14px}
+.as-er{z-index:3;height:auto!important;width:46%!important;right:-4%!important;bottom:3%!important;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))!important}
+
+/* app, home page */
+.app.band-dark{padding-block:clamp(72px,9vw,130px)}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
+.app h2{max-width:13ch}
+.ap-list{margin:clamp(28px,3.4vw,48px) 0 36px;border-bottom:1px solid var(--rule)}
+.ap-list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);color:var(--ink-2);font:inherit;padding:18px 0;cursor:pointer;transition:color .25s}
+.ap-list b{font-weight:500;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.02em}
+.ap-list span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.ap-list i{font-style:normal;overflow:hidden;font-size:17px;line-height:1.5;color:#a5a39e;max-width:44ch}
+.ap-list button:hover{color:#dbdad7}
+.ap-list button[aria-pressed="true"]{color:#fff}
+.ap-list button[aria-pressed="true"] span{grid-template-rows:1fr}
+.ap-list button[aria-pressed="true"] i{padding-top:6px}
+.ap-list button:focus-visible{outline:2px solid #dbdad7;outline-offset:3px}
+.app .btn.ghost{--tg:var(--metal-on-dark);color:#dbdad7;border-color:rgba(219,218,215,.6);background:none}
+.ap-stage{display:grid;place-items:center;position:relative;isolation:isolate}
+.ap-stage::before{content:"";position:absolute;inset:-6% -10%;z-index:-1;background:radial-gradient(48% 46% at 50% 54%,rgba(219,218,215,.2),transparent)}
+.aph{position:relative;width:326px;max-width:100%;height:668px;border:9px solid #050505;border-radius:52px;background:#dbdad7;color:#222;overflow:hidden;box-shadow:0 50px 90px -20px rgba(0,0,0,.75),0 0 0 1.5px #55555a}
+.aph-bar{position:absolute;z-index:3;inset:0 0 auto;height:48px;padding:6px 24px 0;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;mix-blend-mode:difference;color:#ddd}
+.aph-bar i{width:84px;height:24px;border-radius:14px}
+.aph::before{content:"";position:absolute;z-index:4;top:11px;left:50%;width:88px;height:25px;margin-left:-44px;border-radius:14px;background:#050505}
+.aph-s{position:absolute;inset:0;padding:66px 20px 22px;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.aph-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .08s,transform .45s .08s cubic-bezier(.2,.7,.2,1)}
+.aph-s h3{font-size:31px;font-weight:500;letter-spacing:-.04em;line-height:1.1;margin:0}
+.aph-d{font-size:13px;color:#6b6965;margin:14px 0 8px}
+.ch{display:grid;grid-template-columns:104px 1fr;gap:13px;align-items:center;padding:8px 0;border-top:1px solid rgba(34,34,34,.14)}
+.ch em{height:62px;display:grid;place-items:center;background:#fbfaf7;font:italic 14px/1.1 "STIX Two Text",Georgia,"Times New Roman",serif;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.16);border-radius:5px;overflow:hidden}
+.ch em svg{height:100%}
+.ch b{display:block;font-weight:600;font-size:16px}
+.ch p span{font-size:12.5px;color:#6b6965}
+.shot{margin:14px 0 12px;height:84px;display:grid;place-items:center;background:#fbfaf7;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.16);font:italic 25px "STIX Two Text",Georgia,"Times New Roman",serif}
+.wk{list-style:none;margin:0 0 18px;padding:0}
+.wk li{padding:9px 2px;border-bottom:1px solid rgba(34,34,34,.14);font-size:16px}
+.wk li:last-child{font-weight:600}
+.me,.ai{font-size:14.5px;line-height:1.42;padding:11px 14px;border-radius:17px;max-width:86%}
+.me{margin:0 0 9px auto;width:fit-content;background:#222;color:#dbdad7;border-bottom-right-radius:5px}
+.ai{background:#c9c7c2;border-bottom-left-radius:5px}
+.askb{position:absolute;left:20px;right:20px;bottom:24px;height:46px;border:1.4px solid #222;border-radius:23px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 18px;font-size:14.5px;color:#6b6965}
+.askb i{width:33px;height:33px;border-radius:50%;background:#222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dbdad7' stroke-width='2'%3E%3Cpath d='M12 18V6M7 11l5-5 5 5'/%3E%3C/svg%3E") center/20px no-repeat}
+.aph-s.dark{background:#1b1b1b;color:#dbdad7}
+.pgv{margin:20px 4px 0;height:430px;background:#fbfaf7;color:#222;border-radius:3px;padding:26px 16px;display:grid;align-content:space-between;transform:rotate(-1.4deg);font:italic 18px "STIX Two Text",Georgia,"Times New Roman",serif}
+.pgv p{position:relative;padding:12px 10px 34px}
+.pgv u{position:absolute;inset:0;border:2px solid #222;border-radius:4px;opacity:0}
+.aph-s.on .pgv u{animation:fd .3s ease forwards}
+.pgv p:nth-child(1) u{animation-delay:.6s!important}.pgv p:nth-child(2) u{animation-delay:.95s!important}.pgv p:nth-child(3) u{animation-delay:1.3s!important}.pgv p:nth-child(4) u{animation-delay:1.65s!important}
+@keyframes fd{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.snt{position:absolute;left:20px;right:20px;bottom:26px;height:48px;border-radius:24px;background:#dbdad7;color:#222;display:grid;place-items:center;font-size:15px;font-weight:600}
+.rg{position:relative;height:266px;display:grid;place-items:center;margin:4px 0 12px}
+.rg img{width:88%;position:relative}
+.rg i{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border:1.5px solid #222;border-radius:50%;opacity:0}
+.rg.on i{animation:rng 1.8s ease-out infinite}.rg.on i:nth-child(2){animation-delay:.6s}.rg.on i:nth-child(3){animation-delay:1.2s}
+.rg.on img{animation:shk .12s linear infinite}
+@keyframes rng{from{opacity:.7;transform:scale(.5)}to{opacity:0;transform:scale(2.5)}}
+@keyframes shk{0%{transform:translate(-1px,.5px)}50%{transform:translate(1px,-.5px)}}
+.kv{display:flex;justify-content:space-between;padding:13px 2px;border-top:1px solid rgba(34,34,34,.14);font-size:16px}.kv b{font-weight:600}
+.ringb{position:absolute;left:20px;right:20px;bottom:24px;height:50px;border:0;border-radius:25px;background:#222;color:#dbdad7;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.ringb[data-on="true"]{background:#fbfaf7;color:#222;box-shadow:inset 0 0 0 1.5px #222}
+.ringb:focus-visible{outline:2px solid #222;outline-offset:3px}
+@media(max-width:900px){.app .wrap{grid-template-columns:1fr;gap:40px}.app h2{max-width:none}.ap-copy{display:contents}.ap-copy h2{order:0}.ap-stage{order:1}.ap-list{order:2;margin:0}.ap-copy .btn{order:3;justify-self:start}.aph{height:620px;width:304px}.rg{height:230px}.pgv{height:390px}}
+@media(prefers-reduced-motion:reduce){.aph-s,.ap-list span{transition:none}.aph-s.on .pgv u,.rg.on i,.rg.on img{animation:none;opacity:1}.rg.on i{opacity:.4}}
+
+/* worksheet */
+.ws{position:relative;width:100%;max-width:440px;margin-inline:auto;aspect-ratio:8.5/11;background:#fbfaf7;color:#1c1c1c;padding:7% 7.5%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr 1.25fr;gap:0 4%;transform:rotate(-1.6deg);box-shadow:0 34px 60px -18px rgba(0,0,0,.7),0 2px 5px rgba(0,0,0,.3);font-family:"STIX Two Text",Georgia,"Times New Roman",serif;font-size:15px}
+.ws::before{content:"";position:absolute;z-index:-1;inset:0;background:#dedbd3;transform:rotate(2.6deg) translate(6px,5px);box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.mir{isolation:isolate}
+.ws > p{grid-column:1/-1;margin:0}
+.ws-top{display:grid;grid-template-columns:3fr 2fr;gap:18px;font-size:12.5px;color:#55524c}
+.ws-top span{display:flex;gap:6px;align-items:end}.ws-top span::after{content:"";flex:1;border-bottom:1px solid #8d8a83}
+.ws-t{font-size:22px;font-weight:600;margin-top:16px!important}
+.ws-d{font-size:13.5px;color:#55524c;font-style:italic;margin:2px 0 12px!important}
+.ws button{position:relative;display:flex;gap:7px;align-items:flex-start;text-align:left;font:inherit;line-height:1.3;color:inherit;background:none;border:0;padding:11px 9px;cursor:pointer;margin:0 -9px}
+.ws button span{flex:1}
+.ws em{display:block;font-style:normal;font-size:19px;margin-top:7px;white-space:nowrap}
+.ws svg{display:block;width:100%;max-width:140px;margin-top:6px;font-family:inherit}
+.ws button::after{content:"";position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .25s,transform .3s;pointer-events:none;
+  --c:#1c1c1c;background:linear-gradient(var(--c),var(--c)) 0 0/18px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 18px,linear-gradient(var(--c),var(--c)) 100% 0/18px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 18px,linear-gradient(var(--c),var(--c)) 0 100%/18px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 18px;background-repeat:no-repeat}
+.ws button[aria-pressed="true"]::after{opacity:1;transform:none}
+.ws button:hover{background:rgba(0,0,0,.035)}
+.ws button:focus-visible{outline:2px solid #1c1c1c}
+.mir-c{display:grid;gap:18px;justify-items:center}
+.mir-n{display:flex;gap:8px}
+.mir-n button{width:46px;height:46px;border:1px solid rgba(219,218,215,.4);background:none;color:#dbdad7;font:inherit;font-size:17px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.mir-n button[aria-pressed="true"]{background:#dbdad7;color:#1b1b1b}
+.mir-n button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:980px){.mir{grid-template-columns:1.25fr 1fr}.mir > :first-child{grid-column:1/-1}}
+@media(max-width:620px){.mir{grid-template-columns:1fr;gap:44px}.ws{max-width:350px}.mir-crop{max-width:270px}}
+/* hero: 01 behind, the calculator in front of it, the eraser standing beside it */
+.hero{--hh:min(68svh,74vw)}
+.hero .stage{margin-top:clamp(22px,3.6svh,44px)}
+.hero .duo{display:block;width:min(100%,1440px);height:var(--hh);margin-inline:auto;padding:0;gap:0}
+.hero .word{position:absolute;z-index:1;left:50%;top:0;width:min(100%,1440px);height:var(--hh);margin:0;translate:-50% 0;display:block;font-size:calc(var(--hh) * 1.24);font-weight:200;line-height:.74;letter-spacing:-.02em}
+.hero .word span{position:absolute;top:4%;left:33%;margin-left:-.34em}
+.hero .word span:last-child{left:64%;margin-left:-.28em}
+.hero .word i{padding-block:.02em}
+.hero .product{--h:var(--hh);position:absolute;left:47.5%;bottom:-2.2%;height:var(--hh);margin:0;translate:-50% 0;rotate:-4deg}
+.hero .product-er{position:absolute;left:73.5%;bottom:1.5%;width:auto;height:calc(var(--hh) * .56);margin:0;translate:-50% 0;rotate:none}
+.hero.intro .duo > *{translate:-50% 18px}.hero.intro.go .duo > *{translate:-50% 0}
+.hero .product::after{left:0;right:0;bottom:-3%;height:5%}
+.hero .product-er::after{left:-12%;right:18%;bottom:-6%;height:8%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+@media(max-width:700px){.hero{--hh:min(56svh,118vw)}
+  .hero .word{font-size:min(calc(var(--hh) * .98),92vw)}.hero .word span{left:25%;top:9%}.hero .word span:last-child{left:79%}
+  .hero .product{left:44%}.hero .product-er{left:82%;height:calc(var(--hh) * .5)}}
+@media(max-width:420px){.announce p{gap:9px;font-size:9.5px;letter-spacing:.09em}}
+.app.band-dark{padding-block:clamp(64px,7vw,104px)}
+.app-scene .aph{z-index:2;margin:0 34% -90px 0;width:300px;height:620px}
+.app-page .app-hero h1{font-size:clamp(40px,5vw,76px)}
+@media(max-width:980px){.app-scene .aph{margin-right:26%;width:276px;height:560px}.as-er{width:52%!important}}
+@media(max-width:480px){.app-scene .aph{margin:0 24% -100px 0;width:262px}}
+.hero .word span:last-child{left:66%}.hero .product{left:46.5%}.hero .product-er{left:75%}
+.hero .word{clip-path:inset(-20% 0)}
+.ch p span{white-space:nowrap}
+@media(max-width:700px){.hero .word{font-size:min(calc(var(--hh) * .92),84vw)}.hero .word span{left:28%}.hero .word span:last-child{left:81%}.hero .product{left:45%}.hero .product-er{left:82%}}
+@media(max-width:1180px){.app-scene .ch{grid-template-columns:86px 1fr;gap:10px}.app-scene .ch em{font-size:12px}.app-scene .ch p span{font-size:11.5px}}
+.app.band-dark,.pp-sec.band-dark,.app-page .app-hero{overflow:hidden;overflow:clip}
 </style>
 </head>
 <body>
@@ -1032,7 +1132,7 @@ html::-webkit-scrollbar{display:none}
 
 <header class="nav">
   <div class="announce" role="region" aria-label="Announcement">
-    <p><span class="an-t">Launching soon</span><span class="an-sep" aria-hidden="true"></span><button type="button" class="an-link" data-offer>Get $10 off launch day</button></p>
+    <p><span class="an-t">Eraser launching soon</span><span class="an-sep" aria-hidden="true"></span><button type="button" class="an-link" data-offer>Get 2 months of Plus free</button></p>
   </div>
   <div class="wrap">
     <div class="left">
@@ -1070,14 +1170,14 @@ html::-webkit-scrollbar{display:none}
     <p class="dr-big">Nothing here yet</p>
     <p class="dr-sub">Start with one of these.</p>
     <ul class="dr-list">
-      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Launching soon</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
-      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Pre-order</small></span><span class="dr-price">$79</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
+      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Available now</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
+      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Launching soon, pre-order</small></span><span class="dr-price">$79</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
     </ul>
   </div>
   <div class="dr-full" hidden>
     <ul class="dr-list dr-items"></ul>
     <div class="upsell dr-up" hidden><b></b><span></span><button type="button"></button></div>
-    <div class="dr-total disc" hidden><span>Welcome $10 off</span><span class="dr-disc"></span></div>
+    <div class="dr-total disc" hidden><span>2 months of Variable Plus</span><span class="dr-disc"></span></div>
     <div class="dr-total"><span>Subtotal</span><span class="dr-sum"></span></div>
     <p class="dr-note">Shipping and tax are added at checkout.</p>
     <a class="btn dr-checkout" href="#/checkout">Check out</a>
@@ -1090,21 +1190,21 @@ html::-webkit-scrollbar{display:none}
     <div class="holo-sheen" aria-hidden="true"></div>
     <button type="button" class="offer-x" aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="offer-ask">
-      <p class="offer-big">$10 off</p>
-      <p class="wl-title" id="offer-h">Your first Variable, for less.</p>
-      <p class="wl-sub">Join the list and take $10 off your order, plus launch news and the occasional coupon. No spam.</p>
+      <p class="offer-big">2 months free</p>
+      <p class="wl-title" id="offer-h">Of Variable Plus, with your first Variable.</p>
+      <p class="wl-sub">Join the list and your first calculator or eraser comes with two free months of Plus: Phone Mirror and unlimited questions. You'll also hear first when the eraser launches.</p>
       <form class="wl offer-form" novalidate>
         <label class="sr" for="offer-email">Email address</label>
-        <div class="wl-row"><input id="offer-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Get $10 off</button></div>
+        <div class="wl-row"><input id="offer-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Get 2 months</button></div>
         <input class="wl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="wl-msg" aria-live="polite"></p>
       </form>
     </div>
     <div class="offer-done" hidden>
       <p class="offer-big">You're in.</p>
-      <p class="wl-sub">Your $10 is already in your bag and comes off at checkout. Here's the code in case you need it:</p>
-      <div class="offer-code"><b>WELCOME10</b><button type="button" class="offer-copy">Copy</button></div>
-      <p class="fine">One use per customer. Works on everything, pre-orders included.</p>
+      <p class="wl-sub">Your two free months are saved. Order with this same email and they go on your account.</p>
+      <button type="button" class="wl-btn offer-copy">Keep looking</button>
+      <p class="fine">One per customer. Pre-orders count too.</p>
     </div>
   </div>
 </div>
@@ -1113,15 +1213,15 @@ html::-webkit-scrollbar{display:none}
 
 <section class="hero" id="calc">
   <canvas class="hero-air" aria-hidden="true"></canvas>
-  <div class="wrap word" aria-label="First Edition"><span style="--k:-6.0"><i style="--d:6.0">F</i></span><span style="--k:-5.0"><i style="--d:5.0">I</i></span><span style="--k:-4.0"><i style="--d:4.0">R</i></span><span style="--k:-3.0"><i style="--d:3.0">S</i></span><span style="--k:-2.0"><i style="--d:2.0">T</i></span><span style="--k:-1.0"><i style="--d:1.0">&nbsp;</i></span><span style="--k:0.0"><i style="--d:0.0">E</i></span><span style="--k:1.0"><i style="--d:1.0">D</i></span><span style="--k:2.0"><i style="--d:2.0">I</i></span><span style="--k:3.0"><i style="--d:3.0">T</i></span><span style="--k:4.0"><i style="--d:4.0">I</i></span><span style="--k:5.0"><i style="--d:5.0">O</i></span><span style="--k:6.0"><i style="--d:6.0">N</i></span></div>
   <div class="stage">
+  <div class="word" role="img" aria-label="01"><span style="--k:-1"><i style="--d:0">0</i></span><span style="--k:1"><i style="--d:2">1</i></span></div>
   <div class="horizon" aria-hidden="true"></div>
   <div class="duo">
-    <div class="product" style="--ar:432/975" role="img" aria-label="Variable Graphing Calculator, First Edition, showing the steps for 2X+3=11">
-      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/c_hero.webp" alt="" fetchpriority="high"><div class="hero-lcd hero-screen" data-q="[[22.962,8.729],[87.946,11.377],[88.246,31.634],[22.908,29.826]]" aria-hidden="true"></div></div></div>
+    <div class="product" style="--ar:576/1346" role="img" aria-label="Variable Graphing Calculator, showing the steps for 2X+3=11">
+      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/c_hero.webp" alt="" fetchpriority="high"><div class="hero-lcd hero-screen" data-q="[[12.692,12.415],[75.323,8.428],[75.209,29.38],[12.061,32.337]]" aria-hidden="true"></div></div></div>
     </div>
-    <div class="product-er" style="--ar:971/582" role="img" aria-label="Variable Eraser, First Edition, in black">
-      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/er_hero.webp" alt="" fetchpriority="high"></div></div>
+    <div class="product-er" style="--ar:467/1002" role="img" aria-label="Variable Eraser, standing up, showing x = 4">
+      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/er_stand.webp" alt="" fetchpriority="high"></div></div>
     </div>
   </div>
   </div>
@@ -1323,55 +1423,54 @@ html::-webkit-scrollbar{display:none}
   </div>
 </section>
 
-<section class="app" id="app">
+<section class="app band-dark" id="app">
   <div class="wrap">
-    <div>
-      <h2>Everything you ask, kept in the app.</h2>
-      <p class="lede" style="margin-top:24px">Every question from your calculator or eraser lands in the app with the full explanation. By the night before the test, you've already made the study guide.</p>
-      <ul>
-        <li><b>Your history</b><span>Every scan with its photo, the answer and each follow-up.</span></li>
-        <li><b>Your tutor, your rules</b><span>Hints, steps or the full answer, and how hard the AI thinks before it replies.</span></li>
-        <li><b>Set up once</b><span>Give it your Wi-Fi from your phone. It remembers up to six networks and picks the strongest.</span></li>
-        <li><b>Always in reach</b><span>Check the battery, see when it was last online, and ring the eraser when it goes missing.</span></li>
-      </ul>
-      <a class="btn ghost" href="#/app" style="margin-top:32px">See the app</a>
+    <div class="ap-copy">
+      <h2>Every problem you scan ends up in the app.</h2>
+      <div class="ap-list">
+        <button type="button" data-s="0" aria-pressed="true"><b>Look back at your work</b><span><i>The photo, the answer and the steps are all saved. Scroll through them the night before a test.</i></span></button>
+        <button type="button" data-s="1" aria-pressed="false"><b>Ask why</b><span><i>Stuck on one line of the steps? Ask, and it explains that line.</i></span></button>
+        <button type="button" data-s="2" aria-pressed="false"><b>Scan the whole page</b><span><i>Phone Mirror reads every problem and puts the answers on your calculator. It comes with Variable Plus.</i></span></button>
+        <button type="button" data-s="3" aria-pressed="false"><b>Find your eraser</b><span><i>Tap Ring and it buzzes. The battery and settings are here too.</i></span></button>
+      </div>
+      <a class="btn ghost" href="#/app">See the app</a>
     </div>
-    <div class="phone" aria-label="The Variable app, device screen">
-      <div class="bar"><span>9:41</span><span>Wi-Fi</span></div>
-      <h4>My eraser</h4>
-      <p class="sub">Online</p>
-      <div class="row"><span>Battery</span><span>82%</span></div>
-      <div class="meter"><i></i></div>
-      <div class="row"><span>Tutor mode</span><span>Hints</span></div>
-      <div class="row"><span>Plan</span><span>Variable Plus</span></div>
-      <div class="row"><span>Last seen</span><span>Library, 2nd floor</span></div>
-      <button type="button" class="btn ring" data-on="false">Ring eraser</button>
+    <div class="ap-stage">
+      <div class="aph" aria-label="The Variable app">
+        <div class="aph-bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 44 12" width="44" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 2h2v9h-2z" fill="currentColor"/><rect x="21.5" y="1.5" width="18" height="9" rx="2.4" fill="none" stroke="currentColor"/><rect x="23.5" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><path d="M41.5 4.5v3" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div class="aph-s on" data-s="0">
+          <h3>Chats</h3>
+          <p class="aph-d">Today</p>
+          <div class="ch"><em>2x + 3 = 11</em><p><b>x = 4</b><span>Calculator, 4:12 PM</span></p></div>
+          <div class="ch"><em>x² − 9 = 0</em><p><b>x = 3, −3</b><span>Eraser, 3:58 PM</span></p></div>
+          <div class="ch"><em class="g"><svg viewBox="0 0 60 44"><path d="M0 34H60M12 0V44" stroke="#b9b5ab"/><path d="M4 42L46 2" stroke="#222" stroke-width="1.8"/></svg></em><p><b>Slope = 3</b><span>Phone Mirror, 3:40 PM</span></p></div>
+          <p class="aph-d">Yesterday</p>
+          <div class="ch"><em>5(x − 2) = 20</em><p><b>x = 6</b><span>Calculator, 3 follow-ups</span></p></div>
+          <div class="ch"><em>3x &lt; 12</em><p><b>x &lt; 4</b><span>Eraser, 6:05 PM</span></p></div>
+        </div>
+        <div class="aph-s" data-s="1">
+          <h3>x = 4</h3>
+          <div class="shot">2x + 3 = 11</div>
+          <ol class="wk"><li>2x = 11 − 3</li><li>2x = 8</li><li>x = 4</li></ol>
+          <p class="me">Why do you subtract 3?</p>
+          <p class="ai">The 3 is added to 2x. Subtracting 3 from both sides cancels it, so 2x is alone on the left.</p>
+          <div class="askb" aria-hidden="true"><span>Ask a follow-up</span><i></i></div>
+        </div>
+        <div class="aph-s dark" data-s="2">
+          <h3>Phone Mirror</h3>
+          <div class="pgv"><p class="fd"><u></u>1. 2x + 3 = 11</p><p class="fd"><u></u>2. 5(x − 2) = 20</p><p class="fd"><u></u>3. x² − 9 = 0</p><p class="fd"><u></u>4. Slope, (1, 2) to (3, 8)</p></div>
+          <p class="snt">4 answers on your calculator</p>
+        </div>
+        <div class="aph-s" data-s="3">
+          <h3>My eraser</h3>
+          <p class="aph-d">Online</p>
+          <div class="rg"><i></i><i></i><i></i><img src="img/er_hero.webp" alt="" loading="lazy"></div>
+          <div class="kv"><span>Battery</span><b>82%</b></div>
+          <div class="kv"><span>Tutor mode</span><b>Hints</b></div>
+          <button type="button" class="ringb" data-on="false">Ring eraser</button>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="make" id="make">
-  <div class="wrap">
-    <div>
-      <h2 style="margin-bottom:40px">Make it yours.</h2>
-      <svg class="sheet" viewBox="-20 -20 920 600" role="img" aria-label="The black eraser from the top and the side, with your engraving">
-<defs>
-<marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
-<linearGradient id="mglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs>
-<g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/>
-<text x="278.5" y="62" class="s-step" text-anchor="middle">Tap your code</text><circle cx="224" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="260" cy="96" r="9" fill="#f3f2ef" stroke="#f3f2ef" stroke-width="2"/><circle cx="296" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/><circle cx="332" cy="96" r="9" fill="none" stroke="#f3f2ef" stroke-width="2"/></g></g>
-<g class="dvi"><image x="-30" y="294.9" width="940" height="270.25" href="img/er_flat_s.webp"/><text x="325" y="492" class="eng" text-anchor="middle"></text></g>
-</svg>
-    </div>
-    <form class="opts" onsubmit="return false">
-      <p class="lede">Every eraser comes in black, so the screen disappears into it when it's off. Add your initials or a short name to the side.</p>
-      <fieldset class="opt"><legend><label for="eng">Engraving, up to 10 letters, $9.99</label></legend>
-        <input class="eng-in" id="eng" maxlength="10" autocomplete="off" placeholder="Your initials">
-      </fieldset>
-      <div class="total"><span id="sum">Black</span><b id="tot">$79</b></div>
-    </form>
   </div>
 </section>
 
@@ -1382,7 +1481,7 @@ html::-webkit-scrollbar{display:none}
       <div class="plan main">
         <h3>Variable Graphing Calculator</h3>
         <div class="amt">$319 <small>once</small></div>
-        <p class="small">Launching soon. Or get the <a href="#/calculator" style="color:inherit">study set with the eraser</a> for $382.99.</p>
+        <p class="small">Available now. Or get the <a href="#/calculator" style="color:inherit">study set with the eraser</a> for $382.99.</p>
         <ul>
           <li>Camera and Wi-Fi hidden inside</li>
           <li>Answers, steps and graphs on its own screen</li>
@@ -1410,7 +1509,7 @@ html::-webkit-scrollbar{display:none}
       <div class="plan">
         <h3>Variable Eraser</h3>
         <div class="amt">$79 <small>founding price</small></div>
-        <p class="small">Pre-order open. $99 after the first run.</p>
+        <p class="small">Launching soon. Pre-order now, $99 after the first run.</p>
         <ul>
           <li>Camera and color screen in an eraser</li>
           <li>Extra cap and two extra eraser tips included</li>
@@ -1462,10 +1561,10 @@ html::-webkit-scrollbar{display:none}
       <div class="pp-grid">
         <div class="gal">
           <div class="gal-main"><img src="img/c_front.webp" alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"></div>
-          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Front" data-src="img/c_front.webp" data-alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"><img src="img/c_front.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Back" data-src="img/c_back.webp" data-alt="The back of the calculator, with the camera near the top"><img src="img/c_back.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Camera" data-src="img/c_cam.webp" data-alt="A close look at the camera on the back" data-full="1"><img src="img/c_cam.webp" alt="" loading="lazy"></button><p class="gal-note">Design renders. The final finish may change.</p></div>
+          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Front" data-src="img/c_front.webp" data-alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"><img src="img/c_front.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Back" data-src="img/c_back.webp" data-alt="The back of the calculator, with the camera near the top"><img src="img/c_back.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Camera" data-src="img/c_cam.webp" data-alt="A close look at the camera on the back" data-full="1"><img src="img/c_cam.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
-          <span class="status-pill">Launching soon</span>
+          <span class="status-pill">Available now</span>
           <h1>Variable Graphing Calculator</h1>
           <p class="sub">A graphing calculator with a camera and AI hidden inside. Scan a problem on the back, read the answer on the front.</p>
           <div class="price"><span>$319</span></div>
@@ -1475,7 +1574,7 @@ html::-webkit-scrollbar{display:none}
             <label class="bundle"><input type="radio" name="calc-b" value="set"><span class="dot" aria-hidden="true"></span><span class="bn">Study set<span class="tag">Save $15</span></span><span class="bp">$382.99<span class="was">$398</span></span><span class="bd">The calculator, plus a Variable Eraser from the first run. Includes a month of Variable Plus free.</span></label>
           </fieldset>
           <div class="buy-row"><div class="qty" data-for="calculator"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="calculator">Add to bag</button></div>
-          <p class="status small" aria-live="polite" style="margin-top:10px"></p>
+          <p class="status sr" aria-live="polite"></p>
           <ul class="incl"><li>The camera and Wi-Fi are built in</li><li>Hints, steps or the full answer</li><li>Built and tested by hand in Los Angeles</li></ul>
         </div>
       </div>
@@ -1487,7 +1586,6 @@ html::-webkit-scrollbar{display:none}
       <div class="turn-cap on"><h2>From the front, it's a graphing calculator.</h2><p>Same keys. Same screen. It still graphs.</p></div>
       <div class="turn-cap r"><h2>Turn it over.</h2></div>
       <div class="turn-cap"><h2>There's the camera.</h2><p>Point this side at the page and pick Scan. The small light comes on while it takes the photo.</p></div>
-      <p class="turn-note">Design render. The final finish may change.</p>
     </div>
   </section>
   <section class="pp-sec" style="border-top:0">
@@ -1521,14 +1619,19 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       <div class="mir">
         <div>
           <h2>Got the whole worksheet?</h2>
-          <p class="lead2">Scan the page with your phone. Phone Mirror finds every problem and puts the answers on your calculator. Tap one to try it. It comes with Variable Plus, $8.99 a month.</p>
+          <p class="lead2">Scan the page with your phone and every answer goes to your calculator. Flip through them with the arrow keys. It comes with Variable Plus, $8.99 a month.</p>
         </div>
-        <div class="mir-ph"><div class="mir-pg" role="group" aria-label="A scanned worksheet with four problems"><p><span>Algebra, p. 42</span><span>4 found</span></p>
-          <button type="button"><span>1</span><span>Solve 2x + 3 = 11</span></button>
-          <button type="button"><span>2</span><span>Solve 5(x − 2) = 20</span></button>
-          <button type="button"><span>3</span><span>Solve x² − 9 = 0</span></button>
-          <button type="button"><span>4</span><span>Find the slope through (1, 2) and (3, 8)</span></button></div></div>
-        <div class="mir-crop"><div class="ph vcalc"><div class="vc-lcd"><pre aria-live="polite"></pre></div></div></div>
+        <div class="ws" role="group" aria-label="A worksheet with four problems">
+          <p class="ws-top"><span>Name</span><span>Date</span></p>
+          <p class="ws-t">Algebra review</p>
+          <p class="ws-d">Show your work.</p>
+          <button type="button"><b>1.</b><span>Solve for <i>x</i>.<em>2<i>x</i> + 3 = 11</em></span></button>
+          <button type="button"><b>2.</b><span>Solve for <i>x</i>.<em>5(<i>x</i> − 2) = 20</em></span></button>
+          <button type="button"><b>3.</b><span>Find every solution.<em><i>x</i>² − 9 = 0</em></span></button>
+          <button type="button"><b>4.</b><span>Find the slope of the line.<svg viewBox="4 0 86 92" aria-hidden="true"><path d="M9.6 4V88M18.0 4V88M26.4 4V88M34.8 4V88M43.2 4V88M51.6 4V88M60.0 4V88M68.4 4V88M76.8 4V88M85.2 4V88M9.600 80.0H85.2M9.600 71.6H85.2M9.600 63.2H85.2M9.600 54.8H85.2M9.600 46.4H85.2M9.600 38.0H85.2M9.600 29.6H85.2M9.600 21.2H85.2M9.600 12.8H85.2M9.600 4.4H85.2" stroke="#d3d0c8" stroke-width=".7"/><path d="M18 2V90M6 80H88" stroke="#222" stroke-width="1.1"/><path d="M18.8 85.9L46.1 4.0" stroke="#222" stroke-width="1.5"/><circle cx="26.4" cy="63.2" r="2.3" fill="#222"/><circle cx="43.2" cy="12.8" r="2.3" fill="#222"/><text x="30.4" y="66.2" font-size="7">(1, 2)</text><text x="47.2" y="15.8" font-size="7">(3, 8)</text></svg></span></button>
+        </div>
+        <div class="mir-c"><div class="mir-crop"><div class="ph vcalc"><div class="vc-lcd"><pre aria-live="polite"></pre></div></div></div>
+          <div class="mir-n" role="group" aria-label="Problem on the calculator"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button></div></div>
       </div>
     </div>
   </section>
@@ -1562,10 +1665,10 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       <div class="pp-grid">
         <div class="gal">
           <div class="gal-main"><img src="img/er_hero.webp" alt="The Variable Eraser in black, showing x = 4 on its screen"></div>
-          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Top" data-src="img/er_hero.webp" data-alt="The Variable Eraser in black, showing x = 4 on its screen"><img src="img/er_hero.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Underside" data-src="img/er_under.webp" data-alt="The underside, with the camera inside its ring light"><img src="img/er_under.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Cap off" data-src="img/er_cap.webp" data-alt="The magnetic eraser cap pulled away from the body"><img src="img/er_cap.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="USB-C" data-src="img/er_end.webp" data-alt="The end of the eraser, with its USB-C port"><img src="img/er_end.webp" alt="" loading="lazy"></button><p class="gal-note">Design renders. The final finish may change.</p></div>
+          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Top" data-src="img/er_hero.webp" data-alt="The Variable Eraser in black, showing x = 4 on its screen"><img src="img/er_hero.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Underside" data-src="img/er_under.webp" data-alt="The underside, with the camera inside its ring light"><img src="img/er_under.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Cap off" data-src="img/er_cap.webp" data-alt="The magnetic eraser cap pulled away from the body"><img src="img/er_cap.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="USB-C" data-src="img/er_end.webp" data-alt="The end of the eraser, with its USB-C port"><img src="img/er_end.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
-          <span class="status-pill">Pre-order</span>
+          <span class="status-pill">Launching soon</span>
           <h1>Variable Eraser</h1>
           <p class="sub">A working eraser with a camera and AI hidden inside. Hold it over a problem, let go, and read the answer on top.</p>
           <div class="price"><span>$79</span><s>$99</s></div>
@@ -1576,7 +1679,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           </fieldset>
           <label class="bundle addon"><input type="checkbox" class="addtips"><span class="dot" aria-hidden="true"></span><span class="bn">Add 4 more eraser tips</span><span class="bp">+$10.99</span><span class="bd">Four spare tips on top of the two in the box.</span></label>
           <div class="buy-row"><div class="qty" data-for="eraser"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="eraser">Pre-order</button></div>
-          <p class="status small" aria-live="polite" style="margin-top:10px"></p>
+          <p class="status sr" aria-live="polite"></p>
           <ul class="incl"><li>Ships first, in the order pre-orders come in</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
         </div>
       </div>
@@ -1643,8 +1746,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="app-hero">
     <div class="wrap">
       <div>
-        <h1>Everything your calculator remembers.</h1>
-        <p class="sub" style="margin-top:20px">Scan on the calculator or the eraser. Find it later in the Variable app, with the photo and the full working.</p>
+        <h1>Everything your calculator and eraser remember.</h1>
+        <p class="sub" style="margin-top:20px">Both link to the same app. Scan on either one and find it later, with the photo and the full working.</p>
         <div class="app-cta">
           <a class="btn" href="https://project--dad25204-a785-4982-8ba0-9626232d7781.lovable.app" target="_blank" rel="noopener">Open the app</a>
           <a class="btn ghost" href="#/calculator">Shop the calculator</a>
@@ -1653,16 +1756,19 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       </div>
       <div class="app-scene">
         <img src="img/c_front.webp" alt="">
-        <div class="phone app-phone" aria-label="The Variable app, history screen">
-          <div class="bar"><span>9:41</span><span>Wi-Fi</span></div>
-          <h4>History</h4>
-          <p class="sub">Synced from your calculator</p>
-          <div class="row"><span>2x + 3 = 11</span><span>x = 4</span></div>
-            <div class="row"><span>Derivative of x² sin x</span><span>Steps</span></div>
-            <div class="row"><span>Area under y = 3x</span><span>Graph</span></div>
-            <div class="row"><span>Mean of the data set</span><span>14.2</span></div>
-            <div class="row"><span>Solve for y</span><span>y = 2x − 4</span></div>
-          <div class="row"><span>Limit as x → 0</span><span>1</span></div>
+        <img class="as-er" src="img/er_hero.webp" alt="">
+        <div class="aph app-phone" aria-label="The Variable app, your chats">
+        <div class="aph-bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 44 12" width="44" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 2h2v9h-2z" fill="currentColor"/><rect x="21.5" y="1.5" width="18" height="9" rx="2.4" fill="none" stroke="currentColor"/><rect x="23.5" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><path d="M41.5 4.5v3" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div class="aph-s on" data-s="0">
+          <h3>Chats</h3>
+          <p class="aph-d">Today</p>
+          <div class="ch"><em>2x + 3 = 11</em><p><b>x = 4</b><span>Calculator, 4:12 PM</span></p></div>
+          <div class="ch"><em>x² − 9 = 0</em><p><b>x = 3, −3</b><span>Eraser, 3:58 PM</span></p></div>
+          <div class="ch"><em class="g"><svg viewBox="0 0 60 44"><path d="M0 34H60M12 0V44" stroke="#b9b5ab"/><path d="M4 42L46 2" stroke="#222" stroke-width="1.8"/></svg></em><p><b>Slope = 3</b><span>Phone Mirror, 3:40 PM</span></p></div>
+          <p class="aph-d">Yesterday</p>
+          <div class="ch"><em>5(x − 2) = 20</em><p><b>x = 6</b><span>Calculator, 3 follow-ups</span></p></div>
+          <div class="ch"><em>3x &lt; 12</em><p><b>x &lt; 4</b><span>Eraser, 6:05 PM</span></p></div>
+        </div>
         </div>
       </div>
     </div>
@@ -1672,14 +1778,19 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       <div class="mir">
         <div>
           <h2>Scan the page. Read it on the calculator.</h2>
-          <p class="lead2">That's Phone Mirror. Your phone finds every problem on the worksheet and sends the answers to your calculator. Tap one to try it. It comes with Variable Plus.</p>
+          <p class="lead2">That's Phone Mirror. Your phone reads the whole worksheet and sends the answers to your calculator. Flip through them with the arrow keys. It comes with Variable Plus.</p>
         </div>
-        <div class="mir-ph"><div class="mir-pg" role="group" aria-label="A scanned worksheet with four problems"><p><span>Algebra, p. 42</span><span>4 found</span></p>
-          <button type="button"><span>1</span><span>Solve 2x + 3 = 11</span></button>
-          <button type="button"><span>2</span><span>Solve 5(x − 2) = 20</span></button>
-          <button type="button"><span>3</span><span>Solve x² − 9 = 0</span></button>
-          <button type="button"><span>4</span><span>Find the slope through (1, 2) and (3, 8)</span></button></div></div>
-        <div class="mir-crop"><div class="ph vcalc"><div class="vc-lcd"><pre aria-live="polite"></pre></div></div></div>
+        <div class="ws" role="group" aria-label="A worksheet with four problems">
+          <p class="ws-top"><span>Name</span><span>Date</span></p>
+          <p class="ws-t">Algebra review</p>
+          <p class="ws-d">Show your work.</p>
+          <button type="button"><b>1.</b><span>Solve for <i>x</i>.<em>2<i>x</i> + 3 = 11</em></span></button>
+          <button type="button"><b>2.</b><span>Solve for <i>x</i>.<em>5(<i>x</i> − 2) = 20</em></span></button>
+          <button type="button"><b>3.</b><span>Find every solution.<em><i>x</i>² − 9 = 0</em></span></button>
+          <button type="button"><b>4.</b><span>Find the slope of the line.<svg viewBox="4 0 86 92" aria-hidden="true"><path d="M9.6 4V88M18.0 4V88M26.4 4V88M34.8 4V88M43.2 4V88M51.6 4V88M60.0 4V88M68.4 4V88M76.8 4V88M85.2 4V88M9.600 80.0H85.2M9.600 71.6H85.2M9.600 63.2H85.2M9.600 54.8H85.2M9.600 46.4H85.2M9.600 38.0H85.2M9.600 29.6H85.2M9.600 21.2H85.2M9.600 12.8H85.2M9.600 4.4H85.2" stroke="#d3d0c8" stroke-width=".7"/><path d="M18 2V90M6 80H88" stroke="#222" stroke-width="1.1"/><path d="M18.8 85.9L46.1 4.0" stroke="#222" stroke-width="1.5"/><circle cx="26.4" cy="63.2" r="2.3" fill="#222"/><circle cx="43.2" cy="12.8" r="2.3" fill="#222"/><text x="30.4" y="66.2" font-size="7">(1, 2)</text><text x="47.2" y="15.8" font-size="7">(3, 8)</text></svg></span></button>
+        </div>
+        <div class="mir-c"><div class="mir-crop"><div class="ph vcalc"><div class="vc-lcd"><pre aria-live="polite"></pre></div></div></div>
+          <div class="mir-n" role="group" aria-label="Problem on the calculator"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button></div></div>
       </div>
     </div>
   </section>
@@ -1690,13 +1801,13 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
         <div class="ui"><div class="q"><span>5(x − 2) = 20</span><b>x = 6</b><em>Scanned on your calculator, 3 follow-ups</em></div><div class="q"><span>Slope through (1, 2) and (3, 8)</span><b>m = 3</b><em>Phone Mirror, problem 4 of 4</em></div><div class="q"><span>x² − 9 = 0</span><b>x = 3, −3</b><em>Scanned on your eraser</em></div></div>
       </div>
       <div class="rowf">
-        <div class="rowf-t"><h2>Set how much help you want.</h2><p class="d">Pick hints, steps or the full answer, and how long the AI thinks first. Your calculator picks up the change the next time it connects.</p></div>
+        <div class="rowf-t"><h2>Set how much help you want.</h2><p class="d">Pick hints, steps or the full answer, and how long the AI thinks first. Your calculator and eraser pick up the change the next time they connect.</p></div>
         <div class="ui ui-tutor"><p class="lab">Tutor mode</p><div class="pickr" role="group" aria-label="Tutor mode"><button type="button" data-m="hints" aria-pressed="true">Hints</button><button type="button" data-m="steps" aria-pressed="false">Steps</button><button type="button" data-m="full" aria-pressed="false">Full answer</button></div>
           <p class="lab">Thinking</p><div class="pickr" role="group" aria-label="Thinking"><button type="button" data-e="low" aria-pressed="true">Low</button><button type="button" data-e="medium" aria-pressed="false">Medium</button><button type="button" data-e="high" aria-pressed="false">High</button></div>
           <p class="lab">2x + 3 = 11</p><div class="out" aria-live="polite" style="border-top:0;padding-top:0"></div></div>
       </div>
       <div class="rowf">
-        <div class="rowf-t"><h2>New features show up over Wi-Fi.</h2><p class="d">The app tells you what changed, and your calculator installs it.</p></div>
+        <div class="rowf-t"><h2>New features show up over Wi-Fi.</h2><p class="d">The app tells you what changed, and your calculator or eraser installs it.</p></div>
         <div class="ui ui-up"><p class="lab">Variable Graphing Calculator</p><p style="font-size:24px;font-weight:600;letter-spacing:-.02em">Version 1.2.0</p><p style="color:var(--ink-2);margin-top:6px">Adds Phone Mirror to the menu.</p><div class="prog"><i></i></div><p class="lab" style="margin:0">Installed</p></div>
       </div>
     </div>
@@ -1745,7 +1856,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
                 <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err"></span></div>
                 <div class="field"><label for="co-phone">Phone <span>(optional, for delivery updates)</span></label><input id="co-phone" name="phone" type="tel" autocomplete="tel"></div>
               </div>
-              <label class="co-optin"><input type="checkbox" id="co-optin" checked><span>Email me launch news and coupons, and take $10 off this order<small>Unsubscribe any time.</small></span></label>
+              <label class="co-optin"><input type="checkbox" id="co-optin" checked><span>Email me launch news, and add 2 free months of Variable Plus to this order<small>Unsubscribe any time.</small></span></label>
             </div>
             <div class="co-step">
               <h2><span class="num">2</span>Shipping and payment</h2>
@@ -1765,7 +1876,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <div class="upsell co-up" hidden><b></b><span></span><button type="button"></button></div>
           <div class="sum-lines">
             <div><span>Subtotal</span><span class="co-subtotal"></span></div>
-            <div class="disc" hidden><span>Welcome $10 off</span><span class="co-disc"></span></div>
+            <div class="disc" hidden><span>2 months of Variable Plus</span><span class="co-disc"></span></div>
             <div><span>Shipping</span><span>Calculated at payment</span></div>
             <div><span>Tax</span><span>Calculated at payment</span></div>
             <div class="grand"><span>Total today</span><span class="co-total"></span></div>
@@ -1860,25 +1971,15 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   draw();
 })();
 
-// ring
+// app section: pick a feature, see it on the phone. Moves by itself until you touch it
 (function(){
-  var b=document.querySelector(".ring");
-  b.addEventListener("click",function(){
-    var on=b.dataset.on!=="true";b.dataset.on=on;vlSkin(b,on?"Ringing. Tap to stop":"Ring eraser");
-  });
-})();
-
-// customizer
-(function(){
-  var root=document.querySelector(".make"), eng=document.getElementById("eng"), sum=document.getElementById("sum"), tot=document.getElementById("tot");
-  var engText=root.querySelector(".eng");
-  function update(){
-    var t=eng.value.trim().toUpperCase(); engText.textContent=t;
-    sum.textContent=t?"Black, engraved":"Black";
-    tot.textContent=t?"$88.99":"$79";
-  }
-  root.querySelectorAll("input").forEach(function(i){i.addEventListener("input",update)});
-  update();
+  var sec=document.querySelector("section.app"), bs=[].slice.call(sec.querySelectorAll(".ap-list button")), ss=sec.querySelectorAll(".aph-s"), k=0, auto=!matchMedia("(prefers-reduced-motion: reduce)").matches, vis=false, at=0;
+  function show(i){k=i;bs.forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});ss.forEach(function(x,j){x.classList.toggle("on",j===i);x.inert=j!==i})}
+  bs.forEach(function(b,i){b.addEventListener("click",function(){auto=false;show(i)})}); show(0);
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;at=Date.now()},{threshold:.45}).observe(sec);
+  setInterval(function(){if(auto&&vis&&Date.now()-at>4800){at=Date.now();show((k+1)%4)}},300);
+  var rb=sec.querySelector(".ringb");
+  rb.addEventListener("click",function(){auto=false;var on=rb.dataset.on!=="true";rb.dataset.on=on;rb.textContent=on?"Ringing. Tap to stop":"Ring eraser";sec.querySelector(".rg").classList.toggle("on",on)});
 })();
 
 // billing toggle + reserve
@@ -1895,7 +1996,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 (function(){
   var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
     eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">',tips:'<img src="img/er_tips.webp" alt="">'};
-  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Launching soon",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships with the first run",price:79},
+  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Available now",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships with the first run",price:79},
     eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order. A month of Plus free",price:149.99},set:{name:"Variable Study Set",note:"Calculator now, eraser with the first run. A month of Plus free",price:382.99},
     tips:{name:"Eraser Tips, 4 pack",note:"Four spare tips for the Variable Eraser",price:10.99}};
   // what each bundle steps back to
@@ -1905,9 +2006,9 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   function setPrev(p){PREV=p;try{if(p)localStorage.setItem("vl_prev",JSON.stringify(p));else localStorage.removeItem("vl_prev")}catch(e){}}
   function undoable(){return PREV&&PREV.after===JSON.stringify(cart)}
   var PAGE={calculator:"calculator",set:"calculator",eraser:"eraser",eraser2:"eraser",tips:"eraser"};
-  var PROMO=(function(){try{var p=JSON.parse(localStorage.getItem("vl_promo")||"null");if(p&&p.code!=="WELCOME10"){p.code="WELCOME10";localStorage.setItem("vl_promo",JSON.stringify(p))}return p}catch(e){return null}})();
+  var PROMO=(function(){try{var p=JSON.parse(localStorage.getItem("vl_promo")||"null");if(p&&p.code!=="PLUS2MONTHS"){p.code="PLUS2MONTHS";localStorage.setItem("vl_promo",JSON.stringify(p))}return p}catch(e){return null}})();
   window.vlSetPromo=function(p){PROMO=p;try{if(p)localStorage.setItem("vl_promo",JSON.stringify(p));else localStorage.removeItem("vl_promo")}catch(e){};render()};
-  function disc(){return PROMO&&total()>0?Math.min(10,total()):0}
+  function disc(){return !!PROMO&&Object.keys(cart).some(function(k){return k!=="tips"})}  // two free months of Plus: shown as a line, the total stays the same
   var bag=document.querySelector(".bag"), badge=bag.querySelector("b"), drawer=document.getElementById("drawer");
   var empty=drawer.querySelector(".dr-empty"), full=drawer.querySelector(".dr-full"), items=drawer.querySelector(".dr-items");
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1928,8 +2029,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
         '<button type="button" class="dr-step" data-inc="'+k+'" aria-label="One more">+</button><button type="button" class="dr-remove" data-remove="'+k+'">Remove</button></span></span>'+
         '<span class="dr-price">'+money(q*it.price)+'</span></li>'}).join("");
     var d=disc();
-    drawer.querySelector(".dr-sum").textContent=money(total()-d);
-    drawer.querySelector(".dr-total.disc").hidden=!d; drawer.querySelector(".dr-disc").textContent="−"+money(d);
+    drawer.querySelector(".dr-sum").textContent=money(total());
+    drawer.querySelector(".dr-total.disc").hidden=!d; drawer.querySelector(".dr-disc").textContent="Free";
     // one upsell at a time, the one that fits the bag
     var up=upsell();
     [drawer.querySelector(".dr-up"),document.querySelector(".co-up")].forEach(function(box){box.hidden=!up;if(!up)return;
@@ -1939,8 +2040,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     co.querySelector(".co-items").innerHTML=Object.keys(cart).map(function(k){var it=ITEMS[k],q=cart[k];
       return '<li data-page="'+PAGE[k]+'"><span class="dr-thumb">'+THUMB[k]+'<b>'+q+'</b></span><span class="dr-name">'+it.name+'<small>'+it.note+'</small></span><span class="dr-price">'+money(q*it.price)+'</span></li>'}).join("");
     co.querySelector(".co-subtotal").textContent=money(total());
-    co.querySelector(".sum-lines .disc").hidden=!d; co.querySelector(".co-disc").textContent="−"+money(d);
-    co.querySelector(".co-total").textContent=money(total()-d);
+    co.querySelector(".sum-lines .disc").hidden=!d; co.querySelector(".co-disc").textContent="Free";
+    co.querySelector(".co-total").textContent=money(total());
     var paid=/[?&]paid=1/.test(location.hash);
     if(paid&&n){Object.keys(cart).forEach(function(k){delete cart[k]});save();return render()}
     co.querySelector(".co-done").hidden=!paid;
@@ -1977,7 +2078,10 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   drawer.addEventListener("click",function(e){if(e.target.closest("button, .dr-qty"))return; // buttons inside a row never open its page
     var t=e.target.closest(".dr-thumb, .dr-name");if(!t)return;
     var li=t.closest("li[data-page]");if(!li)return;e.stopPropagation();open(false);location.hash="#/"+li.dataset.page});
-  function add(k,q,btn){cart[k]=Math.min(9,(cart[k]||0)+q);save();render();open(true);
+  function flash(b){ // the button itself says Added, then the bag opens
+    if(!b||b._t) return; var was=b.textContent; b.style.minWidth=b.offsetWidth+"px"; b.classList.add("added"); vlSkin(b,"Added");
+    b._t=setTimeout(function(){b.classList.remove("added");vlSkin(b,was);b.style.minWidth="";b._t=0},1900)}
+  function add(k,q,btn){cart[k]=Math.min(9,(cart[k]||0)+q);save();render();flash(btn);clearTimeout(add.t);add.t=setTimeout(function(){open(true)},reduce||!btn?0:650);
     var st=btn&&btn.closest(".po-card, .buy, .plan, .actions, .wrap"); st=st&&st.querySelector(".status"); if(st) st.textContent="Added to your bag.";}
   bag.addEventListener("click",function(e){e.stopPropagation();if(document.body.classList.contains("on-checkout"))return;open(drawer.hidden||drawer.classList.contains("closing"))});
   document.addEventListener("click",function(e){if(!drawer.hidden&&e.target.isConnected&&!drawer.contains(e.target))open(false)});
@@ -2030,8 +2134,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     if(first){first.focus();status.textContent="Check the highlighted fields.";return}
     if(!STRIPE_LINK){status.textContent="Payments open soon. Nothing was charged.";return}
     var email=form.querySelector("#co-email").value.trim();
-    var ref=Object.keys(ITEMS).map(function(k){return k+"-"+(cart[k]||0)}).join("_");
-    var url=STRIPE_LINK+(STRIPE_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+ref+(PROMO?"&prefilled_promo_code="+PROMO.code:"");
+    var ref=Object.keys(ITEMS).map(function(k){return k+"-"+(cart[k]||0)}).join("_")+(PROMO?"_plus2months":"");
+    var url=STRIPE_LINK+(STRIPE_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+ref;
     status.textContent="Opening Stripe's secure checkout...";
     try{window.top.location.href=url}catch(err){var w=window.open(url,"_blank","noopener");if(!w)location.href=url}
   });
@@ -2048,10 +2152,10 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   addEventListener("resize",function(){if(innerWidth>1000&&nav.classList.contains("open"))setMenu(false)});
 })();
 
-// email list + $10 offer: saves the email in the app backend, then puts the code in the bag
+// email list + 2 months of Plus: saves the email in the app backend and notes it in the bag
 (function(){
   var BASE="https://project--dad25204-a785-4982-8ba0-9626232d7781.lovable.app/api/public/";
-  var CODE="WELCOME10", reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CODE="PLUS2MONTHS", reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var okEmail=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)};
   function post(path,body){return fetch(BASE+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})})}
@@ -2093,8 +2197,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     if(e.key==="Tab"){var f=[].slice.call(box.querySelectorAll("button,input:not(.wl-hp)")).filter(function(x){return x.offsetParent});
       if(!f.length)return; var i=f.indexOf(document.activeElement);
       if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-  box.querySelector(".offer-copy").addEventListener("click",function(){var b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(CODE):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent=CODE})});
+  box.querySelector(".offer-copy").addEventListener("click",close);
   function say(t,bad){msg.textContent=t;msg.classList.toggle("bad",!!bad)}
   form.addEventListener("submit",function(e){e.preventDefault();var email=input.value.trim();
     if(!okEmail(email)){say("Enter an email like name@example.com.",true);input.setAttribute("aria-invalid","true");input.focus();return}
@@ -2103,7 +2206,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       if(res.ok||(res.j&&res.j.ok)){grant(email);done();box.querySelector(".offer-copy").focus()}
       else say((res.j&&res.j.message)||"Couldn't save that right now. Try again in a minute.",true);
     }).catch(function(){say("Couldn't connect. Check your connection and try again.",true)})
-    .then(function(){btn.disabled=false;vlSkin(btn,"Get $10 off")});
+    .then(function(){btn.disabled=false;vlSkin(btn,"Get 2 months")});
   });
   // shown by itself once per browser: after 30 seconds on the home page or once you've read half of it
   var auto=false;
@@ -2112,7 +2215,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   setTimeout(maybe,30000);
   addEventListener("scroll",function(){var h=document.documentElement;if(scrollY>(h.scrollHeight-innerHeight)*.5)maybe()},{passive:true});
 
-  // checkout: the opt-in box gives $10 off as soon as there's a valid email
+  // checkout: the opt-in box adds the two free months as soon as there's a valid email
   var co=document.getElementById("co-email"), opt=document.getElementById("co-optin");
   if(co&&opt){
     var sent="";
@@ -2546,11 +2649,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 
 // Phone Mirror demo: tap a problem on the page, read it on the calculator
 (function(){
-  var S=[["#1/4","2X+3=11","2X=8","","X=4"],["#2/4","5(X-2)=20","X-2=4","","X=6"],["#3/4","X²-9=0","(X-3)(X+3)=0","","X=3 OR X=-3"],["#4/4","M=(8-2)/(3-1)","M=6/2","","M=3"]];
+  var S=[["#1/4   X=4","2X+3=11","2X=11-3","2X=8","X=8/2=4"],["#2/4   X=6","5(X-2)=20","X-2=20/5","X-2=4","X=4+2=6"],["#3/4   X=3,-3","X²-9=0","(X-3)(X+3)=0","X=3 OR X=-3"],["#4/4   M=3","(1,2) AND (3,8)","M=(8-2)/(3-1)","M=6/2=3"]];
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".mir").forEach(function(m){var bs=[].slice.call(m.querySelectorAll(".mir-pg button")),pre=m.querySelector(".vc-lcd pre"),k=0,auto=!reduce,vis=false;
-    function show(i){k=i;bs.forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});pre.textContent=S[i].join("\n")}
-    bs.forEach(function(b,i){b.addEventListener("click",function(){auto=false;show(i)})}); show(0);
+  document.querySelectorAll(".mir").forEach(function(m){var bs=[].slice.call(m.querySelectorAll(".ws button")),ns=[].slice.call(m.querySelectorAll(".mir-n button")),pre=m.querySelector(".vc-lcd pre"),k=0,auto=!reduce,vis=false;
+    function show(i){k=i;bs.concat(ns).forEach(function(b,j){b.setAttribute("aria-pressed",j%4===i)});pre.textContent=S[i].join("\n")}
+    bs.concat(ns).forEach(function(b,i){b.addEventListener("click",function(){auto=false;show(i%4)})}); show(0);
     new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(m);
     setInterval(function(){if(auto&&vis)show((k+1)%4)},2800)});
 })();
