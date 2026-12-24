@@ -1108,6 +1108,54 @@ html::-webkit-scrollbar{display:none}
 @media(max-width:700px){.hero .word{font-size:min(calc(var(--hh) * .92),84vw)}.hero .word span{left:28%}.hero .word span:last-child{left:81%}.hero .product{left:45%}.hero .product-er{left:82%}}
 @media(max-width:1180px){.app-scene .ch{grid-template-columns:86px 1fr;gap:10px}.app-scene .ch em{font-size:12px}.app-scene .ch p span{font-size:11.5px}}
 .app.band-dark,.pp-sec.band-dark,.app-page .app-hero{overflow:hidden;overflow:clip}
+/* hero, smaller: everything is measured from the calculator's height (--hh) and kept close together */
+.hero{--hh:min(50svh,38vw)}
+.hero .stage{margin-top:clamp(14px,2.6svh,30px)}
+.hero .word{font-size:calc(var(--hh) * .98)}
+.hero .word span{left:calc(50% - var(--hh) * .37);top:15%;margin-left:-.31em}
+.hero .word span:last-child{left:calc(50% + var(--hh) * .33);margin-left:-.28em}
+.hero .product{left:calc(50% - var(--hh) * .06)}
+.hero .product-er{left:calc(50% + var(--hh) * .48);height:calc(var(--hh) * .54)}
+.hero-foot{margin-top:clamp(26px,3.6svh,44px)}
+.dv-f,.product::after,.product-er::after{animation:none!important}
+@media(max-width:700px){.hero{--hh:min(45svh,100vw)}.hero .word{font-size:calc(var(--hh) * .74)}
+  .hero .word span{left:calc(50% - var(--hh) * .3);top:14%}.hero .word span:last-child{left:calc(50% + var(--hh) * .27)}
+  .hero .product{left:calc(50% - var(--hh) * .06)}.hero .product-er{left:calc(50% + var(--hh) * .34);height:calc(var(--hh) * .46)}}
+@media(prefers-reduced-motion:reduce){.horizon{transform:translateX(-50%)!important}}
+
+/* sections fit the screen: spacing follows its height, and --fit (set below from the screen) scales the content on short laptops */
+section:not(.hero):not(.inside):not(.turn):not(.pp-top):not(.app-hero){padding-block:clamp(44px,8svh,96px)}
+.pp-top{padding-bottom:clamp(32px,5svh,64px)}
+.close{padding-block:clamp(64px,13svh,140px) 32px!important}
+main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:var(--fit,1)}
+.aph{zoom:var(--pz,1)}
+.app .wrap{gap:clamp(32px,5vw,80px)}
+.app .ap-list{margin:clamp(20px,3.4svh,40px) 0 28px}
+.app .ap-list button{padding:15px 0}
+.pricing h2{font-size:clamp(30px,3.3vw,46px)}
+.plans{margin-top:34px}
+.plan{padding-block:24px 26px;gap:11px}.plan li{padding:7px 0}.plan .amt{font-size:46px}
+.specs{margin-top:28px}.specs th,.specs td{padding:12px 0}
+.mir .ws{max-width:min(440px,calc((100svh - var(--top)) * .6))}
+.rowf + .rowf{margin-top:clamp(56px,8svh,96px)}
+@media(min-width:981px){
+  .close3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .cl,.cl:nth-child(even){grid-template-columns:1fr;gap:22px;align-content:start}.cl:nth-child(even) .cl-i{order:0}
+  .cl-i{aspect-ratio:4/3.1}.cl h2{font-size:clamp(24px,2vw,30px)}.cl p{font-size:16px}
+}
+@media(max-width:900px){
+  .app .wrap{gap:22px}.app h2{font-size:31px}
+  .app .ap-list{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;position:relative;padding-bottom:84px;border-bottom:0}
+  .app .ap-list button{padding:12px 0}.app .ap-list b{font-size:16.5px}
+  .app .ap-list span{display:block;position:absolute;left:0;right:0;bottom:0;height:76px;opacity:0;visibility:hidden;border-top:1px solid var(--rule);transition:opacity .3s}
+  .app .ap-list button[aria-pressed="true"] span{opacity:1;visibility:visible}.app .ap-list i{display:block;font-size:15.5px;padding-top:12px!important}
+}
+@media(max-width:620px){.mir{gap:30px!important}.mir .ws{max-width:300px;font-size:13px}.mir .ws em{font-size:16.5px}.mir .ws-t{font-size:18px;margin-top:10px!important}.mir-crop{max-width:230px}}
+.hero-foot{padding-bottom:clamp(28px,4svh,44px)!important}
+@media(min-width:1181px){.hero-foot{flex-wrap:nowrap}.pre{flex:none}}
+.app-scene .aph{zoom:1}
+@media(max-width:900px){section:not(.hero):not(.inside):not(.turn):not(.pp-top):not(.app-hero){padding-block:44px}.app .btn.ghost{height:44px}}
+.hero{padding-bottom:clamp(16px,4svh,48px)}
 </style>
 </head>
 <body>
@@ -1969,6 +2017,15 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   }
   window.vlMenu={key:key,arrows:function(){return state==="mirror"},quit:function(){return state==="quit"},reset:function(){clearTimeout(timer);state="main";sel=0;draw()}};
   draw();
+})();
+
+// fit: short laptop screens get slightly smaller sections, and the phone in the app section always fits
+(function(){
+  var r=document.documentElement;
+  function fit(){var h=innerHeight-(document.querySelector(".nav").offsetHeight||106), wide=innerWidth>980;
+    r.style.setProperty("--fit",wide?Math.max(.8,Math.min(1,h/780)).toFixed(3):1);
+    r.style.setProperty("--pz",(wide?Math.max(.62,Math.min(1,(h-2*Math.min(96,Math.max(44,innerHeight*.08))-6)/668/Math.max(.8,Math.min(1,h/780)))):Math.max(.62,Math.min(.9,(h-360)/620))).toFixed(3))}
+  fit(); addEventListener("resize",fit);
 })();
 
 // app section: pick a feature, see it on the phone. Moves by itself until you touch it
