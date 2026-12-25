@@ -125,7 +125,10 @@ main > section:not(.hero){scroll-margin-top:var(--top)}
 @keyframes holoSheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 
 /* bag panel */
-.drawer{position:fixed;top:calc(var(--top) + 8px);right:clamp(12px,2.6vw,40px);z-index:30;width:min(392px,calc(100vw - 24px));max-height:calc(100svh - var(--top) - 24px);overflow:auto;padding:20px 20px 18px;transform-origin:top right}
+.drawer{position:fixed;top:calc(var(--top) + 8px);right:clamp(12px,2.6vw,40px);z-index:30;width:min(392px,calc(100vw - 24px));max-height:calc(100svh - var(--top) - 24px);display:flex;flex-direction:column;overflow:hidden;transform-origin:top right}
+/* the list scrolls inside the panel, so the frame stays put; the bar is the same one the page uses */
+.dr-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 18px;scrollbar-width:none}
+.dr-scroll::-webkit-scrollbar{display:none}
 .drawer[hidden]{display:none}
 .drawer{--rv:100%}
 /* one value drives both the reveal edge and the scan line, so they always move together */
@@ -723,6 +726,9 @@ html::-webkit-scrollbar{display:none}
 .sbar.drag i{cursor:grabbing}
 .sbar{pointer-events:auto}
 @media(pointer:coarse){.sbar{display:none}}
+.drawer>.sbar{position:absolute;top:8px;bottom:8px;height:auto;z-index:5;display:block;mix-blend-mode:normal}
+.drawer>.sbar[hidden]{display:none}
+@media(pointer:coarse){.drawer>.sbar,.drawer>.sbar i{pointer-events:none}}
 
 /* ---------- motion ---------- */
 .shutter{position:fixed;inset:0;z-index:19;background:#222;transform:scaleX(0);pointer-events:none}
@@ -1170,6 +1176,26 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 .app-scene .aph{zoom:1}
 @media(max-width:900px){section:not(.hero):not(.inside):not(.turn):not(.pp-top):not(.app-hero){padding-block:44px}.app .btn.ghost{height:44px}}
 .hero{padding-bottom:clamp(16px,4svh,48px)}
+/* hero pointer: the silver callout from the scroll story, with its dot on the eraser */
+.pt{position:absolute;z-index:4;width:0;height:0;left:calc(50% + var(--hh) * .55);bottom:calc(var(--hh) * .385);--lx:calc(var(--hh) * .15);--ly:calc(var(--hh) * .17);color:#1d1d1d;text-decoration:none}
+.pt svg{position:absolute;max-width:none;left:0;bottom:0;width:var(--lx);height:var(--ly);overflow:visible;pointer-events:none}
+.pt line{stroke:#c9cacc;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pt i{position:absolute;left:-5.5px;top:-5.5px;width:11px;height:11px;border-radius:50%;border:1px solid #6f7073;background:radial-gradient(circle,#2a2a2a 0 2.2px,transparent 2.7px),linear-gradient(135deg,#fbfbfa,#c9cacc 45%,#9c9da0 55%,#e4e5e6)}
+.pt b{position:absolute;left:var(--lx);bottom:var(--ly);translate:0 50%;white-space:nowrap;padding:10px 14px 11px;font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+  background:linear-gradient(160deg,#fbfbfa 0%,#e2e3e4 42%,#c3c4c6 58%,#ecedee 100%);border:1px solid #9a9b9e;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -14px rgba(0,0,0,.6)}
+.pt:hover b{background:linear-gradient(160deg,#fff 0%,#eeeff0 42%,#d3d4d6 58%,#fff 100%)}
+.pt:focus-visible{outline:0}.pt:focus-visible b{outline:2px solid #dbdad7;outline-offset:3px}
+@media(max-width:700px){.pt{left:calc(50% + var(--hh) * .365);bottom:calc(var(--hh) * .4);--lx:0px;--ly:calc(var(--hh) * .45)}
+  .pt svg{width:1px;left:-.5px}.pt b{left:0;translate:-62% 0;font-size:14.5px;padding:7px 10px 8px}}
+/* once both products have landed: dot, then line, then the words */
+@media(prefers-reduced-motion:no-preference){
+  .pt i{animation:ptDot .45s cubic-bezier(.2,.9,.3,1.3) 2.1s both}
+  .pt svg{animation:ptLine .5s ease-out 2.35s both}
+  .pt b{animation:ptTag .45s ease-out 2.7s both}
+}
+@keyframes ptDot{from{opacity:0;scale:0}}
+@keyframes ptLine{from{clip-path:inset(100% -4px -4px -4px)}to{clip-path:inset(-4px)}}
+@keyframes ptTag{from{opacity:0;transform:translateY(6px)}}
 </style>
 </head>
 <body>
@@ -1226,6 +1252,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 </header>
 <div class="drawer holo" id="drawer" role="dialog" aria-label="Bag" hidden>
   <div class="holo-sheen" aria-hidden="true"></div>
+  <div class="dr-scroll">
   <div class="dr-head"><span class="dr-title">Your bag</span><span class="dr-count"></span></div>
   <div class="dr-empty">
     <svg class="dr-mark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="drChrome" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="21"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d9dadc"/><stop offset=".48" stop-color="#8e9094"/><stop offset=".58" stop-color="#f1f1f2"/><stop offset=".78" stop-color="#aeb0b4"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs><g fill="none" stroke-linejoin="round"><g stroke="#111" stroke-width="1.6" transform="translate(0 -.2)"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g><g stroke="url(#drChrome)" stroke-width=".9"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></g></svg>
@@ -1244,6 +1271,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
     <p class="dr-note">$5.99 US shipping. Any sales tax is added at checkout.</p>
     <a class="btn dr-checkout" href="#/checkout">Check out</a>
     <button type="button" class="dr-close">Continue shopping</button>
+  </div>
   </div>
 </div>
 
@@ -1285,6 +1313,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
     <div class="product-er" style="--ar:467/1002" role="img" aria-label="Variable Eraser, standing up, showing x = 4">
       <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/er_stand.webp" alt="" fetchpriority="high"></div></div>
     </div>
+    <a class="pt" href="#/eraser" aria-label="And this too. See the Variable Eraser"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0"/></svg><i aria-hidden="true"></i><b>And this too.</b></a>
   </div>
   </div>
   <div class="fade-out" aria-hidden="true"></div>
@@ -2561,6 +2590,23 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   th.addEventListener("pointerup",function(){bar.classList.remove("drag")});
   bar.addEventListener("pointerdown",function(e){if(e.target!==bar)return;var de=document.documentElement,max=de.scrollHeight-innerHeight;scrollTo({top:(e.clientY-H/2)/(innerHeight-H)*max,behavior:"smooth"})});
   geo();
+})();
+/* the same bar inside the bag */
+(function(){
+  var dr=document.getElementById("drawer"),sc=dr&&dr.querySelector(".dr-scroll");if(!sc)return;
+  var bar=document.createElement("div");bar.className="sbar";bar.setAttribute("aria-hidden","true");var th=document.createElement("i");bar.appendChild(th);dr.appendChild(bar);
+  var hide=0,H=0,T=0,dragY=0,startTop=0;
+  function max(){return sc.scrollHeight-sc.clientHeight}
+  function geo(){var m=max();bar.hidden=m<=2;if(bar.hidden)return;T=bar.clientHeight;H=Math.max(36,T*sc.clientHeight/sc.scrollHeight);
+    th.style.height=H+"px";th.style.transform="translateY("+sc.scrollTop/m*(T-H)+"px)"}
+  function show(){geo();bar.classList.add("on");clearTimeout(hide);hide=setTimeout(function(){bar.classList.remove("on")},900)}
+  sc.addEventListener("scroll",show,{passive:true});
+  var ro=new ResizeObserver(function(){if(!dr.hidden)show()});ro.observe(sc);[].forEach.call(sc.children,function(k){ro.observe(k)});
+  new MutationObserver(function(){if(dr.hidden)sc.scrollTop=0}).observe(dr,{attributes:true,attributeFilter:["hidden"]});
+  th.addEventListener("pointerdown",function(e){e.preventDefault();th.setPointerCapture(e.pointerId);bar.classList.add("drag");dragY=e.clientY;startTop=sc.scrollTop});
+  th.addEventListener("pointermove",function(e){if(bar.classList.contains("drag"))sc.scrollTop=startTop+(e.clientY-dragY)*max()/(T-H)});
+  ["pointerup","pointercancel"].forEach(function(n){th.addEventListener(n,function(){bar.classList.remove("drag")})});
+  bar.addEventListener("pointerdown",function(e){if(e.target!==bar)return;sc.scrollTo({top:(e.clientY-bar.getBoundingClientRect().top-H/2)/(T-H)*max(),behavior:"smooth"})});
 })();
 </script>
 <script>
