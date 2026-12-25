@@ -457,6 +457,20 @@ li[data-page] .dr-name:hover{text-decoration:underline;text-underline-offset:3px
 .bal circle{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .bal circle.pt{fill:var(--ink);stroke:none}
 .bal text{font-size:20px;font-weight:700;fill:var(--ink)}
+.f12,.f15,.f20,.f28,.f44{fill:#f8f8f6;font-weight:500;font-stretch:100%;font-variation-settings:"wdth" 100}
+.f12{font-size:12px}.f15{font-size:15px}.f20{font-size:20px}.f28{font-size:28px;font-stretch:104%;font-variation-settings:"wdth" 104}.f44{font-size:44px;font-weight:600;font-stretch:108%;font-variation-settings:"wdth" 108}
+.screen .dim{fill:#8e8e8c}.screen .soft{fill:#c9c9c7}.sg-off{fill:#343434}.sg-past{fill:#8e8e8c}.sg-on{fill:#f8f8f6;transform-box:fill-box;transform-origin:0 50%}
+@media(prefers-reduced-motion:no-preference){
+.ec{opacity:0;animation:ec1 11s infinite}.ec2{animation-name:ec2}.ec3{animation-name:ec3}.ec4{animation-name:ec4}
+.ec .sg-on{animation:sgf 11s linear infinite;animation-delay:calc(var(--i)*2.2s)}
+@keyframes ec1{0%{opacity:0;transform:translateY(9px)}3%,19%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes ec2{0%,20%{opacity:0;transform:translateY(9px)}23%,39%{opacity:1;transform:none}40%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes ec3{0%,40%{opacity:0;transform:translateY(9px)}43%,59%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes ec4{0%,60%{opacity:0;transform:translateY(9px)}63%,98%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes sgf{0%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}
+.sw{animation:sw 2.6s cubic-bezier(.45,0,.55,1) infinite}@keyframes sw{from{transform:translateX(-420px)}to{transform:translateX(480px)}}
+}
+@media(prefers-reduced-motion:reduce){.ec1,.ec2,.ec3{display:none}}
 .s-meta{font-size:15px;fill:#9a9893;font-weight:500}
 .s-big{font-size:68px;font-weight:800;fill:var(--lit);font-stretch:100%;font-variation-settings:"wdth" 100;letter-spacing:-2px}
 .s-mid{font-size:30px;font-weight:700;fill:var(--lit)}
@@ -1219,7 +1233,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
     <p class="dr-sub">Start with one of these.</p>
     <ul class="dr-list">
       <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Available now</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
-      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Launching soon, pre-order</small></span><span class="dr-price">$79</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
+      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Launching soon, pre-order</small></span><span class="dr-price">$99.99</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
     </ul>
   </div>
   <div class="dr-full" hidden>
@@ -1227,7 +1241,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
     <div class="upsell dr-up" hidden><b></b><span></span><button type="button"></button></div>
     <div class="dr-total disc" hidden><span>2 months of Variable Plus</span><span class="dr-disc"></span></div>
     <div class="dr-total"><span>Subtotal</span><span class="dr-sum"></span></div>
-    <p class="dr-note">Shipping and tax are added at checkout.</p>
+    <p class="dr-note">$5.99 US shipping. Any sales tax is added at checkout.</p>
     <a class="btn dr-checkout" href="#/checkout">Check out</a>
     <button type="button" class="dr-close">Continue shopping</button>
   </div>
@@ -1324,8 +1338,8 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
       <div class="po-card holo">
   <div class="holo-sheen" aria-hidden="true"></div>
   <p class="wl-title">Pre-order the first run</p>
-  <p class="wl-sub">Founding price $79, then $99. Pre-orders ship first, in the order they come in, each one built and tested by hand in Los Angeles.</p>
-  <div class="po-row"><button type="button" class="btn po-btn buyeraser">Pre-order, $79</button><a class="po-more" href="#/eraser">Or two for $149.99</a></div>
+  <p class="wl-sub">Founding price $99.99, then $119.99. Pre-orders ship first, in the order they come in, each one built and tested by hand in Los Angeles.</p>
+  <div class="po-row"><button type="button" class="btn po-btn buyeraser">Pre-order, $99.99</button><a class="po-more" href="#/eraser">Or two for $179.99</a></div>
   <p class="status small" aria-live="polite"></p>
 </div>
     </div>
@@ -1340,11 +1354,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 <path d="M0 10 H875" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <rect x="379.5" y="-4" width="116" height="28" fill="var(--paper)" stroke="none"/>
 <text x="437.5" y="16" text-anchor="middle">88 mm</text></g>
-<g class="dvi"><image x="-30" y="34.900000000000006" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 97) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Algebra II</text><text x="541" y="22" class="s-meta" text-anchor="end">82%</text>
-<line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g></g>
+<g class="dvi"><image x="-30" y="34.900000000000006" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 97) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g>
 <g class="dim"><path d="M885 60 H938 M885 280 H938"/>
 <path d="M930 60 V280" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="948" y="176.0">22</text></g>
@@ -1402,9 +1412,9 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s1glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="40" x2="557" y2="40" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="68" x2="557" y2="68" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="96" x2="557" y2="96" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="124" x2="557" y2="124" stroke="#b9c4d6" stroke-width="1.5"/><line x1="52" y1="0" x2="52" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
-<text x="140" y="94" class="s-hand">3.  2x + 3 = 11</text><path d="M110 64 V48 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 64 V48 H414" fill="none" stroke="#222222" stroke-width="4"/><path d="M110 106 V122 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 106 V122 H414" fill="none" stroke="#222222" stroke-width="4"/>
-<rect width="557" height="26" fill="#222222" opacity=".88"/><text x="14" y="18" class="s-meta" fill="#f3f2ef">Live preview</text><text x="543" y="18" class="s-meta" fill="#f3f2ef" text-anchor="end">Release to scan</text></g></g></svg>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
+<text x="118" y="92" class="s-hand">3.  2x + 3 = 11</text>
+<path fill-rule="evenodd" fill="#000" opacity=".58" d="M0 0H557V152H0Z M78 14H479Q498 14 498 33V119Q498 138 479 138H78Q59 138 59 119V33Q59 14 78 14Z"/><path d="M61 44 V33 Q61 16 78 16 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 44 V33 Q496 16 479 16 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M61 108 V119 Q61 136 78 136 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 108 V119 Q496 136 479 136 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g></svg>
         <h3>Hold the side button</h3>
         <p>The screen turns into a viewfinder so you can line up the problem. Keep it about a hand's width above the page.</p>
       </div>
@@ -1414,9 +1424,9 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s2glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/>
-<circle cx="250" cy="70" r="7" fill="#f3f2ef"/><circle cx="278" cy="70" r="7" fill="#f3f2ef" opacity=".6"/><circle cx="306" cy="70" r="7" fill="#f3f2ef" opacity=".3"/>
-<text x="278.5" y="112" class="s-step" text-anchor="middle">Reading the problem</text></g></g></svg>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><defs><linearGradient id="swg"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="swc"><rect width="557" height="152"/></clipPath></defs>
+<g clip-path="url(#swc)"><rect width="557" height="152" fill="#e6e6e4"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c9c9c9" stroke-width="1.5"/><text x="118" y="92" class="s-hand" style="fill:#333">3.  2x + 3 = 11</text>
+<g opacity=".8" class="sw"><rect x="-1200" width="1391" height="152" fill="#000"/><rect x="190" width="230" height="152" fill="url(#swg)"/><rect x="419" width="1400" height="152" fill="#000"/></g></g></g></g></svg>
         <h3>Let go to scan</h3>
         <p>The ring light flashes once and the photo goes to the AI over Wi-Fi or your phone's hotspot.</p>
       </div>
@@ -1426,11 +1436,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s3glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Algebra II</text><text x="541" y="22" class="s-meta" text-anchor="end">82%</text>
-<line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></g></g></svg>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g></svg>
         <h3>Read the answer</h3>
         <p>A few seconds later it's on top: the answer in large type, the working beside it. The full explanation waits in the app.</p>
       </div>
@@ -1443,11 +1449,11 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
     <div>
       <h2>You decide how much it helps.</h2>
       <div class="seg" role="group" aria-label="Tutor mode">
-        <button type="button" data-m="hints" aria-pressed="true">Hints</button>
-        <button type="button" data-m="steps" aria-pressed="false">Steps</button>
+        <button type="button" data-m="hints" aria-pressed="false">Hints</button>
+        <button type="button" data-m="steps" aria-pressed="true">Steps</button>
         <button type="button" data-m="full" aria-pressed="false">Full answer</button>
       </div>
-      <p class="note" aria-live="polite">Hints nudges you toward the next move and stops. Press the button again for another hint.</p>
+      <p class="note" aria-live="polite">Steps plays the working one line at a time by itself, then shows the answer.</p>
     </div>
     <div><svg viewBox="-10 -10 905 240" role="img" aria-label="The eraser screen in the selected tutor mode"><defs>
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
@@ -1455,18 +1461,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
 </defs>
 <g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/>
-<g transform="translate(59.5 37) scale(.9605)" class="screen"><g data-mode="hints"><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Hint 1 of 3</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="76" class="s-mid">Get x by itself.</text>
-<text x="16" y="112" class="s-step">What could you subtract from both sides?</text>
-<text x="16" y="138" class="s-meta">Press next for another hint</text></g><g data-mode="steps" hidden><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Step 2 of 3</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="66" class="s-step">2x + 3 = 11</text>
-<text x="16" y="94" class="s-step">Subtract 3 from both sides:  2x = 8</text>
-<text x="16" y="130" class="s-mid">Now divide. What is x?</text></g><g data-mode="full" hidden><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Answer</text><line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="60" class="s-step">2x + 3 = 11</text><text x="300" y="86" class="s-step">2x = 8</text><text x="300" y="112" class="s-step">x = 4</text><text x="300" y="138" class="s-meta">Check: 2(4) + 3 = 11</text></g></g>
+<g transform="translate(59.5 37) scale(.9605)" class="screen"><g data-mode="hints" hidden><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="16" y="45" class="f20">Get x by itself.</text><rect x="16.0" y="67" width="81.3" height="2" class="sg-off"/><rect x="16.0" y="67" width="81.3" height="2" class="sg-on"/><rect x="101.3" y="67" width="81.3" height="2" class="sg-off"/><rect x="186.7" y="67" width="81.3" height="2" class="sg-off"/></g></g><g data-mode="steps"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><g class="ec ec1"><text x="16" y="45" class="f28">2x + 3 = 11</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="16.0" y="67" width="60.0" height="2" class="sg-on" style="--i:0"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec2"><text x="16" y="19" class="f15 dim">Subtract 3 from both sides</text><text x="16" y="54" class="f28">2x = 8</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-on" style="--i:1"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec3"><text x="16" y="19" class="f15 dim">Divide by 2</text><text x="16" y="54" class="f28">x = 4</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-on" style="--i:2"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec4"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g><g data-mode="full" hidden><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">2(4) + 3 = 11</text></g></g></g>
 </g></svg></div>
   </div>
 </section>
@@ -1529,7 +1524,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
       <div class="plan main">
         <h3>Variable Graphing Calculator</h3>
         <div class="amt">$319 <small>once</small></div>
-        <p class="small">Available now. Or get the <a href="#/calculator" style="color:inherit">study set with the eraser</a> for $382.99.</p>
+        <p class="small">Available now. Or get the <a href="#/calculator" style="color:inherit">study set with the eraser</a> for $399.99.</p>
         <ul>
           <li>Camera and Wi-Fi hidden inside</li>
           <li>Answers, steps and graphs on its own screen</li>
@@ -1556,7 +1551,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
       </div>
       <div class="plan">
         <h3>Variable Eraser</h3>
-        <div class="amt">$79 <small>founding price</small></div>
+        <div class="amt">$99.99 <small>founding price</small></div>
         <p class="small">Launching soon. Pre-order now, $99 after the first run.</p>
         <ul>
           <li>Camera and color screen in an eraser</li>
@@ -1579,7 +1574,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
       <details><summary>Does it need my phone nearby?</summary><p>Only to set it up, and for Phone Mirror. After that it answers over Wi-Fi by itself. It remembers up to six networks, and your phone's hotspot can be one of them.</p></details>
       <details><summary>How long does the eraser's battery last?</summary><p>Most of a school week of normal use. The screen sleeps when you set it down and wakes when you pick it up. It charges over USB-C.</p></details>
       <details><summary>Do I need a subscription?</summary><p>No. You start with 300 free credits. An answer uses one or more, depending on the AI model you pick and how long it thinks. Variable Plus is $8.99 a month or $69.99 a year. It makes questions unlimited and adds Phone Mirror. One plan covers every Variable you own, and you can cancel any time.</p></details>
-      <details><summary>How does the eraser pre-order work?</summary><p>Pre-order it at the $79 founding price. Pre-orders ship with the first run, in the order they were placed, and we email you when yours is on the way. The price goes to $99 after the first run.</p></details>
+      <details><summary>How does the eraser pre-order work?</summary><p>Pre-order it at the $99.99 founding price. Pre-orders ship by February 28, 2027, in the order they were placed, and we email you when yours is on the way. The price goes to $119.99 after the first run.</p></details>
     </div>
   </div>
 </section>
@@ -1619,7 +1614,7 @@ main > section:not(.hero):not(.inside):not(.turn):not(.app-hero) > .wrap{zoom:va
           <p class="note">Comes with 300 free credits. Add Variable Plus for Phone Mirror and unlimited questions.</p>
           <fieldset class="bundles"><legend>Choose your setup</legend>
             <label class="bundle"><input type="radio" name="calc-b" value="calculator" checked><span class="dot" aria-hidden="true"></span><span class="bn">Calculator</span><span class="bp">$319</span><span class="bd">The Variable Graphing Calculator, built and tested by hand.</span></label>
-            <label class="bundle"><input type="radio" name="calc-b" value="set"><span class="dot" aria-hidden="true"></span><span class="bn">Study set<span class="tag">Save $15</span></span><span class="bp">$382.99<span class="was">$398</span></span><span class="bd">The calculator, plus a Variable Eraser from the first run. Includes a month of Variable Plus free.</span></label>
+            <label class="bundle"><input type="radio" name="calc-b" value="set"><span class="dot" aria-hidden="true"></span><span class="bn">Study set<span class="tag">Save $19</span></span><span class="bp">$399.99<span class="was">$418.99</span></span><span class="bd">The calculator, plus a Variable Eraser from the first run. Includes a month of Variable Plus free.</span></label>
           </fieldset>
           <div class="buy-row"><div class="qty" data-for="calculator"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="calculator">Add to bag</button></div>
           <p class="status sr" aria-live="polite"></p>
@@ -1719,11 +1714,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <span class="status-pill">Launching soon</span>
           <h1>Variable Eraser</h1>
           <p class="sub">A working eraser with a camera and AI hidden inside. Hold it over a problem, let go, and read the answer on top.</p>
-          <div class="price"><span>$79</span><s>$99</s></div>
+          <div class="price"><span>$99.99</span><s>$119.99</s></div>
           <p class="note">Founding price for the first run. Each one built and tested by hand in Los Angeles.</p>
           <fieldset class="bundles"><legend>How many</legend>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser" checked><span class="dot" aria-hidden="true"></span><span class="bn">One eraser</span><span class="bp">$79</span><span class="bd">The Variable Eraser with one extra clip-on cap and two extra eraser tips.</span></label>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser2"><span class="dot" aria-hidden="true"></span><span class="bn">Two-pack<span class="tag">Best value</span></span><span class="bp">$149.99<span class="was">$158</span></span><span class="bd">One for you, one for a friend or your backpack. $75 each, both with the extra cap and tips, plus a month of Variable Plus free.</span></label>
+            <label class="bundle"><input type="radio" name="er-b" value="eraser" checked><span class="dot" aria-hidden="true"></span><span class="bn">One eraser</span><span class="bp">$99.99</span><span class="bd">The Variable Eraser with one extra clip-on cap and two extra eraser tips.</span></label>
+            <label class="bundle"><input type="radio" name="er-b" value="eraser2"><span class="dot" aria-hidden="true"></span><span class="bn">Two-pack<span class="tag">Best value</span></span><span class="bp">$179.99<span class="was">$199.98</span></span><span class="bd">One for you, one for a friend or your backpack. $90 each, both with the extra cap and tips, plus a month of Variable Plus free.</span></label>
           </fieldset>
           <label class="bundle addon"><input type="checkbox" class="addtips"><span class="dot" aria-hidden="true"></span><span class="bn">Add 4 more eraser tips</span><span class="bp">+$10.99</span><span class="bd">Four spare tips on top of the two in the box.</span></label>
           <div class="buy-row"><div class="qty" data-for="eraser"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="eraser">Pre-order</button></div>
@@ -1736,15 +1731,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec band-dark hold">
     <div class="wrap">
       <div><h2>Go on, press it.</h2><p class="lead2">This is the whole thing. Hold the button over a problem, let go, and read the answer.</p></div>
-      <div class="hold-dev" style="--sx:9.52%;--sy:22.98%;--sw:56.91%;--sh:54.02%"><img src="img/er_top.webp" alt="The Variable Eraser from above" loading="lazy"><div class="scrs" aria-hidden="true"><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="idle" class=on><rect width="557" height="152" fill="#050606"/><text x="278" y="86" class="s-step" text-anchor="middle">Ready</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="preview"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="40" x2="557" y2="40" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="68" x2="557" y2="68" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="96" x2="557" y2="96" stroke="#b9c4d6" stroke-width="1.5"/><line x1="0" y1="124" x2="557" y2="124" stroke="#b9c4d6" stroke-width="1.5"/><line x1="52" y1="0" x2="52" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
-<text x="140" y="94" class="s-hand">3.  2x + 3 = 11</text><path d="M110 64 V48 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 64 V48 H414" fill="none" stroke="#222222" stroke-width="4"/><path d="M110 106 V122 H126" fill="none" stroke="#222222" stroke-width="4"/><path d="M430 106 V122 H414" fill="none" stroke="#222222" stroke-width="4"/>
-<rect width="557" height="26" fill="#222222" opacity=".88"/><text x="14" y="18" class="s-meta" fill="#f3f2ef">Live preview</text><text x="543" y="18" class="s-meta" fill="#f3f2ef" text-anchor="end">Release to scan</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="thinking"><rect width="557" height="152" fill="none"/>
-<circle cx="250" cy="70" r="7" fill="#f3f2ef"/><circle cx="278" cy="70" r="7" fill="#f3f2ef" opacity=".6"/><circle cx="306" cy="70" r="7" fill="#f3f2ef" opacity=".3"/>
-<text x="278.5" y="112" class="s-step" text-anchor="middle">Reading the problem</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="answer"><rect width="557" height="152" fill="none"/>
-<text x="16" y="22" class="s-meta">Algebra II</text><text x="541" y="22" class="s-meta" text-anchor="end">82%</text>
-<line x1="16" y1="32" x2="541" y2="32" stroke="#4a4a4a"/>
-<text x="16" y="104" class="s-big">x = 4</text>
-<text x="300" y="68" class="s-step">2x + 3 = 11</text><text x="300" y="98" class="s-step">2x = 8</text><text x="300" y="128" class="s-step">x = 8 ÷ 2 = 4</text></svg></div></div>
+      <div class="hold-dev" style="--sx:9.52%;--sy:22.98%;--sw:56.91%;--sh:54.02%"><img src="img/er_top.webp" alt="The Variable Eraser from above" loading="lazy"><div class="scrs" aria-hidden="true"><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="idle" class=on><rect width="557" height="152" fill="#050606"/><text x="278" y="86" class="s-step" text-anchor="middle">Ready</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="preview"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
+<text x="118" y="92" class="s-hand">3.  2x + 3 = 11</text>
+<path fill-rule="evenodd" fill="#000" opacity=".58" d="M0 0H557V152H0Z M78 14H479Q498 14 498 33V119Q498 138 479 138H78Q59 138 59 119V33Q59 14 78 14Z"/><path d="M61 44 V33 Q61 16 78 16 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 44 V33 Q496 16 479 16 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M61 108 V119 Q61 136 78 136 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 108 V119 Q496 136 479 136 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="thinking"><defs><linearGradient id="swg"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="swc"><rect width="557" height="152"/></clipPath></defs>
+<g clip-path="url(#swc)"><rect width="557" height="152" fill="#e6e6e4"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c9c9c9" stroke-width="1.5"/><text x="118" y="92" class="s-hand" style="fill:#333">3.  2x + 3 = 11</text>
+<g opacity=".8" class="sw"><rect x="-1200" width="1391" height="152" fill="#000"/><rect x="190" width="230" height="152" fill="url(#swg)"/><rect x="419" width="1400" height="152" fill="#000"/></g></g></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="answer"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></svg></div></div>
       <button type="button" class="hold-btn">Hold to scan</button>
       <p class="hold-say" aria-live="polite"></p>
     </div>
@@ -1783,11 +1774,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   </section>
   <section class="pp-sec endband band-dark">
     <div class="wrap">
-      <div><h2>Get one from the first run.</h2><p>$79 now, $99 after. Pre-orders ship first, in the order they come in, and each one is built and tested by hand.</p><button type="button" class="btn buyeraser">Pre-order, $79</button></div>
+      <div><h2>Get one from the first run.</h2><p>$99.99 now, $119.99 after. Pre-orders ship first, in the order they come in, and each one is built and tested by hand.</p><button type="button" class="btn buyeraser">Pre-order, $99.99</button></div>
       <img src="img/er_hero.webp" alt="" loading="lazy">
     </div>
   </section>
-  <div class="buybar"><div class="wrap"><b>Variable Eraser</b><span>$79</span><button type="button" class="btn buyeraser">Pre-order</button></div></div>
+  <div class="buybar"><div class="wrap"><b>Variable Eraser</b><span>$99.99</span><button type="button" class="btn buyeraser">Pre-order</button></div></div>
 </main>
 
 <main id="p-app" class="pp app-page" hidden>
@@ -1925,9 +1916,9 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <div class="sum-lines">
             <div><span>Subtotal</span><span class="co-subtotal"></span></div>
             <div class="disc" hidden><span>2 months of Variable Plus</span><span class="co-disc"></span></div>
-            <div><span>Shipping</span><span>Calculated at payment</span></div>
+            <div><span>Shipping, US only</span><span>$5.99</span></div>
             <div><span>Tax</span><span>Calculated at payment</span></div>
-            <div class="grand"><span>Total today</span><span class="co-total"></span></div>
+            <div class="grand"><span>Total before tax</span><span class="co-total"></span></div>
           </div>
         </aside>
       </div>
@@ -1941,7 +1932,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 // tutor mode
 (function(){
   var notes={hints:"Hints nudges you toward the next move and stops. Press the button again for another hint.",
-             steps:"Steps walks through the working one line at a time and leaves the last move to you.",
+             steps:"Steps plays the working one line at a time by itself, then shows the answer.",
              full:"Full answer shows the result, the working, and a check that it's right."};
   var btns=document.querySelectorAll(".seg button"), note=document.querySelector(".tutor .note");
   btns.forEach(function(b){b.addEventListener("click",function(){
@@ -2053,8 +2044,9 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 (function(){
   var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
     eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">',tips:'<img src="img/er_tips.webp" alt="">'};
-  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Available now",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships with the first run",price:79},
-    eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order. A month of Plus free",price:149.99},set:{name:"Variable Study Set",note:"Calculator now, eraser with the first run. A month of Plus free",price:382.99},
+  var RETURNED=false, SHIP=5.99;  // RETURNED: this visit came back from Stripe
+  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Available now",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships by Feb 28, 2027",price:99.99},
+    eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order, ships by Feb 28, 2027. A month of Plus free",price:179.99},set:{name:"Variable Study Set",note:"Calculator now, eraser by Feb 28, 2027. A month of Plus free",price:399.99},
     tips:{name:"Eraser Tips, 4 pack",note:"Four spare tips for the Variable Eraser",price:10.99}};
   // what each bundle steps back to
   var DOWN={eraser2:["eraser","Change back to one eraser","Change back to single erasers"],set:["calculator","Change back to just the calculator","Change back to just calculators"]};
@@ -2098,18 +2090,17 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       return '<li data-page="'+PAGE[k]+'"><span class="dr-thumb">'+THUMB[k]+'<b>'+q+'</b></span><span class="dr-name">'+it.name+'<small>'+it.note+'</small></span><span class="dr-price">'+money(q*it.price)+'</span></li>'}).join("");
     co.querySelector(".co-subtotal").textContent=money(total());
     co.querySelector(".sum-lines .disc").hidden=!d; co.querySelector(".co-disc").textContent="Free";
-    co.querySelector(".co-total").textContent=money(total());
-    var paid=/[?&]paid=1/.test(location.hash);
-    if(paid&&n){Object.keys(cart).forEach(function(k){delete cart[k]});save();return render()}
+    co.querySelector(".co-total").textContent=money(Math.round((total()+SHIP)*100)/100);
+    var paid=RETURNED;
     co.querySelector(".co-done").hidden=!paid;
-    co.querySelector(".co-empty").hidden=!!n||paid; co.querySelector(".co-lede").hidden=!n; co.querySelector(".co-form").hidden=!n; co.querySelector(".co-sum").hidden=!n;
+    co.querySelector(".co-empty").hidden=!!n||paid; co.querySelector(".co-lede").hidden=!n||paid; co.querySelector(".co-form").hidden=!n||paid; co.querySelector(".co-sum").hidden=!n||paid;
   }
   function upsell(){
     var c=cart;
     if(undoable()) return {t:PREV.t,d:"Changed your mind? Put your bag back the way it was.",b:"Undo",undo:true,go:function(){var o=JSON.parse(PREV.before);Object.keys(c).forEach(function(k){delete c[k]});Object.keys(o).forEach(function(k){if(ITEMS[k])c[k]=o[k]})}};
-    if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $149.99 instead of $158, plus a month of Plus free.",b:"Switch",done:"Switched to the two-pack",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
-    if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $70.99 and get a month of Plus free.",b:"Upgrade",done:"Upgraded to the two-pack",go:function(){delete c.eraser;c.eraser2=1}};
-    if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $15",d:"The study set: calculator plus an eraser from the first run, $382.99 with a month of Plus.",b:"Upgrade",done:"Eraser added, you save $15",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
+    if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $179.99 instead of $199.98, plus a month of Plus free.",b:"Switch",done:"Switched to the two-pack",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
+    if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $80 and get a month of Plus free.",b:"Upgrade",done:"Upgraded to the two-pack",go:function(){delete c.eraser;c.eraser2=1}};
+    if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $19",d:"The study set: calculator now plus an eraser by Feb 28, 2027, $399.99 with a month of Plus.",b:"Upgrade",done:"Eraser added, you save $19",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
     if((c.eraser||c.eraser2||c.set)&&!c.tips) return {t:"Add 4 more eraser tips",d:"Four spare tips on top of the two in the box, $10.99.",b:"Add",done:"Eraser tips added",go:function(){c.tips=1}};
     return null}
   var closeTimer=null, openTimer=null;
@@ -2169,16 +2160,35 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     add(kk,q,b)})});
   document.querySelectorAll(".bundles").forEach(function(f){var box=f.closest(".buy"),pr=box.querySelector(".price");
     f.addEventListener("change",function(){var k=f.querySelector("input:checked").value,it=ITEMS[k];
-      pr.innerHTML="<span>"+money(it.price)+"</span>"+(k==="eraser"?"<s>$99</s>":k==="eraser2"?"<s>$158</s>":k==="set"?"<s>$398</s>":"")})});
+      pr.innerHTML="<span>"+money(it.price)+"</span>"+(k==="eraser"?"<s>$119.99</s>":k==="eraser2"?"<s>$199.98</s>":k==="set"?"<s>$418.99</s>":"")})});
   document.querySelectorAll(".qty").forEach(function(qb){var o=qb.querySelector("output"),bs=qb.querySelectorAll("button");
     bs[0].addEventListener("click",function(){o.textContent=Math.max(1,+o.textContent-1)});
     bs[1].addEventListener("click",function(){o.textContent=Math.min(9,+o.textContent+1)})});
 
   // checkout form: checks the email, then hands off to Stripe.
-  // STRIPE_LINK is one Stripe Payment Link holding every product, calculator ($319), eraser pre-order ($79) and eraser tips ($10.99), each with adjustable quantity starting at 0. No secret keys live on this page.
-  var STRIPE_LINK="";
+  // The app's /checkout route looks up the prices in Stripe, saves the order and returns Stripe's page. No prices or keys are sent from here.
+  var STORE="https://project--dad25204-a785-4982-8ba0-9626232d7781.lovable.app/api/public/";
   // checkout form: checks each field, then hands off to the payment page
   var form=document.querySelector(".co-form"), status=document.querySelector(".co-status");
+  function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=[].map.call(b,function(x){return (x+256).toString(16).slice(1)}).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
+  addEventListener("pageshow",function(){form.querySelector("button[type=submit]").disabled=false;status.textContent=""});
+  // back from Stripe: ask the app what really happened to this order before saying anything
+  (function(){
+    var m=location.search.match(/[?&]order=([\w-]{20,80})/); if(!m) return;
+    var done=document.querySelector(".co-done"), text=done.querySelector("p"), tries=0;
+    RETURNED=true; if(!/^#\/checkout/.test(location.hash)) location.hash="#/checkout";
+    function say(b,s){text.innerHTML="";var x=document.createElement("b");x.textContent=b;text.appendChild(x);text.appendChild(document.createTextNode(" "+s))}
+    say("Checking your order...","This takes a few seconds.");
+    function clear(){Object.keys(cart).forEach(function(k){delete cart[k]});save();try{sessionStorage.removeItem("vl_req")}catch(e){}history.replaceState(null,"",location.pathname+location.hash);render()}
+    function ask(){fetch(STORE+"order?token="+encodeURIComponent(m[1])).then(function(r){return r.json()}).then(function(o){
+      if(o.status==="paid"){clear();say("Thank you. Your order is in.","Stripe emails your receipt, and we email you again when it ships."+(o.has_preorder?" Erasers ship by February 28, 2027.":""));return}
+      if(o.status==="processing"){clear();say("Your order is in and your bank is still confirming the payment.","We'll email you when it clears.");return}
+      if(o.status==="failed"||o.status==="expired"){RETURNED=false;history.replaceState(null,"",location.pathname+location.hash);render();status.textContent="That payment didn't go through. Your bag is still here, so you can try again.";return}
+      later()}).catch(later)}
+    function later(){if(++tries<12){setTimeout(ask,tries<5?1500:4000);return}
+      say("We're still confirming your payment.","If Stripe emailed you a receipt, your order is in and there's no need to pay again. Questions? Message @variablelabs.ai on Instagram.")}
+    setTimeout(ask,300);
+  })();
   var RULES={email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"":"Enter an email like name@example.com."},
     first:function(v){return v?"":"Enter your first name."},last:function(v){return v?"":"Enter your last name."},
     address:function(v){return v?"":"Enter your street address."},city:function(v){return v?"":"Enter your city."},
@@ -2189,12 +2199,22 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   form.addEventListener("submit",function(e){e.preventDefault();var first=null;
     form.querySelectorAll("input").forEach(function(i){if(!check(i)&&!first)first=i});
     if(first){first.focus();status.textContent="Check the highlighted fields.";return}
-    if(!STRIPE_LINK){status.textContent="Payments open soon. Nothing was charged.";return}
-    var email=form.querySelector("#co-email").value.trim();
-    var ref=Object.keys(ITEMS).map(function(k){return k+"-"+(cart[k]||0)}).join("_")+(PROMO?"_plus2months":"");
-    var url=STRIPE_LINK+(STRIPE_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+ref;
-    status.textContent="Opening Stripe's secure checkout...";
-    try{window.top.location.href=url}catch(err){var w=window.open(url,"_blank","noopener");if(!w)location.href=url}
+    if(!count()) return;
+    var val=function(id){var i=document.getElementById(id);return i?i.value.trim():""}, email=val("co-email").toLowerCase(), phone=val("co-phone"), btn=form.querySelector("button[type=submit]");
+    var body={items:JSON.parse(JSON.stringify(cart)),email:email,plus_offer:!!PROMO}; if(phone) body.phone=phone;
+    // the same bag and email reuse the same request, so a double tap or a retry can't make two orders
+    var same=JSON.stringify(body), req=null; try{req=JSON.parse(sessionStorage.getItem("vl_req")||"null")}catch(e){}
+    function newReq(){req={id:uuid(),same:same};try{sessionStorage.setItem("vl_req",JSON.stringify(req))}catch(e){}}
+    if(!req||req.same!==same) newReq();
+    btn.disabled=true; status.textContent="Opening Stripe's secure checkout...";
+    function send(again){body.request_id=req.id;
+      return fetch(STORE+"checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+          if(r.ok&&/^https:\/\/([a-z0-9-]+\.)*stripe\.com\//.test(j.url||"")){try{window.top.location.href=j.url}catch(err){location.href=j.url}return}
+          if(r.status===409&&j.error==="already_paid"){btn.disabled=false;status.textContent="This order already went through, so there's no need to pay again. Check your email for the receipt. To order more, change your bag first.";return}
+          if(r.status===409&&!again){newReq();return send(true)}
+          btn.disabled=false; status.textContent=r.status===404||r.status===405?"Payments open soon. Nothing was charged.":j.message||"Couldn't open the payment page. Nothing was charged. Try again."})})}
+    send(false).catch(function(){btn.disabled=false;status.textContent="Couldn't connect. Nothing was charged. Check your connection and try again."});
   });
   render();
   addEventListener("hashchange",render);addEventListener("popstate",render);
@@ -2735,7 +2755,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 
 // app page: small working controls
 (function(){
-  var T={hints:"Get x by itself. What could you subtract from both sides?",steps:"Subtract 3 from both sides: 2x = 8. Now divide. What is x?",full:"x = 4. Check: 2(4) + 3 = 11."};
+  var T={hints:"Get x by itself. What could you subtract from both sides?",steps:"Subtract 3 from both sides: 2x = 8. Divide by 2: x = 4.",full:"x = 4. Check: 2(4) + 3 = 11."};
   var E={low:"Uses the model's normal credits.",medium:"Thinks longer. Uses twice the credits.",high:"Thinks longest. Uses three times the credits."};
   var u=document.querySelector(".ui-tutor"); if(u){var m="hints",e="low",o=u.querySelector(".out");
     function draw(){o.innerHTML="";o.appendChild(document.createTextNode(T[m]));var s=document.createElement("small");s.textContent=E[e];o.appendChild(s)}
