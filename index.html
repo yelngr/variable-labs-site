@@ -372,6 +372,13 @@ li[data-page] .dr-name:hover{text-decoration:underline;text-underline-offset:3px
 .wl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .wl-msg{font-size:13.5px;min-height:1.2em;margin-top:10px;color:rgba(219,218,215,.75)}
 .wl-msg.bad{color:#e3a597}
+.wl-light .wl-row input{border-color:rgba(34,34,34,.3);background:#fff;color:#222}
+.wl-light .wl-row input::placeholder{color:rgba(34,34,34,.45)}
+.wl-light .wl-btn{background:#222;color:#dbdad7;--tg:var(--metal-on-dark)}
+.wl-light .wl-btn:hover{background:#000}
+.wl-light .wl-msg{color:var(--ink-2)}
+.wl-light .wl-msg.bad{color:#a4442f}
+.buy .er-wl{margin:22px 0 6px}
 .wl-done{text-align:left}
 .wl-pos{font-size:clamp(40px,5vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:14px 0 6px;font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#fff,#d9dadc 30%,#8e9094 48%,#f1f1f2 58%,#aeb0b4 78%,#e4e5e6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1254,7 +1261,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 
 <header class="nav">
   <div class="announce" role="region" aria-label="Announcement">
-    <p><span class="an-t">Eraser launching soon</span><span class="an-sep" aria-hidden="true"></span><button type="button" class="an-link" data-offer>Get 2 months of Plus free</button></p>
+    <p><span class="an-t">Calculator pre-orders open</span><span class="an-sep" aria-hidden="true"></span><button type="button" class="an-link" data-offer>Get 2 months of Plus free</button></p>
   </div>
   <div class="wrap">
     <div class="left">
@@ -1293,8 +1300,8 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <p class="dr-big">Nothing here yet</p>
     <p class="dr-sub">Start with one of these.</p>
     <ul class="dr-list">
-      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Available now</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Add</button></li>
-      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Launching soon, pre-order</small></span><span class="dr-price">$99.99</span><button type="button" class="dr-add" data-add="eraser">Pre-order</button></li>
+      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Pre-order</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Pre-order</button></li>
+      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Coming soon</small></span><span class="dr-price"></span><a class="dr-add dr-link" href="#/eraser">Waitlist</a></li>
     </ul>
   </div>
   <div class="dr-full" hidden>
@@ -1355,7 +1362,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div>
       <h1>There's an AI hidden in this calculator.</h1>
     </div>
-    <p class="pre"><a href="#/calculator">Shop the calculator, $319</a><br>The Variable Eraser is on pre-order. <a href="#/eraser">Pre-order it</a></p>
+    <p class="pre"><a href="#/calculator">Pre-order the calculator, $319</a><br>The Variable Eraser is coming. <a href="#/eraser">Join the waitlist</a></p>
   </div>
 </section>
 
@@ -1399,10 +1406,14 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
       <p class="lede">The Variable Eraser is a working eraser with a camera and a screen built in. Hold it over a problem, let go, and the answer shows up on top. It lives in your pencil case.</p>
       <div class="po-card holo">
   <div class="holo-sheen" aria-hidden="true"></div>
-  <p class="wl-title">Pre-order the first run</p>
-  <p class="wl-sub">Founding price $99.99, then $119.99. Pre-orders ship first, in the order they come in, each one built and tested by hand in Los Angeles.</p>
-  <div class="po-row"><button type="button" class="btn po-btn buyeraser">Pre-order, $99.99</button><a class="po-more" href="#/eraser">Or two for $179.99</a></div>
-  <p class="status small" aria-live="polite"></p>
+  <p class="wl-title">Join the eraser waitlist</p>
+  <p class="wl-sub">It isn't on sale yet. Leave your email and we'll tell you first when it drops. The first run is $99.99, then $119.99.</p>
+  <form class="wl er-wl" data-src="home" novalidate>
+    <label class="sr" for="erwl-home">Email address</label>
+    <div class="wl-row"><input id="erwl-home" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Join the waitlist</button></div>
+    <input class="wl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="wl-msg" aria-live="polite"></p>
+  </form>
 </div>
     </div>
     <figure>
@@ -1586,14 +1597,14 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
       <div class="plan main">
         <h3>Variable Graphing Calculator</h3>
         <div class="amt">$319 <small>once</small></div>
-        <p class="small">Available now. Or get the <a href="#/calculator" style="color:inherit">study set with the eraser</a> for $399.99.</p>
+        <p class="small">Pre-order now. Pre-orders ship in the order they come in.</p>
         <ul>
           <li>Camera and Wi-Fi hidden inside</li>
           <li>Answers, steps and graphs on its own screen</li>
           <li>300 free credits to start</li>
           <li>Software updates from the app</li>
         </ul>
-        <button type="button" class="btn buycalc">Add to bag</button>
+        <button type="button" class="btn buycalc">Pre-order</button>
         <p class="status" aria-live="polite"></p>
       </div>
       <div class="plan">
@@ -1614,13 +1625,13 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
       <div class="plan">
         <h3>Variable Eraser</h3>
         <div class="amt">$99.99 <small>founding price</small></div>
-        <p class="small">Launching soon. Pre-order now, $119.99 after the first run.</p>
+        <p class="small">Coming soon. $119.99 after the first run.</p>
         <ul>
           <li>Camera and color screen in an eraser</li>
           <li>Extra cap and two extra eraser tips included</li>
           <li>Ring it from the app if you lose it</li>
         </ul>
-        <button type="button" class="btn ghost buyeraser">Pre-order</button>
+        <a class="btn ghost" href="#/eraser">Join the waitlist</a>
         <p class="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1636,7 +1647,8 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
       <details><summary>Does it need my phone nearby?</summary><p>Only to set it up, and for Phone Mirror. After that it answers over Wi-Fi by itself. It remembers up to six networks, and your phone's hotspot can be one of them.</p></details>
       <details><summary>How long does the eraser's battery last?</summary><p>Most of a school week of normal use. The screen sleeps when you set it down and wakes when you pick it up. It charges over USB-C.</p></details>
       <details><summary>Do I need a subscription?</summary><p>No. You start with 300 free credits. An answer uses one or more, depending on the AI model you pick and how long it thinks. Variable Plus is $8.99 a month or $69.99 a year. It makes questions unlimited and adds Phone Mirror. One plan covers every Variable you own, and you can cancel any time.</p></details>
-      <details><summary>How does the eraser pre-order work?</summary><p>Pre-order it at the $99.99 founding price. Pre-orders ship by February 28, 2027, in the order they were placed, and we email you when yours is on the way. The price goes to $119.99 after the first run.</p></details>
+      <details><summary>When can I get the eraser?</summary><p>It isn't on sale yet. Join the waitlist on the eraser page and we'll email you first when it drops. The first run is $99.99, then $119.99.</p></details>
+      <details><summary>How does the calculator pre-order work?</summary><p>You pay now and we build yours by hand. Pre-orders ship in the order they come in, and we email you when yours is on the way.</p></details>
     </div>
   </div>
 </section>
@@ -1670,18 +1682,14 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
           <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Front" data-src="img/c_front.webp" data-alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"><img src="img/c_front.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Back" data-src="img/c_back.webp" data-alt="The back of the calculator, with the camera near the top"><img src="img/c_back.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Camera" data-src="img/c_cam.webp" data-alt="A close look at the camera on the back" data-full="1"><img src="img/c_cam.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
-          <span class="status-pill">Available now</span>
+          <span class="status-pill">Pre-order</span>
           <h1>Variable Graphing Calculator</h1>
           <p class="sub">A graphing calculator with a camera and AI hidden inside. Scan a problem on the back, read the answer on the front.</p>
           <div class="price"><span>$319</span></div>
           <p class="note">Comes with 300 free credits. Add Variable Plus for Phone Mirror and unlimited questions.</p>
-          <fieldset class="bundles"><legend>Choose your setup</legend>
-            <label class="bundle"><input type="radio" name="calc-b" value="calculator" checked><span class="dot" aria-hidden="true"></span><span class="bn">Calculator</span><span class="bp">$319</span><span class="bd">The Variable Graphing Calculator, built and tested by hand.</span></label>
-            <label class="bundle"><input type="radio" name="calc-b" value="set"><span class="dot" aria-hidden="true"></span><span class="bn">Study set<span class="tag">Save $19</span></span><span class="bp">$399.99<span class="was">$418.99</span></span><span class="bd">The calculator, plus a Variable Eraser from the first run. Includes a month of Variable Plus free.</span></label>
-          </fieldset>
-          <div class="buy-row"><div class="qty" data-for="calculator"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="calculator">Add to bag</button></div>
+          <div class="buy-row"><div class="qty" data-for="calculator"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="calculator">Pre-order</button></div>
           <p class="status sr" aria-live="polite"></p>
-          <ul class="incl"><li>The camera and Wi-Fi are built in</li><li>Hints, steps or the full answer</li><li>Built and tested by hand in Los Angeles</li></ul>
+          <ul class="incl"><li>Ships in the order pre-orders come in</li><li>The camera and Wi-Fi are built in</li><li>Hints, steps or the full answer</li><li>Built and tested by hand in Los Angeles</li></ul>
         </div>
       </div>
     </div>
@@ -1758,11 +1766,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   </section>
   <section class="pp-sec endband band-dark">
     <div class="wrap">
-      <div><h2>Put one in your backpack.</h2><p>$319 once. It starts with 300 free credits, and Variable Plus is optional.</p><button type="button" class="btn buycalc">Add to bag</button></div>
+      <div><h2>Put one in your backpack.</h2><p>$319 once. It starts with 300 free credits, and Variable Plus is optional.</p><button type="button" class="btn buycalc">Pre-order</button></div>
       <img src="img/c_front.webp" alt="" loading="lazy">
     </div>
   </section>
-  <div class="buybar"><div class="wrap"><b>Variable Graphing Calculator</b><span>$319</span><button type="button" class="btn buycalc">Add to bag</button></div></div>
+  <div class="buybar"><div class="wrap"><b>Variable Graphing Calculator</b><span>$319</span><button type="button" class="btn buycalc">Pre-order</button></div></div>
 </main>
 
 <main id="p-eraser" class="pp" hidden>
@@ -1774,19 +1782,18 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Top" data-src="img/er_hero.webp" data-alt="The Variable Eraser in black, showing x = 4 on its screen"><img src="img/er_hero.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Underside" data-src="img/er_under.webp" data-alt="The underside, with the camera inside its ring light"><img src="img/er_under.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Cap off" data-src="img/er_cap.webp" data-alt="The magnetic eraser cap pulled away from the body"><img src="img/er_cap.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="USB-C" data-src="img/er_end.webp" data-alt="The end of the eraser, with its USB-C port"><img src="img/er_end.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
-          <span class="status-pill">Launching soon</span>
+          <span class="status-pill">Coming soon</span>
           <h1>Variable Eraser</h1>
           <p class="sub">A working eraser with a camera and AI hidden inside. Hold it over a problem, let go, and read the answer on top.</p>
           <div class="price"><span>$99.99</span><s>$119.99</s></div>
-          <p class="note">Founding price for the first run. Each one built and tested by hand in Los Angeles.</p>
-          <fieldset class="bundles"><legend>How many</legend>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser" checked><span class="dot" aria-hidden="true"></span><span class="bn">One eraser</span><span class="bp">$99.99</span><span class="bd">The Variable Eraser with one extra clip-on cap and two extra eraser tips.</span></label>
-            <label class="bundle"><input type="radio" name="er-b" value="eraser2"><span class="dot" aria-hidden="true"></span><span class="bn">Two-pack<span class="tag">Best value</span></span><span class="bp">$179.99<span class="was">$199.98</span></span><span class="bd">One for you, one for a friend or your backpack. $90 each, both with the extra cap and tips, plus a month of Variable Plus free.</span></label>
-          </fieldset>
-          <label class="bundle addon"><input type="checkbox" class="addtips"><span class="dot" aria-hidden="true"></span><span class="bn">Add 4 more eraser tips</span><span class="bp">+$10.99</span><span class="bd">Four spare tips on top of the two in the box.</span></label>
-          <div class="buy-row"><div class="qty" data-for="eraser"><button type="button" aria-label="Fewer">−</button><output>1</output><button type="button" aria-label="More">+</button></div><button type="button" class="btn add" data-item="eraser">Pre-order</button></div>
-          <p class="status sr" aria-live="polite"></p>
-          <ul class="incl"><li>Ships first, in the order pre-orders come in</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
+          <p class="note">The price for the first run, then $119.99. It isn't on sale yet. Join the waitlist and we'll email you first when it drops.</p>
+          <form class="wl er-wl wl-light" data-src="eraser" novalidate>
+    <label class="sr" for="erwl-eraser">Email address</label>
+    <div class="wl-row"><input id="erwl-eraser" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Join the waitlist</button></div>
+    <input class="wl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="wl-msg" aria-live="polite"></p>
+  </form>
+          <ul class="incl"><li>The waitlist hears first when it drops</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
         </div>
       </div>
     </div>
@@ -1837,11 +1844,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   </section>
   <section class="pp-sec endband band-dark">
     <div class="wrap">
-      <div><h2>Get one from the first run.</h2><p>$99.99 now, $119.99 after. Pre-orders ship first, in the order they come in, and each one is built and tested by hand.</p><button type="button" class="btn buyeraser">Pre-order, $99.99</button></div>
+      <div><h2>Be first in line.</h2><p>The eraser isn't on sale yet. Join the waitlist and we'll email you the moment it drops. Each one is built and tested by hand.</p><button type="button" class="btn erwl-go">Join the waitlist</button></div>
       <img src="img/er_hero.webp" alt="" loading="lazy">
     </div>
   </section>
-  <div class="buybar"><div class="wrap"><b>Variable Eraser</b><span>$99.99</span><button type="button" class="btn buyeraser">Pre-order</button></div></div>
+  <div class="buybar"><div class="wrap"><b>Variable Eraser</b><span>Coming soon</span><button type="button" class="btn erwl-go">Join the waitlist</button></div></div>
 </main>
 
 <main id="p-app" class="pp app-page" hidden>
@@ -2112,11 +2119,9 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
     eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">',tips:'<img src="img/er_tips.webp" alt="">'};
   var RETURNED=false, SHIP=5.99;  // RETURNED: this visit came back from Stripe
-  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Available now",price:319},eraser:{name:"Variable Eraser",note:"Pre-order, ships by Feb 28, 2027",price:99.99},
-    eraser2:{name:"Variable Eraser Two-Pack",note:"Pre-order, ships by Feb 28, 2027. A month of Plus free",price:179.99},set:{name:"Variable Study Set",note:"Calculator now, eraser by Feb 28, 2027. A month of Plus free",price:399.99},
-    tips:{name:"Eraser Tips, 4 pack",note:"Four spare tips for the Variable Eraser",price:10.99}};
+  var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Pre-order, ships in the order placed",price:319}};
   // what each bundle steps back to
-  var DOWN={eraser2:["eraser","Change back to one eraser","Change back to single erasers"],set:["calculator","Change back to just the calculator","Change back to just calculators"]};
+  var DOWN={};
   // the last upgrade can be undone until the bag changes again
   var PREV=(function(){try{return JSON.parse(localStorage.getItem("vl_prev")||"null")}catch(e){return null}})();
   function setPrev(p){PREV=p;try{if(p)localStorage.setItem("vl_prev",JSON.stringify(p));else localStorage.removeItem("vl_prev")}catch(e){}}
@@ -2165,10 +2170,6 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   function upsell(){
     var c=cart;
     if(undoable()) return {t:PREV.t,d:"Changed your mind? Put your bag back the way it was.",b:"Undo",undo:true,go:function(){var o=JSON.parse(PREV.before);Object.keys(c).forEach(function(k){delete c[k]});Object.keys(o).forEach(function(k){if(ITEMS[k])c[k]=o[k]})}};
-    if((c.eraser||0)>=2) return {t:"Two erasers? Take the two-pack",d:"Two for $179.99 instead of $199.98, plus a month of Plus free.",b:"Switch",done:"Switched to the two-pack",go:function(){c.eraser-=2;if(!c.eraser)delete c.eraser;c.eraser2=Math.min(9,(c.eraser2||0)+1)}};
-    if(c.eraser===1&&!c.eraser2&&!c.set) return {t:"Make it a two-pack",d:"Add a second eraser for $80 and get a month of Plus free.",b:"Upgrade",done:"Upgraded to the two-pack",go:function(){delete c.eraser;c.eraser2=1}};
-    if(c.calculator&&!c.eraser&&!c.eraser2&&!c.set) return {t:"Add the eraser, save $19",d:"The study set: calculator now plus an eraser by Feb 28, 2027, $399.99 with a month of Plus.",b:"Upgrade",done:"Eraser added, you save $19",go:function(){c.calculator-=1;if(!c.calculator)delete c.calculator;c.set=1}};
-    if((c.eraser||c.eraser2||c.set)&&!c.tips) return {t:"Add 4 more eraser tips",d:"Four spare tips on top of the two in the box, $10.99.",b:"Add",done:"Eraser tips added",go:function(){c.tips=1}};
     return null}
   var closeTimer=null, openTimer=null;
   function scanbar(){var s=document.createElement("i");s.className="scanbar";drawer.appendChild(s);return s}
@@ -2218,7 +2219,6 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     if(again&&(el.dataset.inc||el.dataset.dec)) drawer.querySelector('[data-'+(el.dataset.inc?'inc':'dec')+'="'+k+'"]')?.focus(); else if(again) again.focus();
   });
   document.querySelectorAll(".buycalc").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();add("calculator",1,b)})});
-  document.querySelectorAll(".buyeraser").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();add("eraser",1,b)})});
   document.querySelectorAll(".add").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();
     var box=b.closest(".buy"), pick=box.querySelector(".bundles input:checked"), q=+box.querySelector(".qty output").textContent;
     var more=box.querySelector(".addtips");
@@ -2252,7 +2252,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     say("Checking your order...","This takes a few seconds.");
     function clear(){Object.keys(cart).forEach(function(k){delete cart[k]});save();try{sessionStorage.removeItem("vl_req")}catch(e){}history.replaceState(null,"",location.pathname+location.hash);render()}
     function ask(){fetch(STORE+"order?token="+encodeURIComponent(m[1])).then(function(r){return r.json()}).then(function(o){
-      if(o.status==="paid"){clear();say("Thank you. Your order is in.","Stripe emails your receipt, and we email you again when it ships."+(o.has_preorder?" Erasers ship by February 28, 2027.":""));return}
+      if(o.status==="paid"){clear();say("Thank you. Your order is in.","Stripe emails your receipt, and we email you again when it ships."+"");return}
       if(o.status==="processing"){clear();say("Your order is in and your bank is still confirming the payment.","We'll email you when it clears.");return}
       if(o.status==="failed"||o.status==="expired"){RETURNED=false;history.replaceState(null,"",location.pathname+location.hash);render();status.textContent="That payment didn't go through. Your bag is still here, so you can try again.";return}
       later()}).catch(later)}
@@ -2362,6 +2362,24 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     if(document.querySelector("main.home").hidden||!document.getElementById("drawer").hidden) return; auto=true; open()}
   setTimeout(maybe,30000);
   addEventListener("scroll",function(){var h=document.documentElement;if(scrollY>(h.scrollHeight-innerHeight)*.5)maybe()},{passive:true});
+
+  // eraser waitlist
+  document.querySelectorAll(".er-wl").forEach(function(f){
+    var inp=f.querySelector("input[type=email]"),b=f.querySelector(".wl-btn"),m=f.querySelector(".wl-msg"),h=f.querySelector(".wl-hp");
+    function tell(s,bad){m.textContent=s;m.classList.toggle("bad",!!bad)}
+    f.addEventListener("submit",function(e){e.preventDefault();var email=inp.value.trim();
+      if(!okEmail(email)){tell("Enter an email like name@example.com.",true);inp.setAttribute("aria-invalid","true");inp.focus();return}
+      inp.removeAttribute("aria-invalid");b.disabled=true;vlSkin(b,"One moment");tell("");
+      post("waitlist",{email:email,product:"eraser",source:"site-"+f.dataset.src,company:h.value}).then(function(res){
+        if(res.ok||(res.j&&res.j.ok)){tell("You're on the list. We'll email you when the eraser drops.");inp.value=""}
+        else tell((res.j&&res.j.message)||"Couldn't save that right now. Try again in a minute.",true);
+      }).catch(function(){tell("Couldn't connect. Check your connection and try again.",true)})
+      .then(function(){b.disabled=false;vlSkin(b,"Join the waitlist")});
+    });
+  });
+  document.querySelectorAll(".erwl-go").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();
+    var i=document.getElementById("erwl-eraser");if(!i)return;
+    i.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});setTimeout(function(){i.focus({preventScroll:true})},reduce?0:450)})});
 
   // checkout: the opt-in box adds the two free months as soon as there's a valid email
   var co=document.getElementById("co-email"), opt=document.getElementById("co-optin");
@@ -2854,7 +2872,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 
 // a slim buy bar once the main button has scrolled away
 (function(){
-  document.querySelectorAll(".buybar").forEach(function(bar){var main=bar.closest("main"),row=main.querySelector(".buy-row"),busy=main.querySelectorAll(".endband,.turn,.hold"),past=false,seen=[];
+  document.querySelectorAll(".buybar").forEach(function(bar){var main=bar.closest("main"),row=main.querySelector(".buy-row, .buy .er-wl"),busy=main.querySelectorAll(".endband,.turn,.hold"),past=false,seen=[];
     function set(){bar.classList.toggle("on",past&&!seen.some(Boolean))}
     new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;set()}).observe(row);
     busy.forEach(function(b,i){new IntersectionObserver(function(e){seen[i]=e[0].isIntersecting;set()},{rootMargin:"0px 0px -90px 0px"}).observe(b)})});
