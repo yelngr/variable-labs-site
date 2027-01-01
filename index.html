@@ -3,17 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
 <script>
-// a refresh always starts at the top of the page; shared links to a section still open at that section
-(function(){try{
-  history.scrollRestoration="manual";
-  var n=performance.getEntriesByType("navigation")[0];
-  if(n&&n.type==="reload"&&location.hash&&location.hash.indexOf("#/")!==0) history.replaceState(null,"",location.pathname+location.search);
-}catch(e){}})();
+// clean addresses: /eraser, /calculator, /app, /pricing and /checkout.
+// Old links (/#/eraser, /#pricing) still work. Codes on the end (affiliate, order, Instagram) are read, then taken off the address.
+(function(){
+  window.VLQ=location.search;
+  try{
+    history.scrollRestoration="manual";
+    var m=location.hash.match(/^#\/?(calculator|eraser|app|pricing|checkout)\/?$/), o=VLQ.match(/[?&]order=([\w-]{20,80})/);
+    var p=location.pathname.replace(/\/(index\.html)?$/,"")||"/";
+    if(o){sessionStorage.setItem("vl_order",o[1]);p="/checkout"} else if(m) p="/"+m[1];
+    if(p+""!==location.pathname+location.search+location.hash) history.replaceState(null,"",p);
+  }catch(e){}
+})();
 </script>
 <title>Variable Labs | AI Graphing Calculator with a Built-In Camera</title>
 <meta name="description" content="Variable is a graphing calculator with a camera and AI built in. Scan a homework problem and get a hint or the full steps on its own screen. Built by hand in Los Angeles. Pre-order for $319.">
@@ -1280,14 +1286,14 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div class="left">
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path class="mb-a" d="M3 7h16" stroke="currentColor" stroke-width="1.8"/><path class="mb-b" d="M3 15h16" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <nav aria-label="Sections">
-        <a href="#/calculator" style="--i:0">Calculator</a>
-        <a href="#/eraser" style="--i:1">Eraser</a>
-        <a href="#/app" style="--i:2">App</a>
-        <a href="#pricing" style="--i:3">Pricing</a>
-        <a href="#/calculator" class="menu-cta" style="--i:5">Shop the calculator, $319</a>
+        <a href="/calculator" style="--i:0">Calculator</a>
+        <a href="/eraser" style="--i:1">Eraser</a>
+        <a href="/app" style="--i:2">App</a>
+        <a href="/pricing" style="--i:3">Pricing</a>
+        <a href="/calculator" class="menu-cta" style="--i:5">Shop the calculator, $319</a>
       </nav>
     </div>
-    <a class="logo" href="#top" aria-label="Variable Labs home">
+    <a class="logo" href="/" aria-label="Variable Labs home">
       <span class="lm lm-light" aria-hidden="true"></span><span class="lm lm-dark" aria-hidden="true"></span><span class="lm lm-glint" aria-hidden="true"></span>
     </a>
     <button class="bag" type="button" aria-label="Bag, 0 items" aria-expanded="false" aria-controls="drawer">
@@ -1313,8 +1319,8 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <p class="dr-big">Nothing here yet</p>
     <p class="dr-sub">Start with one of these.</p>
     <ul class="dr-list">
-      <li data-page="calculator"><span class="dr-thumb"><img src="img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Pre-order</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Pre-order</button></li>
-      <li data-page="eraser"><span class="dr-thumb"><img src="img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Coming soon</small></span><span class="dr-price"></span><a class="dr-add dr-link" href="#/eraser">Waitlist</a></li>
+      <li data-page="calculator"><span class="dr-thumb"><img src="/img/c_front.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Graphing Calculator<small>Pre-order</small></span><span class="dr-price">$319</span><button type="button" class="dr-add" data-add="calculator">Pre-order</button></li>
+      <li data-page="eraser"><span class="dr-thumb"><img src="/img/er_hero.webp" alt="" loading="lazy"></span><span class="dr-name">Variable Eraser<small>Coming soon</small></span><span class="dr-price"></span><a class="dr-add dr-link" href="/eraser">Waitlist</a></li>
     </ul>
   </div>
   <div class="dr-full" hidden>
@@ -1323,7 +1329,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div class="dr-total disc" hidden><span>2 months of Variable Plus</span><span class="dr-disc"></span></div>
     <div class="dr-total"><span>Subtotal</span><span class="dr-sum"></span></div>
     <p class="dr-note">$5.99 US shipping. Any sales tax is added at checkout.</p>
-    <a class="btn dr-checkout" href="#/checkout">Check out</a>
+    <a class="btn dr-checkout" href="/checkout">Check out</a>
     <button type="button" class="dr-close">Continue shopping</button>
   </div>
   </div>
@@ -1362,12 +1368,12 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
   <div class="horizon" aria-hidden="true"></div>
   <div class="duo">
     <div class="product" style="--ar:576/1346" role="img" aria-label="Variable Graphing Calculator, showing the steps for 2X+3=11">
-      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/c_hero.webp" alt="" fetchpriority="high"><div class="hero-lcd hero-screen" data-q="[[12.692,12.415],[75.323,8.428],[75.209,29.38],[12.061,32.337]]" aria-hidden="true"></div></div></div>
+      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="/img/c_hero.webp" alt="" fetchpriority="high"><div class="hero-lcd hero-screen" data-q="[[12.692,12.415],[75.323,8.428],[75.209,29.38],[12.061,32.337]]" aria-hidden="true"></div></div></div>
     </div>
     <div class="product-er" style="--ar:467/1002" role="img" aria-label="Variable Eraser, standing up, showing x = 4">
-      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="img/er_stand.webp" alt="" fetchpriority="high"></div></div>
+      <div class="dv-f"><div class="dv-t"><img class="dev-img" src="/img/er_stand.webp" alt="" fetchpriority="high"></div></div>
     </div>
-    <a class="pt" href="#/eraser" aria-label="And this too. See the Variable Eraser"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0"/></svg><i aria-hidden="true"></i><b>And this too.</b></a>
+    <a class="pt" href="/eraser" aria-label="And this too. See the Variable Eraser"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0"/></svg><i aria-hidden="true"></i><b>And this too.</b></a>
   </div>
   </div>
   <div class="fade-out" aria-hidden="true"></div>
@@ -1375,7 +1381,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div>
       <h1>There's an AI hidden in this calculator.</h1>
     </div>
-    <p class="pre"><a href="#/calculator">Pre-order the calculator, $319</a><br>The Variable Eraser is coming. <a href="#/eraser">Join the waitlist</a></p>
+    <p class="pre"><a href="/calculator">Pre-order the calculator, $319</a><br>The Variable Eraser is coming. <a href="/eraser">Join the waitlist</a></p>
   </div>
 </section>
 
@@ -1426,12 +1432,12 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div class="wl-row"><input id="erwl-home" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Join the waitlist</button></div>
     <input class="wl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="wl-msg" aria-live="polite"></p>
-    <p class="wl-fine">You'll get build updates and launch news by email. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+    <p class="wl-fine">You'll get build updates and launch news by email. Unsubscribe any time. <a href="/privacy">Privacy</a></p>
   </form>
   <form class="wl wl-text" data-src="home" novalidate hidden>
     <h3>Want a text the minute it drops?</h3>
     <div class="wl-row"><input id="ertx-home" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="US mobile number" aria-label="US mobile number"><button class="wl-btn" type="submit">Text me</button></div>
-    <label class="wl-ok"><input type="checkbox" name="sms_consent"><span>I agree to get recurring marketing texts from Variable Labs at this number, sent by automated technology. Consent isn't a condition of buying. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="/privacy/#texts">Text terms</a> and <a href="/privacy/">privacy</a>.</span></label>
+    <label class="wl-ok"><input type="checkbox" name="sms_consent"><span>I agree to get recurring marketing texts from Variable Labs at this number, sent by automated technology. Consent isn't a condition of buying. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="/privacy#texts">Text terms</a> and <a href="/privacy">privacy</a>.</span></label>
     <p class="wl-msg" aria-live="polite"></p>
   </form>
 </div>
@@ -1447,11 +1453,11 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <path d="M0 10 H875" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <rect x="379.5" y="-4" width="116" height="28" fill="var(--paper)" stroke="none"/>
 <text x="437.5" y="16" text-anchor="middle">88 mm</text></g>
-<g class="dvi"><image x="-30" y="34.900000000000006" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 97) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g>
+<g class="dvi"><image x="-30" y="34.900000000000006" width="940" height="270.25" href="/img/er_flat_t.webp"/><g transform="translate(59.5 97) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g>
 <g class="dim"><path d="M885 60 H938 M885 280 H938"/>
 <path d="M930 60 V280" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="948" y="176.0">22</text></g>
-<g class="dvi"><image x="-30" y="324.9" width="940" height="270.25" href="img/er_flat_s.webp"/></g>
+<g class="dvi"><image x="-30" y="324.9" width="940" height="270.25" href="/img/er_flat_s.webp"/></g>
 <g class="dim"><path d="M885 360 H938 M885 560 H938"/>
 <path d="M930 360 V560" marker-start="url(#arr)" marker-end="url(#arr)"/>
 <text x="948" y="466.0">20</text></g>
@@ -1476,7 +1482,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
         <div class="xs-stage" role="img" aria-label="The Variable Eraser in black, turning to show each of its six key parts">
           <div class="xs-gl"><canvas aria-hidden="true"></canvas></div>
           <canvas class="xs-fx" aria-hidden="true"></canvas>
-          <div class="xs-fallback"><img src="img/er_hero.webp" alt="" loading="lazy"></div>
+          <div class="xs-fallback"><img src="/img/er_hero.webp" alt="" loading="lazy"></div>
           <svg class="xs-lead" aria-hidden="true"><defs><linearGradient id="xsSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".45" stop-color="#c9cacc"/><stop offset=".55" stop-color="#9c9da0"/><stop offset="1" stop-color="#e4e5e6"/></linearGradient></defs>
             <line x1="0" y1="0" x2="0" y2="0"/><circle r="5"/><circle class="xs-dot" r="2.2"/></svg>
           <div class="xs-tag" aria-hidden="true"><div class="xs-tag-in"><b></b><span></span></div></div>
@@ -1505,7 +1511,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s1glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="/img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
 <text x="118" y="92" class="s-hand">3.  2x + 3 = 11</text>
 <path fill-rule="evenodd" fill="#000" opacity=".58" d="M0 0H557V152H0Z M78 14H479Q498 14 498 33V119Q498 138 479 138H78Q59 138 59 119V33Q59 14 78 14Z"/><path d="M61 44 V33 Q61 16 78 16 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 44 V33 Q496 16 479 16 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M61 108 V119 Q61 136 78 136 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 108 V119 Q496 136 479 136 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g></svg>
         <h3>Hold the side button</h3>
@@ -1517,7 +1523,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s2glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><defs><linearGradient id="swg"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="swc"><rect width="557" height="152"/></clipPath></defs>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="/img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><defs><linearGradient id="swg"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="swc"><rect width="557" height="152"/></clipPath></defs>
 <g clip-path="url(#swc)"><rect width="557" height="152" fill="#e6e6e4"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c9c9c9" stroke-width="1.5"/><text x="118" y="92" class="s-hand" style="fill:#333">3.  2x + 3 = 11</text>
 <g opacity=".8" class="sw"><rect x="-1200" width="1391" height="152" fill="#000"/><rect x="190" width="230" height="152" fill="url(#swg)"/><rect x="419" width="1400" height="152" fill="#000"/></g></g></g></g></svg>
         <h3>Let go to scan</h3>
@@ -1529,7 +1535,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#222222"/></marker>
 <linearGradient id="s3glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
-</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g></svg>
+</defs><g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="/img/er_flat_t.webp"/><g transform="translate(59.5 37) scale(.9605)" class="screen"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g></svg>
         <h3>Read the answer</h3>
         <p>A few seconds later it's on top: the answer in large type, the working beside it. The full explanation waits in the app.</p>
       </div>
@@ -1553,7 +1559,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <linearGradient id="tglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="9" stroke="#222222" stroke-width="2"/></pattern>
 </defs>
-<g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="img/er_flat_t.webp"/>
+<g class="dvi"><image x="-30" y="-25.099999999999994" width="940" height="270.25" href="/img/er_flat_t.webp"/>
 <g transform="translate(59.5 37) scale(.9605)" class="screen"><g data-mode="hints" hidden><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="16" y="45" class="f20">Get x by itself.</text><rect x="16.0" y="67" width="81.3" height="2" class="sg-off"/><rect x="16.0" y="67" width="81.3" height="2" class="sg-on"/><rect x="101.3" y="67" width="81.3" height="2" class="sg-off"/><rect x="186.7" y="67" width="81.3" height="2" class="sg-off"/></g></g><g data-mode="steps"><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><g class="ec ec1"><text x="16" y="45" class="f28">2x + 3 = 11</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="16.0" y="67" width="60.0" height="2" class="sg-on" style="--i:0"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec2"><text x="16" y="19" class="f15 dim">Subtract 3 from both sides</text><text x="16" y="54" class="f28">2x = 8</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-on" style="--i:1"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec3"><text x="16" y="19" class="f15 dim">Divide by 2</text><text x="16" y="54" class="f28">x = 4</text><rect x="16.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="80.0" y="67" width="60.0" height="2" class="sg-past"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-off"/><rect x="144.0" y="67" width="60.0" height="2" class="sg-on" style="--i:2"/><rect x="208.0" y="67" width="60.0" height="2" class="sg-off"/></g><g class="ec ec4"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">x = 4</text></g></g></g><g data-mode="full" hidden><rect width="557" height="152" fill="none"/><g transform="translate(0 1.5) scale(1.9613)"><text x="14" y="53" class="f44">x = 4</text><text x="142" y="23" class="f15 soft">2x + 3 = 11</text><text x="142" y="43" class="f15 soft">2x = 8</text><text x="142" y="63" class="f15 soft">2(4) + 3 = 11</text></g></g></g>
 </g></svg></div>
   </div>
@@ -1569,7 +1575,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
         <button type="button" data-s="2" aria-pressed="false"><b>Scan the whole page</b><span><i>Phone Mirror reads every problem and puts the answers on your calculator. It comes with Variable Plus.</i></span></button>
         <button type="button" data-s="3" aria-pressed="false"><b>Find your eraser</b><span><i>Tap Ring and it buzzes. The battery and settings are here too.</i></span></button>
       </div>
-      <a class="btn ghost" href="#/app">See the app</a>
+      <a class="btn ghost" href="/app">See the app</a>
     </div>
     <div class="ap-stage">
       <div class="aph" aria-label="The Variable app">
@@ -1600,7 +1606,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
         <div class="aph-s" data-s="3">
           <h3>My eraser</h3>
           <p class="aph-d">Online</p>
-          <div class="rg"><i></i><i></i><i></i><img src="img/er_hero.webp" alt="" loading="lazy"></div>
+          <div class="rg"><i></i><i></i><i></i><img src="/img/er_hero.webp" alt="" loading="lazy"></div>
           <div class="kv"><span>Battery</span><b>82%</b></div>
           <div class="kv"><span>Tutor mode</span><b>Hints</b></div>
           <button type="button" class="ringb" data-on="false">Ring eraser</button>
@@ -1651,7 +1657,7 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
           <li>Extra cap and two extra eraser tips included</li>
           <li>Ring it from the app if you lose it</li>
         </ul>
-        <a class="btn ghost" href="#/eraser">Join the waitlist</a>
+        <a class="btn ghost" href="/eraser">Join the waitlist</a>
         <p class="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1676,12 +1682,12 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 <section class="close">
   <div class="wrap">
     <h2>Do tonight's homework with backup.</h2>
-    <a class="btn" href="#/calculator">Shop the calculator, $319</a>
+    <a class="btn" href="/calculator">Shop the calculator, $319</a>
     <footer class="foot">
       <div class="foot-base">
         <span>© 2026 Variable Labs</span>
         <span>Built and tested by hand in Los Angeles, California</span>
-        <a class="foot-legal" href="/privacy/">Privacy and text terms</a>
+        <a class="foot-legal" href="/privacy">Privacy and text terms</a>
         <nav class="socials" aria-label="Social">
           <a href="https://www.instagram.com/variablelabs.ai" target="_blank" rel="noopener" aria-label="Variable Labs on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#d9dadc" stroke="none"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g></svg></a>
           <a href="https://www.tiktok.com/@variable.labs" target="_blank" rel="noopener" aria-label="Variable Labs on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="url(#bagLight)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g><g class="sg" fill="none" stroke="url(#footGlint)" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.2 4.4 5 4.7"/></g></svg></a>
@@ -1699,8 +1705,8 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
     <div class="wrap">
       <div class="pp-grid">
         <div class="gal">
-          <div class="gal-main"><img src="img/c_front.webp" alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"></div>
-          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Front" data-src="img/c_front.webp" data-alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"><img src="img/c_front.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Back" data-src="img/c_back.webp" data-alt="The back of the calculator, with the camera near the top"><img src="img/c_back.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Camera" data-src="img/c_cam.webp" data-alt="A close look at the camera on the back" data-full="1"><img src="img/c_cam.webp" alt="" loading="lazy"></button></div>
+          <div class="gal-main"><img src="/img/c_front.webp" alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"></div>
+          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Front" data-src="/img/c_front.webp" data-alt="The Variable Graphing Calculator from the front, with a solved problem on its screen"><img src="/img/c_front.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Back" data-src="/img/c_back.webp" data-alt="The back of the calculator, with the camera near the top"><img src="/img/c_back.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Camera" data-src="/img/c_cam.webp" data-alt="A close look at the camera on the back" data-full="1"><img src="/img/c_cam.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
           <span class="status-pill">Pre-order</span>
@@ -1788,7 +1794,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec endband band-dark">
     <div class="wrap">
       <div><h2>Put one in your backpack.</h2><p>$319 once. It starts with 300 free credits, and Variable Plus is optional.</p><button type="button" class="btn buycalc">Pre-order</button></div>
-      <img src="img/c_front.webp" alt="" loading="lazy">
+      <img src="/img/c_front.webp" alt="" loading="lazy">
     </div>
   </section>
   <div class="buybar"><div class="wrap"><b>Variable Graphing Calculator</b><span>$319</span><button type="button" class="btn buycalc">Pre-order</button></div></div>
@@ -1799,8 +1805,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     <div class="wrap">
       <div class="pp-grid">
         <div class="gal">
-          <div class="gal-main"><img src="img/er_hero.webp" alt="The Variable Eraser in black, showing x = 4 on its screen"></div>
-          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Top" data-src="img/er_hero.webp" data-alt="The Variable Eraser in black, showing x = 4 on its screen"><img src="img/er_hero.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Underside" data-src="img/er_under.webp" data-alt="The underside, with the camera inside its ring light"><img src="img/er_under.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Cap off" data-src="img/er_cap.webp" data-alt="The magnetic eraser cap pulled away from the body"><img src="img/er_cap.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="USB-C" data-src="img/er_end.webp" data-alt="The end of the eraser, with its USB-C port"><img src="img/er_end.webp" alt="" loading="lazy"></button></div>
+          <div class="gal-main"><img src="/img/er_hero.webp" alt="The Variable Eraser in black, showing x = 4 on its screen"></div>
+          <div class="thumbs" role="group" aria-label="Images"><button type="button" aria-pressed="true" aria-label="Top" data-src="/img/er_hero.webp" data-alt="The Variable Eraser in black, showing x = 4 on its screen"><img src="/img/er_hero.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Underside" data-src="/img/er_under.webp" data-alt="The underside, with the camera inside its ring light"><img src="/img/er_under.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Cap off" data-src="/img/er_cap.webp" data-alt="The magnetic eraser cap pulled away from the body"><img src="/img/er_cap.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="USB-C" data-src="/img/er_end.webp" data-alt="The end of the eraser, with its USB-C port"><img src="/img/er_end.webp" alt="" loading="lazy"></button></div>
         </div>
         <div class="buy">
           <span class="status-pill">Coming soon</span>
@@ -1813,12 +1819,12 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     <div class="wl-row"><input id="erwl-eraser" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Join the waitlist</button></div>
     <input class="wl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="wl-msg" aria-live="polite"></p>
-    <p class="wl-fine">You'll get build updates and launch news by email. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+    <p class="wl-fine">You'll get build updates and launch news by email. Unsubscribe any time. <a href="/privacy">Privacy</a></p>
   </form>
   <form class="wl wl-text wl-light" data-src="eraser" novalidate hidden>
     <h3>Want a text the minute it drops?</h3>
     <div class="wl-row"><input id="ertx-eraser" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="US mobile number" aria-label="US mobile number"><button class="wl-btn" type="submit">Text me</button></div>
-    <label class="wl-ok"><input type="checkbox" name="sms_consent"><span>I agree to get recurring marketing texts from Variable Labs at this number, sent by automated technology. Consent isn't a condition of buying. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="/privacy/#texts">Text terms</a> and <a href="/privacy/">privacy</a>.</span></label>
+    <label class="wl-ok"><input type="checkbox" name="sms_consent"><span>I agree to get recurring marketing texts from Variable Labs at this number, sent by automated technology. Consent isn't a condition of buying. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="/privacy#texts">Text terms</a> and <a href="/privacy">privacy</a>.</span></label>
     <p class="wl-msg" aria-live="polite"></p>
   </form>
           <ul class="incl"><li>The waitlist hears first when it drops</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
@@ -1829,7 +1835,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec band-dark hold">
     <div class="wrap">
       <div><h2>Go on, press it.</h2><p class="lead2">This is the whole thing. Hold the button over a problem, let go, and read the answer.</p></div>
-      <div class="hold-dev" style="--sx:9.52%;--sy:22.98%;--sw:56.91%;--sh:54.02%"><img src="img/er_top.webp" alt="The Variable Eraser from above" loading="lazy"><div class="scrs" aria-hidden="true"><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="idle" class=on><rect width="557" height="152" fill="#050606"/><text x="278" y="86" class="s-step" text-anchor="middle">Ready</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="preview"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
+      <div class="hold-dev" style="--sx:9.52%;--sy:22.98%;--sw:56.91%;--sh:54.02%"><img src="/img/er_top.webp" alt="The Variable Eraser from above" loading="lazy"><div class="scrs" aria-hidden="true"><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="idle" class=on><rect width="557" height="152" fill="#050606"/><text x="278" y="86" class="s-step" text-anchor="middle">Ready</text></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="preview"><rect width="557" height="152" fill="#ebe8e0"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c3cedd" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c3cedd" stroke-width="1.5"/><line x1="34" y1="0" x2="34" y2="152" stroke="#d9a3a3" stroke-width="1.5"/>
 <text x="118" y="92" class="s-hand">3.  2x + 3 = 11</text>
 <path fill-rule="evenodd" fill="#000" opacity=".58" d="M0 0H557V152H0Z M78 14H479Q498 14 498 33V119Q498 138 479 138H78Q59 138 59 119V33Q59 14 78 14Z"/><path d="M61 44 V33 Q61 16 78 16 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 44 V33 Q496 16 479 16 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M61 108 V119 Q61 136 78 136 H93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M496 108 V119 Q496 136 479 136 H464" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg viewBox="0 0 557 152" preserveAspectRatio="none" data-s="thinking"><defs><linearGradient id="swg"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="swc"><rect width="557" height="152"/></clipPath></defs>
 <g clip-path="url(#swc)"><rect width="557" height="152" fill="#e6e6e4"/><line x1="0" y1="22" x2="557" y2="22" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="66" x2="557" y2="66" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="110" x2="557" y2="110" stroke="#c9c9c9" stroke-width="1.5"/><line x1="0" y1="154" x2="557" y2="154" stroke="#c9c9c9" stroke-width="1.5"/><text x="118" y="92" class="s-hand" style="fill:#333">3.  2x + 3 = 11</text>
@@ -1840,16 +1846,16 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   </section>
   <section class="pp-sec" style="border-top:0">
     <div class="wrap close3">
-      <div class="cl"><div class="cl-i"><img src="img/er_under.webp" alt="The camera and ring light on the underside" loading="lazy"></div><div><h2>The camera hides underneath.</h2><p>Set it down and the lens is out of sight. The ring of light around the lens comes on when the room is dim.</p></div></div>
-      <div class="cl"><div class="cl-i"><img src="img/er_cap.webp" alt="The eraser cap pulled off its magnets" loading="lazy"></div><div><h2>The eraser end pops off.</h2><p>Magnets hold the cap on. When the tip wears down, pull it out of the cap and push in a fresh one. An extra cap and two extra tips come in the box.</p></div></div>
-      <div class="cl"><div class="cl-i"><img src="img/er_end.webp" alt="The USB-C port in the end of the eraser" loading="lazy"></div><div><h2>It charges over USB-C.</h2><p>The port is in the end and the cable is in the box.</p></div></div>
+      <div class="cl"><div class="cl-i"><img src="/img/er_under.webp" alt="The camera and ring light on the underside" loading="lazy"></div><div><h2>The camera hides underneath.</h2><p>Set it down and the lens is out of sight. The ring of light around the lens comes on when the room is dim.</p></div></div>
+      <div class="cl"><div class="cl-i"><img src="/img/er_cap.webp" alt="The eraser cap pulled off its magnets" loading="lazy"></div><div><h2>The eraser end pops off.</h2><p>Magnets hold the cap on. When the tip wears down, pull it out of the cap and push in a fresh one. An extra cap and two extra tips come in the box.</p></div></div>
+      <div class="cl"><div class="cl-i"><img src="/img/er_end.webp" alt="The USB-C port in the end of the eraser" loading="lazy"></div><div><h2>It charges over USB-C.</h2><p>The port is in the end and the cable is in the box.</p></div></div>
     </div>
   </section>
   <section class="pp-sec">
     <div class="wrap">
       <h2>About as long as a bank card.</h2>
       <figure class="scale"><div class="scale-row" role="img" aria-label="The eraser, 88 millimetres long, next to a bank card and a pencil, drawn to the same scale">
-        <img src="img/er_top_lit.webp" alt="" loading="lazy" style="left:2.5%;top:23%;width:44.15%">
+        <img src="/img/er_top_lit.webp" alt="" loading="lazy" style="left:2.5%;top:23%;width:44.15%">
         <svg viewBox="0 0 200 72" style="inset:0;width:100%;height:100%" fill="none" stroke="#222" stroke-width=".45"><rect x="110" y="1" width="85.6" height="54" rx="3.2"/><rect x="117" y="18" width="11" height="8.6" rx="1.4"/><path d="M117 40h34M117 46h22" stroke-width=".9"/>
           <path d="M5 63.5h9v7H5zM14 63.5h7v7h-7zM21 63.5h152l14 3.5-14 3.5H21zM21 65.8h152M21 68.2h152M182.6 65.9v2.2" stroke-width=".4"/></svg>
       </div><figcaption><span>Variable Eraser, 88 mm with the cap</span><span>Bank card, 86 mm</span><span>Pencil, for scale</span></figcaption></figure>
@@ -1873,7 +1879,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   <section class="pp-sec endband band-dark">
     <div class="wrap">
       <div><h2>Be first in line.</h2><p>The eraser isn't on sale yet. Join the waitlist and we'll email you the moment it drops. Each one is built and tested by hand.</p><button type="button" class="btn erwl-go">Join the waitlist</button></div>
-      <img src="img/er_hero.webp" alt="" loading="lazy">
+      <img src="/img/er_hero.webp" alt="" loading="lazy">
     </div>
   </section>
   <div class="buybar"><div class="wrap"><b>Variable Eraser</b><span>Coming soon</span><button type="button" class="btn erwl-go">Join the waitlist</button></div></div>
@@ -1887,7 +1893,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
         <p class="sub" style="margin-top:20px">Both link to the same app. Scan on either one and find it later, with the photo and the full working.</p>
         <div class="app-cta">
           <a class="btn" href="https://project--dad25204-a785-4982-8ba0-9626232d7781.lovable.app" target="_blank" rel="noopener">Open the app</a>
-          <a class="btn ghost" href="#/calculator">Shop the calculator</a>
+          <a class="btn ghost" href="/calculator">Shop the calculator</a>
         </div>
         <p class="note">Free with every Variable. Works in your browser.</p>
       </div>
@@ -1905,8 +1911,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <div class="ch"><em>3x &lt; 12</em><p><b>x &lt; 4</b><span>Eraser, 6:05 PM</span></p></div>
         </div>
         </div>
-        <img class="as-calc" src="img/c_front.webp" alt="The Variable Graphing Calculator, showing x = 4">
-        <img class="as-er" src="img/er_stand.webp" alt="The Variable Eraser, standing up, showing x = 4">
+        <img class="as-calc" src="/img/c_front.webp" alt="The Variable Graphing Calculator, showing x = 4">
+        <img class="as-er" src="/img/er_stand.webp" alt="The Variable Eraser, standing up, showing x = 4">
       </div>
     </div>
   </section>
@@ -1980,11 +1986,11 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <p class="co-lede">Two short steps. You review everything before you pay.</p>
           <div class="co-done" hidden>
             <p><b>Thank you. Your order is in.</b> Stripe emails your receipt, and we email you again when it ships. Each one is built and tested by hand in Los Angeles.</p>
-            <a class="btn" href="#">Back to home</a>
+            <a class="btn" href="/">Back to home</a>
           </div>
           <div class="co-empty" hidden>
             <p>Your bag is empty, so there's nothing to check out yet.</p>
-            <a class="btn" href="#/calculator">Shop the calculator</a>
+            <a class="btn" href="/calculator">Shop the calculator</a>
           </div>
           <form class="co-form" novalidate>
             <div class="co-step">
@@ -2001,7 +2007,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
             </div>
             <div class="co-actions">
               <button type="submit" class="btn">Continue to payment</button>
-              <a href="#">Continue shopping</a>
+              <a href="/">Continue shopping</a>
             </div>
             <p class="co-status" aria-live="polite"></p>
           </form>
@@ -2118,7 +2124,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     // the line-up on the app page: phone, calculator and eraser side by side, as large as the space allows
     var sw=scene.clientWidth||(wide?Math.min(1168,w/f-112)*.56:Math.min(w,620)-40), n=w<=600;
     r.style.setProperty("--az",cl(.4,Math.min(sw/(n?626:770),wide?(h/f-90)/620:.9),1.05).toFixed(3))}
-  fit(); addEventListener("resize",fit); addEventListener("hashchange",function(){setTimeout(fit,60);setTimeout(fit,700)});
+  fit(); addEventListener("resize",fit); document.addEventListener("pagechange",function(){setTimeout(fit,60);setTimeout(fit,700)});
 })();
 
 // app section: pick a feature, see it on the phone. Moves by itself until you touch it
@@ -2144,8 +2150,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 
 // bag, pre-order and add to bag
 (function(){
-  var THUMB={calculator:'<img src="img/c_front.webp" alt="">',eraser:'<img src="img/er_hero.webp" alt="">',
-    eraser2:'<img class="t2a" src="img/er_hero.webp" alt=""><img class="t2b" src="img/er_hero.webp" alt="">',set:'<img class="tsa" src="img/c_front.webp" alt=""><img class="tsb" src="img/er_hero.webp" alt="">',tips:'<img src="img/er_tips.webp" alt="">'};
+  var THUMB={calculator:'<img src="/img/c_front.webp" alt="">',eraser:'<img src="/img/er_hero.webp" alt="">',
+    eraser2:'<img class="t2a" src="/img/er_hero.webp" alt=""><img class="t2b" src="/img/er_hero.webp" alt="">',set:'<img class="tsa" src="/img/c_front.webp" alt=""><img class="tsb" src="/img/er_hero.webp" alt="">',tips:'<img src="/img/er_tips.webp" alt="">'};
   var RETURNED=false, SHIP=5.99;  // RETURNED: this visit came back from Stripe
   var ITEMS={calculator:{name:"Variable Graphing Calculator",note:"Pre-order, ships in the order placed",price:319}};
   // what each bundle steps back to
@@ -2221,7 +2227,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   // tapping a product's picture or name in the bag opens its page
   drawer.addEventListener("click",function(e){if(e.target.closest("button, .dr-qty"))return; // buttons inside a row never open its page
     var t=e.target.closest(".dr-thumb, .dr-name");if(!t)return;
-    var li=t.closest("li[data-page]");if(!li)return;e.stopPropagation();open(false);location.hash="#/"+li.dataset.page});
+    var li=t.closest("li[data-page]");if(!li)return;e.stopPropagation();open(false);window.vlGo("/"+li.dataset.page)});
   function flash(b){ // the button itself says Added, then the bag opens
     if(!b||b._t) return; var was=b.textContent; b.style.minWidth=b.offsetWidth+"px"; b.classList.add("added"); vlSkin(b,"Added");
     b._t=setTimeout(function(){b.classList.remove("added");vlSkin(b,was);b.style.minWidth="";b._t=0},1900)}
@@ -2266,23 +2272,27 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   // checkout form: checks each field, then hands off to the payment page
   var form=document.querySelector(".co-form"), status=document.querySelector(".co-status");
   // affiliate links: variablelabs.co/?ref=CODE is remembered in this browser for 30 days and sent with the order
-  var REF=(function(){var k="vl_ref",now=Date.now(),m=location.search.match(/[?&]ref=([A-Za-z0-9]{3,20})(?:&|$)/);
+  var REF=(function(){var k="vl_ref",now=Date.now(),m=VLQ.match(/[?&]ref=([A-Za-z0-9]{3,20})(?:&|$)/);
     if(m){var c=m[1].toUpperCase();try{localStorage.setItem(k,JSON.stringify({c:c,t:now}))}catch(e){}return c}
     try{var s=JSON.parse(localStorage.getItem(k)||"null");if(s&&/^[A-Z0-9]{3,20}$/.test(s.c)&&now-s.t<2592e6)return s.c;if(s)localStorage.removeItem(k)}catch(e){}return ""})();
   function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=[].map.call(b,function(x){return (x+256).toString(16).slice(1)}).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
   addEventListener("pageshow",function(){form.querySelector("button[type=submit]").disabled=false;status.textContent=""});
   // back from Stripe: ask the app what really happened to this order before saying anything
   (function(){
-    var m=location.search.match(/[?&]order=([\w-]{20,80})/); if(!m) return;
+    var m=VLQ.match(/[?&]order=([\w-]{20,80})/), onCheckout=/^\/checkout\/?$/.test(location.pathname);
+    // the code is off the address, so a refresh on the checkout page picks the order up from this tab instead
+    if(!m&&onCheckout) try{var so=sessionStorage.getItem("vl_order");if(so)m=[0,so]}catch(e){}
+    if(!m) return;
+    function forget(){try{sessionStorage.removeItem("vl_order")}catch(e){}}
     var done=document.querySelector(".co-done"), text=done.querySelector("p"), tries=0;
-    RETURNED=true; if(!/^#\/checkout/.test(location.hash)) location.hash="#/checkout";
+    RETURNED=true;
     function say(b,s){text.innerHTML="";var x=document.createElement("b");x.textContent=b;text.appendChild(x);text.appendChild(document.createTextNode(" "+s))}
     say("Checking your order...","This takes a few seconds.");
-    function clear(){Object.keys(cart).forEach(function(k){delete cart[k]});save();try{sessionStorage.removeItem("vl_req")}catch(e){}history.replaceState(null,"",location.pathname+location.hash);render()}
+    function clear(){Object.keys(cart).forEach(function(k){delete cart[k]});save();try{sessionStorage.removeItem("vl_req")}catch(e){}forget();render()}
     function ask(){fetch(STORE+"order?token="+encodeURIComponent(m[1])).then(function(r){return r.json()}).then(function(o){
       if(o.status==="paid"){clear();say("Thank you. Your order is in.","Stripe emails your receipt, and we email you again when it ships."+"");return}
       if(o.status==="processing"){clear();say("Your order is in and your bank is still confirming the payment.","We'll email you when it clears.");return}
-      if(o.status==="failed"||o.status==="expired"){RETURNED=false;history.replaceState(null,"",location.pathname+location.hash);render();status.textContent="That payment didn't go through. Your bag is still here, so you can try again.";return}
+      if(o.status==="failed"||o.status==="expired"){RETURNED=false;forget();render();status.textContent="That payment didn't go through. Your bag is still here, so you can try again.";return}
       later()}).catch(later)}
     function later(){if(++tries<12){setTimeout(ask,tries<5?1500:4000);return}
       say("We're still confirming your payment.","If Stripe emailed you a receipt, your order is in and there's no need to pay again. Questions? Message @variablelabs.ai on Instagram.")}
@@ -2316,7 +2326,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     send(false).catch(function(){btn.disabled=false;status.textContent="Couldn't connect. Nothing was charged. Check your connection and try again."});
   });
   render();
-  addEventListener("hashchange",render);addEventListener("popstate",render);
+  addEventListener("popstate",render);
   var mb=document.querySelector(".menu-btn"), nav=document.querySelector(".nav nav");
   nav.querySelectorAll("a").forEach(function(a){a.dataset.t=a.textContent});
   var hdr=document.querySelector(".nav");
@@ -2456,25 +2466,26 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   document.querySelectorAll(".holo:not(.drawer)").forEach(function(el){io.observe(el)});
 })();
 
-// pages: #/calculator and #/eraser are product pages; anything else is home.
-// Section links (#app, #pricing...) always land on the right section, from any page.
+// pages: /calculator, /eraser, /app and /checkout. Anything else is home, and /pricing is home opened at the pricing section.
+// tools/build.py makes a real file for each address, so refreshing or sharing one works.
 (function(){
   var home=document.querySelector("main.home"), pages={calculator:document.getElementById("p-calculator"),eraser:document.getElementById("p-eraser"),checkout:document.getElementById("p-checkout"),app:document.getElementById("p-app")};
   var links=document.querySelectorAll(".nav nav a"), shutter=document.querySelector(".shutter");
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, current=undefined;
-  function keyOf(h){var m=(h||"").match(/^#\/(\w+)/);return m&&pages[m[1]]?m[1]:null}
+  function here(){return location.pathname.replace(/\/+$/,"")||"/"}
+  function keyOf(h){var m=(h||"").match(/^\/(\w+)$/);return m&&pages[m[1]]?m[1]:null}
   function show(key){
     home.hidden=!!key; Object.keys(pages).forEach(function(k){pages[k].hidden=k!==key});
     document.body.classList.toggle("on-checkout",key==="checkout");
     if(key==="checkout"&&window.vlOpenBag) window.vlOpenBag(false);
-    links.forEach(function(a){if(a.getAttribute("href")==="#/"+key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    links.forEach(function(a){if(a.getAttribute("href")==="/"+key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
     document.title=key?({eraser:"Variable Eraser | An Eraser with a Camera and AI",calculator:"Variable Graphing Calculator | AI Graphing Calculator with a Camera",checkout:"Checkout",app:"The Variable app"}[key])+" | Variable Labs":"Variable Labs | AI Graphing Calculator with a Built-In Camera";
     current=key;
   }
   function land(smooth){
-    var h=location.hash, key=keyOf(h), b=smooth&&!reduce?"smooth":"instant";
-    if(key||!h||h==="#"){scrollTo({top:0,behavior:b})}
-    else{var el=document.getElementById(h.slice(1)); if(el) el.scrollIntoView({behavior:b,block:"start"})}
+    var h=here(), b=smooth&&!reduce?"smooth":"instant";
+    if(h!=="/pricing"){scrollTo({top:0,behavior:b})}
+    else{var el=document.getElementById("pricing"); if(el) el.scrollIntoView({behavior:b,block:"start"})}
     dispatchEvent(new Event("scroll")); document.dispatchEvent(new Event("pagechange"));
   }
   // spam guard: one transition at a time. Clicks during a transition are held,
@@ -2482,13 +2493,12 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
   var busy=false, pending=null, failsafe;
   function done(){
     busy=false; clearTimeout(failsafe);
-    if(pending!==null){var p=pending; pending=null; if(p!==(location.hash||"")) go(p); else if(keyOf(p)!==current) route();}
+    if(pending!==null){var p=pending; pending=null; if(p!==here()) go(p); else if(keyOf(p)!==current) route();}
   }
   function route(){
-    if(busy){pending=location.hash||"";return}
-    var key=keyOf(location.hash);
-    var h=location.hash, section=!key&&(h==="#app"||h==="#pricing");
-    if(section&&key===current){var el=document.getElementById(h.slice(1)); if(el&&Math.abs(el.getBoundingClientRect().top-64)<8){return}}
+    if(busy){pending=here();return}
+    var h=here(), key=keyOf(h), section=h==="/pricing";
+    if(section&&key===current){var el=document.getElementById("pricing"); if(el&&Math.abs(el.getBoundingClientRect().top-64)<8){return}}
     if(key===current&&!section){land(true);return}
     if(reduce||current===undefined||!shutter){show(key);land();return}
     busy=true; failsafe=setTimeout(function(){shutter.getAnimations().forEach(function(a){a.cancel()});document.querySelector(".mark").getAnimations().forEach(function(a){a.cancel()});show(key);land(false);done()},2500);
@@ -2514,17 +2524,15 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       setTimeout(function(){shutter.animate(f(d[2],1,0),{duration:360,easing:"cubic-bezier(.7,0,.3,1)",fill:"forwards"}).onfinish=done},hold);
     };
   }
-  function go(href){ if(location.hash===href){route();return} try{history.pushState(null,"",href||location.pathname)}catch(e){location.hash=href;return} route(); }
+  function go(href){ if(here()!==href) try{history.pushState(null,"",href)}catch(e){location.href=href;return} route(); }
+  window.vlGo=function(href){if(busy)pending=href;else go(href)};
   addEventListener("popstate",route);
-  addEventListener("hashchange",route);
   document.addEventListener("click",function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey) return;
+    var a=e.target.closest('a[href^="/"]'); if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||!/^\/(calculator|eraser|app|pricing|checkout)?$/.test(a.getAttribute("href"))) return;
     e.preventDefault(); document.querySelector(".nav nav").classList.remove("open");
-    var href=a.getAttribute("href"); href=href==="#"||href==="#top"?"":href;
-    if(busy){pending=href;return}
-    go(href);
+    vlGo(a.getAttribute("href"));
   });
-  document.querySelector(".logo").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(busy){pending="";return}go("")});
+  document.querySelector(".logo").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();vlGo("/")});
   route();
 })();
 
@@ -2751,7 +2759,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     M.stops.forEach(q); for(var a=0;a<N;a+=4)q(a); for(a=0;a<N;a+=step)q(a);
     var p=0; function next(){if(p>=order.length)return;var i=order[p++],m=new Image();
       m.onload=function(){im[i]=m;if(i===0){box.classList.add("live");size();measure();cur=prog}next()}; m.onerror=next;
-      m.src="img/mv_"+("00"+i).slice(-3)+".webp"}
+      m.src="/img/mv_"+("00"+i).slice(-3)+".webp"}
     for(a=0;a<6;a++)next()}
   new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:"900px"}).observe(box);
   function near(i){for(var d=0;d<N;d++){if(im[i-d])return im[i-d];if(im[i+d])return im[i+d]}}
@@ -2862,7 +2870,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
 (function(){
   var sec=document.querySelector(".turn"); if(!sec) return;
   var c=sec.querySelector("canvas"),x=c.getContext("2d"),caps=sec.querySelectorAll(".turn-cap"),N=26,im=[],loaded=false,cur=0,last=-1;
-  function load(){if(loaded)return;loaded=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.onload=function(){last=-1};m.src="img/spin_"+(i<10?"0":"")+i+".webp";im[i]=m})(i)}}
+  function load(){if(loaded)return;loaded=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.onload=function(){last=-1};m.src="/img/spin_"+(i<10?"0":"")+i+".webp";im[i]=m})(i)}}
   new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:"900px"}).observe(sec);
   function near(i){for(var d=0;d<N;d++){if(im[i-d]&&im[i-d].complete&&im[i-d].naturalWidth)return im[i-d];if(im[i+d]&&im[i+d].complete&&im[i+d].naturalWidth)return im[i+d]}}
   (function f(){requestAnimationFrame(f); if(sec.closest("main").hidden||!loaded) return;
