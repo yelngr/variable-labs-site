@@ -1257,6 +1257,21 @@ main > section.pp-top > .wrap{zoom:var(--pf,1)}
 @keyframes ptDot{from{opacity:0;scale:0}}
 @keyframes ptLine{from{clip-path:inset(100% -4px -4px -4px)}to{clip-path:inset(-4px)}}
 @keyframes ptTag{from{opacity:0;transform:translateY(6px)}}
+
+/* eraser page: the signup comes before the price, and on phones it fits on the first screen */
+#p-eraser .wl-why{font-size:16px;line-height:1.45;margin-top:18px;color:var(--ink)}#p-eraser .wl-why b{font-weight:600}
+#p-eraser .buy .er-wl{margin-top:12px}#p-eraser .buy .price{margin-top:22px}
+@media(max-width:980px){
+  #p-eraser .pp-grid{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  #p-eraser .gal{display:contents}
+  #p-eraser .gal-main{order:1;flex:none;width:100%;height:clamp(112px,26svh,420px)}
+  #p-eraser .buy{order:2;position:relative;top:0}
+  #p-eraser .thumbs{order:3;margin-top:8px}
+  #p-eraser .buy .status-pill{position:absolute;right:0;top:3px;margin:0}
+  #p-eraser .buy h1{font-size:28px;line-height:1.15;margin:0}
+  #p-eraser .buy .sub{font-size:16px;line-height:1.4;margin:6px 0 0}
+  #p-eraser .wl-why{font-size:15px;letter-spacing:-.01em;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -1813,8 +1828,7 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
           <span class="status-pill">Coming soon</span>
           <h1>Variable Eraser</h1>
           <p class="sub">A working eraser with a camera and AI hidden inside. Hold it over a problem, let go, and read the answer on top.</p>
-          <div class="price"><span>$99.99</span><s>$119.99</s></div>
-          <p class="note">The price for the first run, then $119.99. It isn't on sale yet. Join the waitlist and we'll email you first when it drops.</p>
+          <p class="wl-why"><b>First run is limited.</b> Waitlist gets in 2 hours early.</p>
           <form class="wl er-wl wl-light" data-src="eraser" novalidate>
     <label class="sr" for="erwl-eraser">Email address</label>
     <div class="wl-row"><input id="erwl-eraser" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required><button class="wl-btn" type="submit">Join the waitlist</button></div>
@@ -1828,7 +1842,9 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
     <label class="wl-ok"><input type="checkbox" name="sms_consent"><span>I agree to get recurring marketing texts from Variable Labs at this number, sent by automated technology. Consent isn't a condition of buying. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="/privacy#texts">Text terms</a> and <a href="/privacy">privacy</a>.</span></label>
     <p class="wl-msg" aria-live="polite"></p>
   </form>
-          <ul class="incl"><li>The waitlist hears first when it drops</li><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
+          <div class="price"><span>$99.99</span><s>$119.99</s></div>
+          <p class="note">The price for the first run, then $119.99. It isn't on sale yet, so there's nothing to pay today.</p>
+          <ul class="incl"><li>One extra cap and two extra eraser tips in the box</li><li>Ring it from the app if you lose it</li></ul>
         </div>
       </div>
     </div>
@@ -2432,6 +2448,8 @@ X=4</pre></div><h3>Or see the steps</h3><p>Every line of the working, on the scr
       .then(function(){b.disabled=false;vlSkin(b,"Join the waitlist")});
     });
   });
+  // on phones the small pictures sit under the signup, so picking one brings the big picture back into view
+  document.querySelectorAll("#p-eraser .thumbs button").forEach(function(b){b.addEventListener("click",function(){if(matchMedia("(max-width:980px)").matches)scrollTo({top:0,behavior:reduce?"auto":"smooth"})})});
   document.querySelectorAll(".erwl-go").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();
     var i=document.getElementById("erwl-eraser");if(!i)return;
     i.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});setTimeout(function(){i.focus({preventScroll:true})},reduce?0:450)})});
